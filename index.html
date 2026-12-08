@@ -3240,7 +3240,7 @@ body.is-shake .wrap { animation: shake .4s; }
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 }
 .nn-score b { font: 900 40px/1 var(--font-display); color: var(--cash); }
-.nn-score span { flex: 1; min-width: 0; font: 800 14px/1.2 var(--font-hud); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.nn-score span { flex: 1 1 11em; min-width: 0; font: 800 14px/1.2 var(--font-hud); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); } /* a long row of cash wraps under it rather than squeezing it */
 .nn-score span em { font-style: normal; color: var(--cash); }
 .nn-score.is-bump b { animation: nnBump .5s var(--snap); }
 @keyframes nnBump { 40% { transform: scale(1.5); } }
@@ -3394,12 +3394,316 @@ body.is-shake .wrap { animation: shake .4s; }
   75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(.96); }
 }
-.nn-close:focus-visible, .nn-plus:focus-visible, .nn-done:focus-visible, .nn-pick:focus-visible, .nn-body:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Crossed off today: a finished job stays, crossed out, with what it paid. Five crossed-off jobs
+   squash into a stack (names still showing); the next five join that stack to make a ten, which
+   gets the whole screen, then sits in the list and opens to show all ten. Newest at the top. */
+.nn-doneday { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.nn-doneday-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 800 13px/1 var(--font-hud);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--smog);
+}
+.nn-doneday-head::after { content: ""; order: 1; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(236, 222, 255, .2), transparent); }
+.nn-doneday-tot { order: 2; letter-spacing: .1em; color: var(--cash); white-space: nowrap; }
+.nn-xlist { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* the strike is a line drawn under the text, so it can draw across (line by line on long jobs) */
+.nn-strike {
+  background: linear-gradient(var(--c), var(--c)) no-repeat 0 56% / 100% 3px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+.nn-x {
+  --c: var(--neon);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px 9px 12px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 7%, transparent), transparent 55%), var(--asphalt);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  transform-origin: center top;
+}
+.nn-x-tick { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: var(--shade); }
+.nn-x-tick svg { width: 18px; height: 18px; }
+.nn-x-text { font: 600 17px/1.3 var(--font-body); color: var(--smog); overflow-wrap: anywhere; }
+.nn-x-pay { color: var(--cash); font: 900 21px/1 var(--font-display); white-space: nowrap; }
+.nn-x.is-fresh { animation: nnXIn .45s var(--snap); }
+.nn-x.is-fresh .nn-strike { animation: nnStrike .5s .25s ease-out backwards; }
+@keyframes nnXIn { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+@keyframes nnStrike { from { background-size: 0% 3px; } }
+/* five crossed-off jobs flying together into one stack (or into the stack below, at ten) */
+.nn-x.is-squash { animation: nnSquash .42s cubic-bezier(.5, 0, .9, .5) forwards; }
+@keyframes nnSquash { to { opacity: 0; transform: translateY(var(--dy, 0px)) scaleY(.3); } }
+/* a stack of five: one card with two more peeking out under it, like a bundle of bills */
+.nn-stack { position: relative; isolation: isolate; padding-bottom: 12px; }
+.nn-stack::before, .nn-stack::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+.nn-stack::before { left: 7px; right: 7px; top: 8px; bottom: 6px; background: #3a2e58; border-left: 4px solid rgba(124, 242, 154, .7); }
+.nn-stack::after { left: 14px; right: 14px; top: 16px; bottom: 0; z-index: -2; background: #2c2344; border-left: 4px solid rgba(124, 242, 154, .4); }
+.nn-stack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 14px 14px;
+  background: linear-gradient(100deg, rgba(124, 242, 154, .13), transparent 65%), var(--asphalt-hi);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--cash);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+.nn-stack-top { display: flex; align-items: center; gap: 10px; margin: 0; }
+.nn-stack-n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--cash);
+  color: var(--shade);
+  font: 900 26px/1 var(--font-display);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+}
+.nn-stack-label { flex: 1; min-width: 0; font: 800 15px/1.15 var(--font-hud); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.nn-stack-pay { color: var(--cash); font: 900 26px/1 var(--font-display); white-space: nowrap; }
+.nn-stack-jobs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.nn-stack-jobs li {
+  --c: var(--cash);
+  max-width: 100%;
+  padding: 5px 9px 6px 8px;
+  background: rgba(5, 4, 10, .38);
+  border-left: 3px solid var(--c);
+  color: var(--smog);
+  font: 600 14px/1.3 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.nn-stack-jobs .nn-strike, .nn-haul-jobs .nn-strike { background-size: 100% 2px; }
+.nn-stack.is-new { animation: nnStackIn .55s var(--snap); }
+.nn-stack.is-new::before { animation: nnSheet .45s .12s var(--snap) backwards; }
+.nn-stack.is-new::after { animation: nnSheet .45s .2s var(--snap) backwards; }
+@keyframes nnStackIn { 0% { opacity: 0; transform: translateY(-22px) scaleY(1.35); } 60% { opacity: 1; transform: translateY(2px) scaleY(.94); } }
+@keyframes nnSheet { from { opacity: 0; transform: translateY(-10px); } }
+.nn-stack.is-merging .nn-stack-card { animation: nnGlow .6s ease-out forwards; }
+@keyframes nnGlow { to { background: linear-gradient(100deg, rgba(255, 209, 102, .5), rgba(255, 155, 61, .2) 70%), var(--asphalt-hi); border-left-color: var(--gold); } }
+/* a ten: two stacks combined. Gold, big, and it opens to show all ten jobs. */
+.nn-haul {
+  position: relative;
+  background:
+    linear-gradient(100deg, rgba(255, 209, 102, .24), rgba(255, 155, 61, .08) 55%, transparent 85%),
+    var(--asphalt-hi);
+  border: 1.5px solid rgba(255, 209, 102, .5);
+  border-left: 6px solid var(--gold);
+  box-shadow: inset 0 0 44px -12px rgba(255, 209, 102, .4);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+.nn-haul::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 200, .5) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.nn-haul-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "badge main pay" "pips pips more";
+  align-items: center;
+  gap: 12px 14px;
+  width: 100%;
+  padding: 14px 18px 14px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nn-haul-badge {
+  grid-area: badge;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #fff4c8, var(--gold) 45%, var(--flare));
+  color: var(--shade);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.nn-haul-badge svg { width: 32px; height: 32px; }
+.nn-haul-main { grid-area: main; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.nn-haul-kicker { font: 800 12px/1.1 var(--font-hud); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.nn-haul-title {
+  align-self: flex-start;
+  font: 900 38px/.88 var(--font-display);
+  text-transform: uppercase;
+  transform: skewX(-7deg); /* on a narrow phone it wraps to two lines rather than run under the pay */
+  transform-origin: left bottom;
+  background: linear-gradient(180deg, #fff4c8 10%, var(--gold) 55%, var(--flare) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nn-haul-pay { grid-area: pay; color: var(--cash); font: 900 32px/1 var(--font-display); white-space: nowrap; }
+.nn-haul-pips { grid-area: pips; display: flex; align-items: center; gap: 5px; }
+.nn-haul-pips i { --c: var(--gold); width: 13px; height: 13px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
+.nn-haul-pips i:nth-child(6) { margin-left: 9px; } /* two stacks of five, side by side */
+.nn-haul-more {
+  grid-area: more;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font: 800 14px/1 var(--font-hud);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.nn-haul-more svg { width: 16px; height: 16px; transition: transform .2s; }
+.nn-haul.is-open .nn-haul-more svg { transform: rotate(180deg); }
+.nn-haul-jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 18px 14px;
+  list-style: none;
+  counter-reset: haul;
+}
+.nn-haul-jobs li {
+  --c: var(--gold);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px 7px 8px;
+  background: rgba(5, 4, 10, .42);
+  border-left: 3px solid var(--c);
+  counter-increment: haul;
+}
+.nn-haul-jobs li::before { content: counter(haul); min-width: 1.4em; color: var(--c); font: 800 14px/1 var(--font-hud); text-align: right; }
+.nn-haul-text { color: var(--smog); font: 600 15px/1.3 var(--font-body); overflow-wrap: anywhere; }
+.nn-haul-jobs b { color: var(--cash); font: 900 17px/1 var(--font-display); white-space: nowrap; }
+.nn-haul.is-new { animation: nnHaulIn .75s var(--snap); }
+.nn-haul.is-new::after { animation: nnSheen 1.1s .4s ease-out; }
+@keyframes nnHaulIn { 0% { opacity: 0; transform: scale(1.22) rotate(-2deg); } 55% { opacity: 1; transform: scale(.97); } 100% { transform: none; } }
+@keyframes nnSheen { to { transform: translateX(130%); } }
+/* The ten: the screen goes dark, police lights, the stamp slams in, ten ticks pop, the pay counts up */
+.nn-big {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: hidden;
+  text-align: center;
+  background: rgba(5, 4, 10, 0);
+  cursor: pointer;
+  transition: background .2s;
+}
+.nn-big.is-on { background: rgba(5, 4, 10, .94); }
+.nn-big-flash { position: absolute; inset: 0; z-index: 3; background: #fff4c8; opacity: 0; pointer-events: none; }
+.nn-big.is-on .nn-big-flash { animation: bossFlash .55s ease-out; }
+.nn-big-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240vmax;
+  height: 240vmax;
+  margin: -120vmax 0 0 -120vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 155, 61, .24) 0deg 7deg, transparent 7deg 14deg, rgba(255, 61, 127, .18) 14deg 21deg, transparent 21deg 28deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 34%);
+  mask: radial-gradient(circle, #000 0%, transparent 34%);
+  opacity: 0;
+}
+.nn-big.is-on .nn-big-rays { animation: fadeIn .7s .2s forwards, raysSpin 36s linear infinite; }
+.nn-big-lights i { position: absolute; top: 0; bottom: 0; width: 60vw; filter: blur(30px); opacity: 0; }
+.nn-big-lights i:first-child { left: -30vw; background: radial-gradient(closest-side, rgba(255, 51, 73, .6), transparent); }
+.nn-big-lights i:last-child { right: -30vw; background: radial-gradient(closest-side, rgba(61, 123, 255, .6), transparent); }
+.nn-big.is-on .nn-big-lights i:first-child { animation: nnLights .8s .45s 5; }
+.nn-big.is-on .nn-big-lights i:last-child { animation: nnLights .8s .85s 5; }
+@keyframes nnLights { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+.nn-big-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.nn-big.is-shaking .nn-big-inner { animation: shake .35s; }
+.nn-big-kicker { font: 800 clamp(14px, 3.6vw, 22px)/1.2 var(--font-hud); letter-spacing: .36em; text-transform: uppercase; color: var(--gold); opacity: 0; }
+.nn-big-stamp { display: flex; flex-direction: column; align-items: center; margin: 2px 0; transform: rotate(-5deg); filter: drop-shadow(8px 10px 0 rgba(255, 61, 127, .9)); }
+.nn-big-stamp span {
+  display: block;
+  font: 900 clamp(70px, min(26vw, 21vh), 250px)/.8 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 3px var(--shade);
+  opacity: 0;
+}
+.nn-big-stamp .l1 { color: var(--ink); }
+.nn-big-stamp .l2 {
+  background: linear-gradient(180deg, #fff4c8 8%, var(--gold) 48%, var(--flare) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nn-big.is-on .nn-big-stamp .l1 { animation: slam .5s .45s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.nn-big.is-on .nn-big-stamp .l2 { animation: slam .5s .8s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.nn-big-pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.nn-big-pips li {
+  --c: var(--gold);
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 7vw, 38px);
+  height: clamp(24px, 7vw, 38px);
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--shade);
+  opacity: 0;
+}
+.nn-big-pips li:nth-child(6) { margin-left: clamp(8px, 3vw, 18px); }
+.nn-big-pips svg { width: 60%; height: 60%; }
+.nn-big.is-on .nn-big-pips li { animation: nnPip .45s calc(1.15s + var(--i, 0) * 85ms) var(--snap) forwards; }
+@keyframes nnPip { 0% { opacity: 0; transform: scale(0) rotate(-40deg); } 70% { opacity: 1; transform: scale(1.3) rotate(6deg); } 100% { opacity: 1; transform: none; } }
+.nn-big-pay {
+  font: 900 clamp(44px, min(14vw, 11vh), 120px)/.9 var(--font-display);
+  color: var(--cash);
+  font-variant-numeric: tabular-nums;
+  text-shadow: -3px -3px 0 var(--shade), 3px -3px 0 var(--shade), -3px 3px 0 var(--shade), 3px 3px 0 var(--shade), 0 6px 0 var(--shade);
+  opacity: 0;
+}
+.nn-big-meta { display: flex; flex-direction: column; gap: 4px; font: 700 clamp(13px, 3.2vw, 18px)/1.35 var(--font-hud); letter-spacing: .14em; text-transform: uppercase; color: var(--smog); opacity: 0; }
+.nn-big-meta .is-heist { color: var(--gold); }
+.nn-big-meta .is-promo { color: var(--neon); }
+.nn-big.is-on .nn-big-kicker { animation: rise .45s .25s var(--glide) forwards; }
+.nn-big.is-on .nn-big-pay { animation: rise .4s 1.2s var(--glide) forwards; }
+.nn-big.is-on .nn-big-meta { animation: rise .45s 2.2s var(--glide) forwards; }
+.nn-big-hint {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(4.5vh + env(safe-area-inset-bottom, 0px));
+  font: 700 12px/1 var(--font-hud);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0;
+}
+.nn-big.is-on .nn-big-hint { animation: fadeIn .4s 1.6s forwards; }
+.nn-close:focus-visible, .nn-plus:focus-visible, .nn-done:focus-visible, .nn-pick:focus-visible, .nn-body:focus-visible, .nn-haul-head:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.nn-haul-head:focus-visible { outline-offset: -4px; }
 @media (hover: hover) {
   .nn-done:hover { background: var(--c); color: var(--shade); }
   .nn-done:hover svg { opacity: 1; }
   .nn-close:hover { background: rgba(255, 255, 255, .1); }
   .nn-pick:hover { background: rgba(255, 209, 102, .18); }
+  .nn-haul-head:hover .nn-haul-more { color: #fff4c8; }
 }
 @media (max-width: 430px) {
   .nn-close span { display: none; }
@@ -3407,9 +3711,23 @@ body.is-shake .wrap { animation: shake .4s; }
   .nn-done { width: 58px; height: 58px; }
   .nn-text { font-size: 19px; }
   .nn-pay { font-size: 24px; }
+  .nn-x { gap: 10px; padding: 8px 14px 8px 10px; }
+  .nn-x-text { font-size: 16px; }
+  .nn-haul-head { gap: 12px; padding: 12px 14px 12px 12px; }
+  .nn-haul-badge { width: 48px; height: 48px; }
+  .nn-haul-badge svg { width: 28px; height: 28px; }
+  .nn-haul-title { font-size: 32px; }
+  .nn-haul-pay { font-size: 27px; }
+  .nn-haul-pips { gap: 4px; }
+  .nn-haul-pips i { width: 11px; height: 11px; }
+  .nn-haul-pips i:nth-child(6) { margin-left: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nn-glow i, .nn-card.is-picked .nn-done, .nn-kicker::before { animation: none; }
+  .nn-big-rays, .nn-big-lights { display: none; }
+  .nn-big.is-on .nn-big-flash { animation: none !important; }
+  .nn-big.is-on .nn-big-kicker, .nn-big.is-on .nn-big-stamp span, .nn-big.is-on .nn-big-pips li,
+  .nn-big.is-on .nn-big-pay, .nn-big.is-on .nn-big-meta, .nn-big.is-on .nn-big-hint { opacity: 1; animation: none !important; }
 }
 </style>
 </head>
@@ -3659,11 +3977,31 @@ body.is-shake .wrap { animation: shake .4s; }
             <p id="nn-empty-text"></p>
           </div>
           <button class="nn-pick" id="nn-pick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"/></svg>Pick my next job</button>
+          <!-- Crossed off today: finished jobs stay, crossed out. Every 5 squash into a stack; the
+               next 5 join that stack to make a ten (a big deal), which opens to show all ten. -->
+          <section class="nn-doneday" id="nn-doneday" aria-labelledby="nn-doneday-head" hidden>
+            <h3 class="nn-doneday-head" id="nn-doneday-head"><span>Crossed off today</span><span class="nn-doneday-tot" id="nn-doneday-tot"></span></h3>
+            <ul class="nn-xlist" id="nn-xlist"></ul>
+          </section>
         </div>
         <div class="nn-splash" id="nn-splash" aria-hidden="true">
           <span class="nn-splash-kicker" id="nn-splash-kicker"></span>
           <span class="nn-splash-stamp" id="nn-splash-stamp"></span>
           <span class="nn-splash-sub" id="nn-splash-sub"></span>
+        </div>
+        <!-- Ten crossed off: the second stack joins the first. Tap (or Esc) to continue. -->
+        <div class="nn-big" id="nn-big" hidden aria-hidden="true">
+          <div class="nn-big-rays"></div>
+          <div class="nn-big-lights"><i></i><i></i></div>
+          <div class="nn-big-flash"></div>
+          <div class="nn-big-inner">
+            <div class="nn-big-kicker" id="nn-big-kicker"></div>
+            <div class="nn-big-stamp"><span class="l1">Ten</span><span class="l2">Down!!!</span></div>
+            <ol class="nn-big-pips" id="nn-big-pips"></ol>
+            <div class="nn-big-pay" id="nn-big-pay">+$0</div>
+            <div class="nn-big-meta" id="nn-big-meta"></div>
+          </div>
+          <div class="nn-big-hint">Tap to continue</div>
         </div>
       </section>
       </div>
@@ -4669,6 +5007,7 @@ body.is-shake .wrap { animation: shake .4s; }
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L4.5 13.5H11l-1 8 9-11.5h-6.5z"/></svg>',
     gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M12 20.5L8.5 9l2-5M12 20.5L15.5 9l-2-5"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.3 6.6 6.7 2.4-6.7 2.4L12 20.5l-2.3-6.6-6.7-2.4 6.7-2.4z"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>',
     soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>',
   };
 
@@ -5676,7 +6015,12 @@ body.is-shake .wrap { animation: shake .4s; }
     if (pickedId === id) pickedId = null;
     const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
     if (heistDone) heistsScored++;
-    if (kind === 'nownow') bumpNowNowDone(reward);
+    // Now now keeps it, to show crossed out. The tenth crossed off in Now now mode gets a party of
+    // its own, and a heist or promotion on the same job joins it. That heist is paid out right
+    // here, so a job finished while the party is on its way starts the next one.
+    const nn = kind === 'nownow' ? bumpNowNowDone(m, reward) : null;
+    const party = !!(nn && nn.ten && nnOpen);
+    if (party && heistDone) { visibleCompletedMissions = []; lastBankedCount = 0; }
     saveData();
 
     sfx.coin();
@@ -5691,12 +6035,14 @@ body.is-shake .wrap { animation: shake .4s; }
 
     const finish = () => {
       renderUI();
-      if (heistDone) setTimeout(() => triggerGTAAnimation(promoted), 380);
+      if (party) nnCombine({ heist: heistDone, promoted });
+      else if (heistDone) setTimeout(() => triggerGTAAnimation(promoted), 380);
       else if (promoted != null) showPromo(promoted);
       else toast(`${wasWanted ? 'Lost the cops' : pick(HYPE)} · Heist ${visibleCompletedMissions.length}/${HEIST_SIZE}`, { amount: `+${money(reward)}` });
+      if (nn && nn.stacked) nnCondense();
       if (wasWanted) sfx.sirenDown();
     };
-    if (doneCls === 'is-won') nnCelebrate(btn);
+    if (doneCls === 'is-won') nnCelebrate(btn, !!(nn && nn.stacked), party);
     if (reduceMotion()) { finish(); return; }
     card.classList.add(doneCls);
     setTimeout(() => collapseThen(card, finish), 430);
@@ -5945,6 +6291,7 @@ body.is-shake .wrap { animation: shake .4s; }
   // the back gesture goes back to the board.
   const nnEl = $('nn');
   const nnListEl = $('nn-list');
+  const nnXListEl = $('nn-xlist');
   // The board's own accents, one per job: hot pink, sunset orange, gold, palm teal.
   const NN_COLORS = ['var(--neon)', 'var(--flare)', 'var(--gold)', 'var(--palm)'];
   const NN_HELLO = [
@@ -5966,13 +6313,242 @@ body.is-shake .wrap { animation: shake .4s; }
   let nnJustAdded = null;
   let nnNewDot = false;
   const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  // Today's tally: how many, the cash, and the jobs themselves (what it was, what it paid), so they
+  // stay on screen crossed out. It starts again each day, like the Now now list.
   let nnDone = store.get('mp_nownow_done', null);
-  const nnDoneToday = () => (nnDone && nnDone.day === dayKey(now()) && Number.isFinite(nnDone.n) ? nnDone.n : 0);
+  const nnIsToday = () => !!nnDone && nnDone.day === dayKey(now());
+  const nnDoneToday = () => (nnIsToday() && Number.isFinite(nnDone.n) ? nnDone.n : 0);
   const nnCashToday = () => (nnDoneToday() && Number.isFinite(nnDone.cash) ? nnDone.cash : 0);
-  function bumpNowNowDone(reward) {
-    nnDone = { day: dayKey(now()), n: nnDoneToday() + 1, cash: nnCashToday() + reward };
+  const nnDoneJobs = () => (nnIsToday() && Array.isArray(nnDone.jobs) ? nnDone.jobs : [])
+    .filter((j) => j && typeof j.text === 'string' && Number.isFinite(j.pay));
+  const NN_STACK = 5;  // crossed-off jobs squash into a stack of five...
+  const NN_TEN = 10;   // ...and the next five join that stack to make a ten
+  const payOf = (list) => list.reduce((sum, j) => sum + j.pay, 0);
+  let nnHold = false;        // the newest five stay loose for a moment, so the fifth is seen crossed off before they squash
+  let nnFresh = -1;          // the job just crossed off: its line draws through it
+  let nnFreshGroup = null;   // 'stack' | 'ten': the group that just formed lands with a bump
+  let nnSettleTimer = 0;
+  const nnTensOpen = new Set(); // which tens are opened up to show their jobs
+  // Crossing off a job. Says whether it made a stack (5th) or a ten (10th), for the screen to act on.
+  function bumpNowNowDone(m, reward) {
+    let jobs = nnDoneJobs().concat({ text: m.text, pay: reward });
+    if (jobs.length > 30 * NN_TEN) jobs = jobs.slice(NN_TEN); // a cap nobody should hit: the oldest ten go
+    nnDone = { day: dayKey(now()), n: nnDoneToday() + 1, cash: nnCashToday() + reward, jobs };
     store.set('mp_nownow_done', nnDone);
     nnNewDot = true;
+    const count = jobs.length;
+    const res = { count, stacked: count % NN_TEN === NN_STACK, ten: count % NN_TEN === 0 };
+    clearTimeout(nnSettleTimer);
+    nnFresh = count - 1;
+    nnHold = nnOpen && !reduceMotion() && (res.stacked || res.ten);
+    return res;
+  }
+
+  function nnXEl(j, k) {
+    const li = h('li', { class: k === nnFresh ? 'nn-x is-fresh' : 'nn-x' },
+      h('span', { class: 'nn-x-tick', icon: ICON.check }),
+      h('span', { class: 'nn-x-text' }, h('span', { class: 'sr-only' }, 'Done: '), h('span', { class: 'nn-strike' }, j.text)),
+      h('span', { class: 'nn-x-pay' }, `+${money(j.pay)}`));
+    li.style.setProperty('--c', nnColor(k));
+    return li;
+  }
+  function nnStackEl(group, from) {
+    return h('li', { class: nnFreshGroup === 'stack' ? 'nn-stack is-new' : 'nn-stack' },
+      h('div', { class: 'nn-stack-card' },
+        h('p', { class: 'nn-stack-top' },
+          h('b', { class: 'nn-stack-n', 'aria-hidden': 'true' }, String(group.length)),
+          h('span', { class: 'nn-stack-label' }, h('span', { class: 'sr-only' }, `${group.length} `), 'crossed off · stacked'),
+          h('span', { class: 'nn-stack-pay' }, `+${money(payOf(group))}`)),
+        h('ul', { class: 'nn-stack-jobs' }, group.map((j, i) => {
+          const li = h('li', null, h('span', { class: 'sr-only' }, 'Done: '), h('span', { class: 'nn-strike' }, j.text));
+          li.style.setProperty('--c', nnColor(from + i));
+          return li;
+        }))));
+  }
+  function nnTenEl(group, t, newest) {
+    const open = nnTensOpen.has(t);
+    const from = t * NN_TEN;
+    const cls = ['nn-haul'];
+    if (open) cls.push('is-open');
+    if (newest && nnFreshGroup === 'ten') cls.push('is-new');
+    const pip = (_, i) => { const p = h('i'); p.style.setProperty('--c', nnColor(from + i)); return p; };
+    return h('li', { class: cls.join(' ') },
+      h('button', { class: 'nn-haul-head', type: 'button', 'data-ten': String(t), 'aria-expanded': String(open), 'aria-controls': `nn-ten-${t}` },
+        h('span', { class: 'nn-haul-badge', icon: ICON.trophy }),
+        h('span', { class: 'nn-haul-main' },
+          h('span', { class: 'nn-haul-kicker' }, `Haul #${t + 1} · two stacks`),
+          h('span', { class: 'nn-haul-title' }, 'Ten down')),
+        h('span', { class: 'nn-haul-pay' }, `+${money(payOf(group))}`),
+        h('span', { class: 'nn-haul-pips', 'aria-hidden': 'true' }, group.map(pip)),
+        h('span', { class: 'nn-haul-more' }, open ? 'Hide them' : `See all ${group.length}`, iconEl(ICON.chevron))),
+      h('ol', { class: 'nn-haul-jobs', id: `nn-ten-${t}`, hidden: !open }, group.map((j, i) => {
+        const li = h('li', null,
+          h('span', { class: 'nn-haul-text' }, h('span', { class: 'sr-only' }, 'Done: '), h('span', { class: 'nn-strike' }, j.text)),
+          h('b', null, `+${money(j.pay)}`));
+        li.style.setProperty('--c', nnColor(from + i));
+        return li;
+      })));
+  }
+  // Crossed off today, newest first: the loose ones, then the stack of five, then the tens.
+  function renderNowNowDone() {
+    if (!nnOpen) return;
+    const jobs = nnDoneJobs();
+    const n = jobs.length;
+    $('nn-doneday').hidden = n === 0;
+    $('nn-doneday-tot').textContent = n ? `${n} · ${money(payOf(jobs))}` : '';
+    // while a stack or a ten is forming, the newest five are still loose
+    const settled = nnHold && n >= NN_STACK && n % NN_STACK === 0 ? n - NN_STACK : n;
+    const tens = Math.floor(settled / NN_TEN);
+    let loose = tens * NN_TEN;
+    const stack = settled - loose >= NN_STACK ? loose : -1;
+    if (stack >= 0) loose += NN_STACK;
+    const items = [];
+    for (let k = n - 1; k >= loose; k--) items.push(nnXEl(jobs[k], k));
+    if (stack >= 0) items.push(nnStackEl(jobs.slice(stack, stack + NN_STACK), stack));
+    for (let t = tens - 1; t >= 0; t--) items.push(nnTenEl(jobs.slice(t * NN_TEN, (t + 1) * NN_TEN), t, t === tens - 1));
+    nnXListEl.replaceChildren(...items);
+    nnFresh = -1;
+    nnFreshGroup = null;
+  }
+  // The loose crossed-off jobs fly together: up into one pile (a new stack), or down into the stack.
+  function nnSquash(intoStack) {
+    const loose = [...nnXListEl.querySelectorAll('.nn-x')];
+    const target = intoStack ? nnXListEl.querySelector('.nn-stack') : loose[0];
+    if (!loose.length || !target) return;
+    const y = target.getBoundingClientRect().top;
+    loose.forEach((el, i) => {
+      el.classList.remove('is-fresh');
+      el.style.setProperty('--dy', `${Math.round(y - el.getBoundingClientRect().top)}px`);
+      el.style.animationDelay = `${(intoStack ? loose.length - 1 - i : i) * 35}ms`;
+      el.classList.add('is-squash');
+    });
+    if (intoStack) target.classList.add('is-merging');
+  }
+  // Fifth crossed off: a beat to see it, then the five squash into a stack. A heist that landed on
+  // the same job gets its moment first.
+  function nnCondense() {
+    if (!nnHold) return;
+    const step = () => {
+      if (!nnOpen) { nnHold = false; return; }
+      if (!overlay.hidden || !boss.hidden) { nnSettleTimer = setTimeout(step, 300); return; }
+      nnSquash(false);
+      nnSettleTimer = setTimeout(() => {
+        nnHold = false;
+        nnFreshGroup = 'stack';
+        renderNowNowDone();
+        sfx.lock();
+        haptic(15);
+      }, 520);
+    };
+    nnSettleTimer = setTimeout(step, 900);
+  }
+
+  // Tenth crossed off: the loose five fly into the stack and the whole screen celebrates. A heist or
+  // promotion that landed on the same job joins this party rather than opening a second one.
+  const nnBigEl = $('nn-big');
+  let nnParty = null;      // { heist, promoted } while a ten is being celebrated
+  let nnPartyTimer = 0;
+  let nnBigTimers = [];
+  let nnBigCanClose = false;
+  const nnBigLater = (ms, fn) => { nnBigTimers.push(setTimeout(fn, ms)); };
+  function nnCombine(extra) {
+    nnParty = extra;
+    const go = () => {
+      nnPartyTimer = 0;
+      nnHold = false;
+      if (!nnOpen) { nnPartyElsewhere(); return; }
+      renderNowNowDone();
+      nnBigShow();
+    };
+    if (!nnHold) { go(); return; } // reduced motion: straight to it
+    nnPartyTimer = setTimeout(() => {
+      nnSquash(true);
+      nnPartyTimer = setTimeout(go, 560);
+    }, 750);
+  }
+  // Now now closed before the party started: the heist or promotion shows the board's way instead.
+  function nnPartyElsewhere() {
+    const extra = nnParty;
+    nnParty = null;
+    if (!extra) return;
+    if (extra.heist) setTimeout(() => triggerGTAAnimation(extra.promoted), 380);
+    else if (extra.promoted != null) showPromo(extra.promoted);
+  }
+  function nnBigShake() {
+    if (reduceMotion()) return;
+    nnBigEl.classList.remove('is-shaking');
+    void nnBigEl.offsetWidth;
+    nnBigEl.classList.add('is-shaking');
+  }
+  function nnBigShow() {
+    const jobs = nnDoneJobs();
+    const tens = Math.floor(jobs.length / NN_TEN);
+    if (!tens) { nnPartyElsewhere(); return; }
+    const from = (tens - 1) * NN_TEN;
+    const group = jobs.slice(from, from + NN_TEN);
+    const pay = payOf(group);
+    const extra = nnParty || {};
+    $('nn-big-kicker').textContent = tens === 1 ? 'Two stacks · one haul' : `Haul #${tens} · two more stacks`;
+    $('nn-big-pips').replaceChildren(...group.map((j, i) => {
+      const li = h('li', { icon: ICON.check });
+      li.style.setProperty('--c', nnColor(from + i));
+      li.style.setProperty('--i', String(i));
+      return li;
+    }));
+    $('nn-big-pay').textContent = `+${money(0)}`;
+    const meta = [h('span', null, `${tens * NN_TEN} crossed off today`)];
+    if (extra.heist) meta.push(h('span', { class: 'is-heist' }, `Heist scored too · ${HEIST_SIZE} wins banked`));
+    if (extra.promoted != null) meta.push(h('span', { class: 'is-promo' }, `Promoted: ${RANKS[extra.promoted].name}`));
+    $('nn-big-meta').replaceChildren(...meta);
+    nnBigCanClose = false;
+    nnBigEl.hidden = false;
+    nnBigEl.setAttribute('aria-hidden', 'false');
+    void nnBigEl.offsetWidth;
+    nnBigEl.classList.add('is-on');
+    $('announcer').textContent = `Ten down! ${tens * NN_TEN} Now now jobs crossed off today, plus ${money(pay)}.${extra.heist ? ' Heist scored too.' : ''}`;
+    sfx.boom();
+    haptic([70, 40, 70, 40, 200]);
+    nnBigLater(450, () => { sfx.boom(); nnBigShake(); haptic(50); });
+    nnBigLater(800, () => { sfx.boom(); nnBigShake(); haptic(70); playHeistJingle(); });
+    nnBigLater(1200, () => { countUp($('nn-big-pay'), 0, pay, 1000, (v) => `+${money(v)}`); confetti.burst(150); });
+    const colors = ['#ffd166', '#ff3d7f', '#2ee6c8', '#ff9b3d', '#f7f2ff', '#3d7bff'];
+    for (let i = 0; i < 9; i++) {
+      nnBigLater(1300 + i * 360, () => {
+        confetti.firework(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.12 + Math.random() * 0.4), colors[i % colors.length]);
+        sfx.pop();
+      });
+    }
+    nnBigLater(1600, () => { nnBigCanClose = true; });
+    nnBigLater(7500, () => nnBigHide());
+  }
+  function nnBigHide(force) {
+    if (nnBigEl.hidden || (!nnBigCanClose && force !== true)) return;
+    nnBigTimers.forEach(clearTimeout);
+    nnBigTimers = [];
+    nnBigEl.classList.remove('is-on', 'is-shaking');
+    nnBigEl.setAttribute('aria-hidden', 'true');
+    setTimeout(() => { if (!nnBigEl.classList.contains('is-on')) nnBigEl.hidden = true; }, 250);
+    const extra = nnParty;
+    nnParty = null; // its heist was paid out when the tenth job was finished
+    if (extra && extra.promoted != null) setTimeout(() => showPromo(extra.promoted), 450);
+    if (!nnOpen) return;
+    // the ten lands in the list
+    nnFreshGroup = 'ten';
+    renderNowNowDone();
+    const ten = nnXListEl.querySelector('.nn-haul.is-new');
+    if (ten) ten.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    $('nn-hype').textContent = 'Ten down. Tap it any time to see all ten.';
+  }
+  nnBigEl.addEventListener('click', () => nnBigHide());
+  // Leaving Now now mid-squash or mid-party: the list settles now, and a heist or promotion that
+  // was waiting on the party still gets shown.
+  function nnSettleNow() {
+    clearTimeout(nnSettleTimer);
+    nnHold = false;
+    nnFresh = -1;
+    nnFreshGroup = null;
+    if (nnPartyTimer) { clearTimeout(nnPartyTimer); nnPartyTimer = 0; nnPartyElsewhere(); }
+    if (!nnBigEl.hidden) nnBigHide(true);
   }
 
   function nnCardEl(m, i) {
@@ -6023,25 +6599,31 @@ body.is-shake .wrap { animation: shake .4s; }
       ? `You pulled ${done} job${done === 1 ? '' : 's'} today. That's respect, whatever else happens.`
       : "Add the one job that's on your mind. Just one.";
     $('nn-pick').hidden = jobs.length < 2;
+    renderNowNowDone();
   }
 
-  // The big moment: a splash word, a firework in the card's colour, and a kind line.
-  function nnCelebrate(btn) {
+  // The big moment: a splash word, a firework in the card's colour, and a kind line. The fifth
+  // crossed off says so; the tenth leaves the splash out, because the whole screen is coming.
+  function nnCelebrate(btn, stacked, ten) {
     const card = btn.closest('.nn-card');
     const color = getComputedStyle(card).getPropertyValue('--c').trim();
     const r = btn.getBoundingClientRect();
     const resolved = color.startsWith('var(') ? getComputedStyle(document.documentElement).getPropertyValue(color.slice(4, -1)).trim() : color;
     confetti.firework(r.left + r.width / 2, r.top + r.height / 2, resolved || '#ff9b3d');
     confetti.burst(nowNowMissions.length ? 24 : 70);
-    const splash = $('nn-splash');
-    const [kicker, stamp] = pick(NN_WINS);
-    $('nn-splash-kicker').textContent = kicker;
-    $('nn-splash-stamp').textContent = stamp;
-    $('nn-splash-sub').textContent = card.querySelector('.nn-pay').textContent;
-    splash.classList.remove('is-on');
-    void splash.offsetWidth;
-    splash.classList.add('is-on');
-    $('nn-hype').textContent = nowNowMissions.length ? pick(NN_AFTER) : 'Every last one. Boss move.';
+    if (!ten) {
+      const splash = $('nn-splash');
+      const [kicker, stamp] = stacked ? ['Five down', 'Stacked'] : pick(NN_WINS);
+      $('nn-splash-kicker').textContent = kicker;
+      $('nn-splash-stamp').textContent = stamp;
+      $('nn-splash-sub').textContent = card.querySelector('.nn-pay').textContent;
+      splash.classList.remove('is-on');
+      void splash.offsetWidth;
+      splash.classList.add('is-on');
+    }
+    $('nn-hype').textContent = ten ? 'Ten down. Two stacks, one haul.'
+      : stacked ? 'Five crossed off. That makes a stack.'
+      : nowNowMissions.length ? pick(NN_AFTER) : 'Every last one. Boss move.';
     haptic([20, 40, 30]);
   }
 
@@ -6050,6 +6632,7 @@ body.is-shake .wrap { animation: shake .4s; }
     nnOpen = true;
     nnTray = null;
     nnPicked = null;
+    nnTensOpen.clear();
     $('nn-hype').textContent = pick(NN_HELLO);
     nnEl.hidden = false;
     nnEl.scrollTop = 0;
@@ -6063,6 +6646,7 @@ body.is-shake .wrap { animation: shake .4s; }
   function closeNowNowMode(fromHistory) {
     if (!nnOpen) return;
     nnOpen = false;
+    nnSettleNow();
     nnEl.hidden = true;
     document.documentElement.classList.remove('nn-open');
     if (!fromHistory && history.state && history.state.mpNowNow) history.back();
@@ -6126,9 +6710,21 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'drop') dropMission(id, btn);
     else if (act === 'note') jobToNote(id);
   });
+  // A ten opens up to show all ten jobs (and closes again).
+  nnXListEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ten]');
+    if (!btn) return;
+    const t = Number(btn.dataset.ten);
+    if (nnTensOpen.has(t)) nnTensOpen.delete(t); else nnTensOpen.add(t);
+    renderNowNowDone();
+    sfx.tick();
+    const again = nnXListEl.querySelector(`button[data-ten="${t}"]`);
+    if (again) again.focus({ preventScroll: true });
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !nnOpen || !overlay.hidden || !boss.hidden || document.querySelector('dialog[open]')) return;
     e.stopImmediatePropagation(); // Esc closes Now now only, not the Missions window under it
+    if (!nnBigEl.hidden) { nnBigHide(); return; } // the ten's party first
     closeNowNowMode();
   });
   window.addEventListener('popstate', () => {
@@ -6703,6 +7299,9 @@ body.is-shake .wrap { animation: shake .4s; }
     gone = [];
     tomorrowMissions = [];
     nowNowMissions = [];
+    nnDone = null; // today's Now now tally and its crossed-off jobs go too
+    store.set('mp_nownow_done', null);
+    nnTensOpen.clear();
     openTray = null;
     pickedId = null;
     lastBankedCount = 0;

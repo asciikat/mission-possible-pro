@@ -33,6 +33,18 @@ Hood's own button in its top bar closes its window too.
   up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes and Let it go. ✕, Esc or the back gesture goes
   back to the board. Hide the list again with the gear; hiding never deletes what's in it.
 
+  **Crossed off today**: a finished job doesn't vanish. It stays under the list, crossed out, with
+  what it paid, so you can see what you've done. Newest is at the top. When five are crossed off,
+  they squash into a **stack**: one card with the five jobs still showing and what they paid
+  together. The next five are crossed out one by one under it, and when they reach five they don't
+  make a second stack: they join the first to make a **ten**, and that gets the whole screen
+  (**Ten down!!!**: police lights, a tick for each of the ten, the pay counting up, fireworks). Tap
+  or press Esc to carry on. The ten then sits in the list as a gold card; tap it to see all ten
+  jobs and what each paid, and tap again to fold it away. After that it starts again: five more
+  make a stack, five more make the next ten. A heist or promotion that lands on the tenth job is
+  shown on the same screen, not on a second one. The crossed-off list is for today, like the count:
+  it starts empty after midnight. It stays on the device it was done on, and Nuke everything clears it.
+
 Missions always opens on Now. The count on the Missions button is how many jobs
 are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
