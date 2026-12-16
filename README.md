@@ -487,7 +487,7 @@ its own sign-in when opened on its own. Nothing to configure beyond the two rule
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.
 
-## Kitty Quest (kid rewards)
+## Little Kitty Cafe (kid rewards)
 
 `kid-rewards/index.html` is a separate, standalone page for a kid, in pastel pinks and lavender
 with a kawaii cat jar, sparkles and blocky pixel edges: they log what they did

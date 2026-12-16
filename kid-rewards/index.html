@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kitty Quest</title>
+<title>Little Kitty Cafe</title>
 <meta name="claude:search" content="A cute pastel kitty-themed rewards app for kids: log activities like a bike ride or reading time, earn paw points, and trade them for cash or gifts. A kawaii cat jar with sparkly anime eyes fills with coins and hearts toward the goal reward. A PIN-locked parent mode sets points per hour or per job, the points-to-dollars rate and the reward shop, and approves requests. Also called a chore chart, allowance tracker or reward chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@ header.band{padding-bottom:0}
 </head>
 <body>
 <header class="band"><div class="wrap top">
-  <h1 id="title">Kitty Quest</h1>
+  <h1 id="title">Little Kitty Cafe</h1>
   <button class="ghost" id="openParent">Grown-ups</button>
 </div></header>
 
@@ -350,8 +350,8 @@ function line(e,controls){
 }
 function render(){
   const name=S.kid.trim();
-  $('title').textContent=name?name+"'s Kitty Quest":'Kitty Quest';
-  document.title=name?name+"'s Kitty Quest":'Kitty Quest';
+  $('title').textContent=name?name+"'s Little Kitty Cafe":'Little Kitty Cafe';
+  document.title=name?name+"'s Little Kitty Cafe":'Little Kitty Cafe';
   const b=balance(),a=avail();
   $('bal').textContent=a;
   $('dol').textContent=usd(a);
