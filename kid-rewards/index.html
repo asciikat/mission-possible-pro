@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point Quest</title>
+<meta name="claude:search" content="A kid's rewards app: log activities like a bike ride or reading time, earn points, and trade them for cash or gifts. A glass jar fills with coins toward the goal reward. A PIN-locked parent mode sets points per hour or per job, the points-to-dollars rate and the reward shop, and approves requests. Also called a chore chart, allowance tracker or reward chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#0b2a3c);--ink:light-dark(#0b3954,#fff6d6);--card:light-dark(#fffaf0,#123d55);
+--teal:light-dark(#0b3954,#061c29);--teal-ink:#fff6d6;--accent:#ff5964;--coin:#ffb703;--soft:light-dark(#0b395422,#fff6d61f);--muted:light-dark(#2f5d78,#bcd3df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button.hot{background:var(--accent);color:#fff}
+input,select{min-height:44px;border-radius:12px;border:2px solid var(--soft);background:var(--card);color:var(--ink);padding:6px 10px;width:100%}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,4vw,48px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#jar{max-width:260px}}
+#jar{width:100%;max-width:420px;display:block;margin:0 auto}
+.bal{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(56px,10vw,96px);line-height:1}
+.money{font-size:clamp(22px,3vw,30px);font-weight:800}
+.lvl{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;margin:12px 0 4px}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;max-width:360px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.act{background:var(--card);color:var(--ink);border-radius:20px;padding:14px;text-align:left;display:grid;gap:2px;box-shadow:0 5px 0 var(--soft)}
+.act b{font-size:30px;line-height:1.1}
+.act span{font-weight:800}
+.act small{color:var(--muted);font-size:14px}
+.act:active{transform:translateY(3px);box-shadow:0 2px 0 var(--soft)}
+.shop{background:var(--teal);color:var(--teal-ink)}
+.shop .muted{color:#bcd3df}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
+.rw{background:#fff6d6;color:#0b3954;border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start;position:relative}
+.rw .ic{font-size:40px;line-height:1}
+.rw .cost{font-weight:800}
+.rw .row{display:flex;gap:8px;flex-wrap:wrap}
+.rw .row button{flex:1}
+.rw.goal{box-shadow:0 0 0 4px var(--coin)}
+.rw .tag{position:absolute;top:12px;right:12px;background:var(--coin);color:#0b3954;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800}
+.rw .need{font-size:14px;color:#2f5d78}
+.list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.list li{background:var(--card);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.list .ic{font-size:26px}
+.list .what{flex:1 1 180px}
+.list .what small{display:block;color:var(--muted);font-size:14px}
+.pts{font-weight:800;white-space:nowrap}
+.pts.plus{color:light-dark(#0a7a45,#7ee2a8)}.pts.minus{color:var(--accent)}
+.pill{font-size:14px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.pill.wait{background:var(--coin);color:#0b3954}.pill.no{background:var(--accent);color:#fff}
+.muted{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,4vw,48px)}
+.empty{background:var(--card);border-radius:16px;padding:16px;color:var(--muted)}
+/* overlays */
+.ov{position:fixed;inset:0;background:#0b3954cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;display:grid;gap:14px}
+.box .big{font-size:54px;line-height:1;text-align:center}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;text-align:center}
+.step output{font-family:"Baloo 2",sans-serif;font-size:34px;font-weight:800}
+.step button{font-size:28px;padding:0}
+.preview{text-align:center;font-weight:800;font-size:20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns button{flex:1}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{font-size:26px;min-height:60px}
+.dots{display:flex;gap:12px;justify-content:center}
+.dots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink)}
+.dots i.f{background:var(--ink)}
+.err{color:var(--accent);font-weight:800;text-align:center;min-height:1.5em;margin:0}
+/* parent panel */
+#parent{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:9}
+#parent.on{display:block}
+.pp{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:12px;margin-top:16px}
+.ed{display:grid;grid-template-columns:64px minmax(0,1fr) 90px 120px 44px;gap:8px;align-items:center}
+.ed input.e{text-align:center;font-size:24px;padding:0}
+.ed.r{grid-template-columns:64px minmax(0,1fr) 110px 44px}
+.ed button{padding:0;background:transparent;color:var(--accent);font-size:22px;box-shadow:inset 0 0 0 2px var(--soft)}
+@media(max-width:560px){.ed{grid-template-columns:56px minmax(0,1fr) 44px}.ed .n{grid-column:1/-1;grid-row:2}.ed .u{grid-column:1/-1;grid-row:3}.ed.r{grid-template-columns:56px minmax(0,1fr) 44px}}
+.ed.head{font-size:14px;color:var(--muted);font-weight:800}
+@media(max-width:560px){.ed.head{display:none}}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.set label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.chk{display:flex!important;align-items:center;gap:10px;grid-template-columns:none}
+.chk input{width:24px;min-height:24px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:16px;display:none;gap:12px;align-items:center;z-index:20;font-weight:800;max-width:calc(100% - 32px)}
+#toast.on{display:flex}
+#toast button{background:var(--bg);color:var(--ink);min-height:36px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+.note{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <h1 id="title">Point Quest</h1>
+  <button class="ghost" id="openParent">Grown-ups</button>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap hero">
+  <svg id="jar" viewBox="0 0 300 340" role="img" aria-label="Coin jar"></svg>
+  <div>
+    <div class="bal"><span id="bal">0</span> <small style="font-size:.4em">points</small></div>
+    <div class="money">worth <span id="dol">$0.00</span></div>
+    <div class="lvl"><span id="lvlName">Rookie</span> · level <span id="lvlNum">1</span></div>
+    <div class="bar" aria-hidden="true"><i id="lvlBar" style="width:0"></i></div>
+    <p class="muted" id="lvlNext" style="margin:4px 0 0;font-size:15px"></p>
+    <h3 style="margin-top:22px">What did you do?</h3>
+    <div class="acts" id="acts"></div>
+  </div>
+</div></section>
+
+<section class="band shop"><div class="wrap">
+  <h2>Treasure shop</h2>
+  <p class="muted" style="margin:6px 0 0">Spend points on a gift, or swap them for cash. Tap the star to make something your goal.</p>
+  <div class="grid" id="shop"></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div><h2>Waiting for a grown-up</h2><ul class="list" id="pend"></ul></div>
+  <div><h2>My adventures</h2><ul class="list" id="hist"></ul></div>
+</div></section>
+</main>
+
+<!-- log dialog -->
+<div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logName"><div class="box">
+  <div class="big" id="logIc"></div>
+  <h2 id="logName" style="text-align:center"></h2>
+  <div class="step"><button id="minus" aria-label="Less">−</button><output id="qty"></output><button id="plus" aria-label="More">+</button></div>
+  <div class="preview" id="logPrev"></div>
+  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="logGo">I did it!</button></div>
+</div></div>
+
+<!-- cash dialog -->
+<div class="ov" id="cashOv" role="dialog" aria-modal="true" aria-labelledby="cashT"><div class="box">
+  <div class="big">💵</div>
+  <h2 id="cashT" style="text-align:center">Swap points for cash</h2>
+  <div class="step"><button id="cMinus" aria-label="Less">−</button><output id="cAmt"></output><button id="cPlus" aria-label="More">+</button></div>
+  <div class="preview" id="cPrev"></div>
+  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="cashGo">Ask for it</button></div>
+</div></div>
+
+<!-- pin dialog -->
+<div class="ov" id="pinOv" role="dialog" aria-modal="true" aria-labelledby="pinT"><div class="box" style="width:min(340px,100%)">
+  <h2 id="pinT" style="text-align:center">Grown-up PIN</h2>
+  <div class="dots" id="dots"></div>
+  <p class="err" id="pinErr"></p>
+  <div class="keys" id="keys"></div>
+  <button class="ghost" data-close>Cancel</button>
+</div></div>
+
+<!-- message dialog -->
+<div class="ov" id="msgOv" role="dialog" aria-modal="true" aria-labelledby="msgT"><div class="box">
+  <div class="big" id="msgIc"></div>
+  <h2 id="msgT" style="text-align:center"></h2>
+  <p id="msgB" style="text-align:center;margin:0"></p>
+  <div class="btns" id="msgBtns"></div>
+</div></div>
+
+<!-- parent panel -->
+<div id="parent" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="band"><div class="wrap">
+  <div class="top"><h1 id="pT">Grown-up controls</h1><button id="closeParent">Done</button></div>
+
+  <div class="pp"><h2>To approve</h2><ul class="list" id="pq" style="margin:0"></ul></div>
+
+  <div class="pp">
+    <h2>Activities and points</h2>
+    <p class="note" style="margin:0">Per hour lets your kid log in 15-minute steps. Example: Bike ride at 25 points per hour, so a 2-hour ride earns 50.</p>
+    <div class="ed head"><span>Icon</span><span>Activity</span><span class="n">Points</span><span class="u">Per</span><span></span></div>
+    <div id="edActs" style="display:grid;gap:10px"></div>
+    <button class="ghost" id="addAct">Add activity</button>
+  </div>
+
+  <div class="pp">
+    <h2>Rewards</h2>
+    <div class="ed r head"><span>Icon</span><span>Reward</span><span>Cost</span><span></span></div>
+    <div id="edRw" style="display:grid;gap:10px"></div>
+    <button class="ghost" id="addRw">Add reward</button>
+  </div>
+
+  <div class="pp">
+    <h2>Settings</h2>
+    <div class="set">
+      <label>Kid's name<input id="sName" maxlength="30"></label>
+      <label>Points for $1<input id="sRate" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>New PIN (4 digits)<input id="sPin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Leave blank to keep"></label>
+      <label class="chk"><input type="checkbox" id="sAppr"> Activities need my OK</label>
+    </div>
+    <p class="note" style="margin:0" id="rateNote"></p>
+    <h3>Give or take points</h3>
+    <div class="set">
+      <label>Points (minus to take away)<input id="bPts" type="number" step="1" inputmode="numeric"></label>
+      <label>Why<input id="bWhy" maxlength="40" placeholder="Great report card"></label>
+    </div>
+    <button id="bGo">Add to balance</button>
+    <h3>Backup</h3>
+    <p class="note" style="margin:0" id="syncNote"></p>
+    <div class="btns"><button class="ghost" id="copyBk">Copy backup</button><button class="ghost" id="resetAll">Start over</button></div>
+    <textarea id="bkIn" rows="3" placeholder="Paste a backup here, then Restore" style="width:100%;border-radius:12px;border:2px solid var(--soft);background:var(--card);color:var(--ink);font:14px/1.4 monospace;padding:8px"></textarea>
+    <button class="ghost" id="restore">Restore backup</button>
+  </div>
+</div></div></div>
+
+<div id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const KEY='pointquest.v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fresh=()=>({v:1,kid:'',pin:'1234',rate:20,approve:true,goal:'r4',updated:Date.now(),
+ acts:[
+  {id:'a1',icon:'🚲',name:'Bike ride',pts:25,unit:'hour'},
+  {id:'a2',icon:'📚',name:'Reading',pts:20,unit:'hour'},
+  {id:'a3',icon:'🎹',name:'Practice music',pts:30,unit:'hour'},
+  {id:'a4',icon:'🧹',name:'Tidy my room',pts:15,unit:'time'},
+  {id:'a5',icon:'🍽️',name:'Help with dishes',pts:10,unit:'time'},
+  {id:'a6',icon:'🐕',name:'Walk the dog',pts:10,unit:'time'},
+  {id:'a7',icon:'✏️',name:'Homework done',pts:10,unit:'time'}],
+ rewards:[
+  {id:'r1',icon:'🍦',name:'Ice cream trip',cost:60},
+  {id:'r2',icon:'🌙',name:'Stay up 30 min late',cost:40},
+  {id:'r3',icon:'🎬',name:'Pick movie night',cost:80},
+  {id:'r4',icon:'🧱',name:'New building set',cost:600}],
+ log:[]});
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const hotData=window.claude?.hot?.data;
+if(hotData&&hotData.v)S=hotData;
+if(!S||!S.v)S=fresh();
+let db=null,docRef=null,remoteReady=false;
+
+// ---------- money / points ----------
+const ok=e=>e.status==='ok';
+const isGain=e=>e.type==='earn'||e.type==='bonus';
+function balance(){return S.log.reduce((n,e)=>ok(e)?n+(isGain(e)?e.pts:-e.pts):n,0)}
+function reserved(){return S.log.reduce((n,e)=>e.status==='pending'&&!isGain(e)?n+e.pts:n,0)}
+const avail=()=>balance()-reserved();
+function lifetime(){return S.log.reduce((n,e)=>ok(e)&&e.type==='earn'?n+e.pts:n,0)}
+const usd=p=>'$'+(p/Math.max(1,S.rate)).toFixed(2);
+const LV=['Rookie','Explorer','Trailblazer','Adventurer','Hero','Champion','Superstar','Legend'];
+const STEP=250;
+const fmtQty=(q,u)=>u==='hour'?(q<1?Math.round(q*60)+' min':(q%1? q.toFixed(2).replace(/0$/,'')+' hours':q+(q===1?' hour':' hours'))):(q+(q===1?' time':' times'));
+const ptsFor=(a,q)=>Math.round(a.pts*q);
+
+// ---------- save / sync ----------
+let saveT;
+function save(){
+  S.updated=Date.now();
+  if(S.log.length>400)S.log=S.log.slice(0,400);
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(docRef&&remoteReady){clearTimeout(saveT);saveT=setTimeout(()=>docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{}),400)}
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+
+// ---------- jar ----------
+function drawJar(){
+  const goal=S.rewards.find(r=>r.id===S.goal);
+  const have=Math.max(0,avail());
+  const p=goal?Math.min(1,have/Math.max(1,goal.cost)):Math.min(1,have/500);
+  const top=70,bot=318,h=(bot-top)*p,y=bot-h;
+  let coins='';
+  const n=Math.round(p*26);
+  for(let i=0;i<n;i++){
+    const row=Math.floor(i/6),col=i%6;
+    const cx=72+col*31+(row%2?15:0),cy=bot-18-row*20;
+    if(cy<y-4||cx>232)continue;
+    coins+=`<g><ellipse cx="${cx}" cy="${cy+3}" rx="15" ry="7" fill="#c77d00"/><ellipse cx="${cx}" cy="${cy}" rx="15" ry="7" fill="var(--coin)"/><ellipse cx="${cx-3}" cy="${cy-2}" rx="6" ry="2" fill="#fff3" /></g>`;
+  }
+  const label=goal?`${Math.min(have,goal.cost)} of ${goal.cost} to`:'Pick a goal in the shop';
+  $('jar').innerHTML=`
+  <defs><clipPath id="jc"><path d="M60 70 Q48 76 48 100 L48 300 Q48 322 74 322 L226 322 Q252 322 252 300 L252 100 Q252 76 240 70Z"/></clipPath>
+  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></linearGradient></defs>
+  <ellipse cx="150" cy="330" rx="120" ry="10" fill="#0b395433"/>
+  <path d="M60 70 Q48 76 48 100 L48 300 Q48 322 74 322 L226 322 Q252 322 252 300 L252 100 Q252 76 240 70Z" fill="url(#glass)" stroke="var(--ink)" stroke-width="5"/>
+  <g clip-path="url(#jc)"><rect x="40" y="${y}" width="220" height="${h+10}" fill="#ffe08a" opacity=".55"/>${coins}</g>
+  <path d="M68 110 Q64 200 70 290" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>
+  <rect x="70" y="40" width="160" height="34" rx="10" fill="var(--accent)" stroke="var(--ink)" stroke-width="5"/>
+  <rect x="126" y="50" width="48" height="8" rx="4" fill="var(--ink)"/>
+  <rect x="78" y="150" width="144" height="74" rx="14" fill="#fff6d6" stroke="var(--ink)" stroke-width="4"/>
+  <text x="150" y="180" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28" fill="#0b3954">${goal?Math.round(p*100)+'%':''}</text>
+  <text x="150" y="${goal?205:192}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${goal?13:13}" fill="#0b3954">${esc(label)}</text>
+  ${goal?`<text x="150" y="218" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#0b3954">${esc(goal.name.slice(0,22))}</text>`:''}`;
+  $('jar').setAttribute('aria-label',goal?`Coin jar: ${Math.min(have,goal.cost)} of ${goal.cost} points saved for ${goal.name}`:'Coin jar');
+}
+
+// ---------- render ----------
+const ago=t=>{const d=new Date(t),n=new Date();const same=d.toDateString()===n.toDateString();const y=new Date(n);y.setDate(n.getDate()-1);
+  const tm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  return same?'Today '+tm:(d.toDateString()===y.toDateString()?'Yesterday '+tm:d.toLocaleDateString([], {month:'short',day:'numeric'}))};
+function line(e,controls){
+  const plus=isGain(e)&&e.pts>=0;
+  const desc=e.type==='earn'?fmtQty(e.qty,e.unit):e.type==='bonus'?'From a grown-up':e.type==='cash'?'Cash out':'Gift from the shop';
+  const pill=e.status==='pending'?'<span class="pill wait">Waiting</span>':e.status==='no'?'<span class="pill no">Not this time</span>':'';
+  return `<li><span class="ic">${esc(e.icon)}</span><span class="what"><b>${esc(e.name)}</b><small>${esc(desc)} · ${ago(e.t)}</small></span>${pill}<span class="pts ${plus?'plus':'minus'}">${plus?'+':'−'}${Math.abs(e.pts)}</span>${controls||''}</li>`;
+}
+function render(){
+  const name=S.kid.trim();
+  $('title').textContent=name?name+"'s Point Quest":'Point Quest';
+  document.title=name?name+"'s Point Quest":'Point Quest';
+  const b=balance(),a=avail();
+  $('bal').textContent=a;
+  $('dol').textContent=usd(a);
+  const life=lifetime(),lv=Math.floor(life/STEP);
+  $('lvlName').textContent=LV[Math.min(lv,LV.length-1)];
+  $('lvlNum').textContent=lv+1;
+  $('lvlBar').style.width=((life%STEP)/STEP*100)+'%';
+  $('lvlNext').textContent=`${STEP-life%STEP} more points to level ${lv+2}`;
+  $('acts').innerHTML=S.acts.map(x=>`<button class="act" data-act="${esc(x.id)}"><b>${esc(x.icon)}</b><span>${esc(x.name)}</span><small>${x.pts} points ${x.unit==='hour'?'an hour':'each time'}</small></button>`).join('')||'<p class="empty">A grown-up can add activities.</p>';
+  const rate=Math.max(1,S.rate);
+  $('shop').innerHTML=S.rewards.map(r=>{
+    const g=r.id===S.goal,can=a>=r.cost;
+    return `<div class="rw${g?' goal':''}">${g?'<span class="tag">My goal</span>':''}<span class="ic">${esc(r.icon)}</span><h3>${esc(r.name)}</h3><span class="cost">${r.cost} points</span>
+    <span class="need">${can?'You can get this!':`${r.cost-a} more points to go`}</span>
+    <div class="row"><button data-buy="${esc(r.id)}" ${can?'':'disabled style="opacity:.45"'}>Get it</button><button class="ghost" data-goal="${esc(r.id)}" aria-label="Make ${esc(r.name)} my goal">${g?'★':'☆'}</button></div></div>`}).join('')+
+    `<div class="rw"><span class="ic">💵</span><h3>Cash</h3><span class="cost">${rate} points = $1</span><span class="need">${a>=rate?`You could get up to $${Math.floor(a/rate)}`:`${rate-a} more points for $1`}</span><div class="row"><button data-cash ${a>=rate?'':'disabled style="opacity:.45"'}>Swap for cash</button></div></div>`;
+  const pend=S.log.filter(e=>e.status==='pending');
+  $('pend').innerHTML=pend.map(e=>line(e,`<button class="ghost" data-cancel="${esc(e.id)}">Cancel</button>`)).join('')||'<li class="empty">Nothing waiting. Go have an adventure!</li>';
+  const done=S.log.filter(e=>e.status!=='pending').slice(0,30);
+  $('hist').innerHTML=done.map(e=>line(e)).join('')||'<li class="empty">Your first adventure will show up here.</li>';
+  drawJar();
+  if($('parent').classList.contains('on'))renderParent();
+}
+
+// ---------- overlays ----------
+const open=id=>{$(id).classList.add('on');setTimeout(()=>$(id).querySelector('button:not([disabled])')?.focus(),20)};
+const close=id=>$(id).classList.remove('on');
+document.querySelectorAll('.ov').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close(o.id)});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=[...document.querySelectorAll('.ov.on')].pop();if(o)close(o.id);else if($('parent').classList.contains('on'))closeParent()}});
+function message(icon,title,body,buttons){
+  $('msgIc').textContent=icon;$('msgT').textContent=title;$('msgB').textContent=body;
+  $('msgBtns').innerHTML='';
+  (buttons||[{t:'Yay!',hot:1}]).forEach(b=>{const el=document.createElement('button');el.textContent=b.t;if(b.hot)el.className='hot';else el.className='ghost';el.onclick=()=>{close('msgOv');b.fn&&b.fn()};$('msgBtns').append(el)});
+  open('msgOv');
+}
+
+// ---------- toast + undo ----------
+let undoSnap=null,tT;
+function toast(msg,canUndo){
+  $('tMsg').textContent=msg;$('tUndo').style.display=canUndo?'':'none';
+  $('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),5000);
+}
+const remember=()=>{undoSnap=JSON.stringify(S.log)};
+$('tUndo').onclick=()=>{if(undoSnap){S.log=JSON.parse(undoSnap);undoSnap=null;save();toast('Undone')}};
+
+// ---------- logging ----------
+let cur=null,q=1;
+function showQty(){
+  $('qty').textContent=fmtQty(q,cur.unit);
+  $('logPrev').textContent=`= ${ptsFor(cur,q)} points (${usd(ptsFor(cur,q))})`;
+}
+$('acts').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  cur=S.acts.find(x=>x.id===b.dataset.act);if(!cur)return;
+  q=1;$('logIc').textContent=cur.icon;$('logName').textContent=cur.name;showQty();open('logOv');
+});
+$('minus').onclick=()=>{const s=cur.unit==='hour'?.25:1;q=Math.max(s,+(q-s).toFixed(2));showQty()};
+$('plus').onclick=()=>{const s=cur.unit==='hour'?.25:1;q=Math.min(cur.unit==='hour'?12:20,+(q+s).toFixed(2));showQty()};
+$('logGo').onclick=()=>{
+  const p=ptsFor(cur,q);remember();
+  S.log.unshift({id:uid(),t:Date.now(),type:'earn',name:cur.name,icon:cur.icon,qty:q,unit:cur.unit,pts:p,status:S.approve?'pending':'ok'});
+  close('logOv');save();
+  if(S.approve){message('🚀','Sent to a grown-up!',`${cur.name}, ${fmtQty(q,cur.unit)}: ${p} points once they say OK.`);toast('Waiting for a grown-up',true)}
+  else{boom();message('🎉',`+${p} points!`,`${cur.name}, ${fmtQty(q,cur.unit)}. Awesome job!`);toast(`+${p} points`,true)}
+};
+
+// ---------- shop ----------
+let cash=1;
+const showCash=()=>{$('cAmt').textContent='$'+cash;$('cPrev').textContent=`costs ${cash*Math.max(1,S.rate)} points`};
+$('shop').addEventListener('click',e=>{
+  const g=e.target.closest('[data-goal]');
+  if(g){S.goal=S.goal===g.dataset.goal?'':g.dataset.goal;save();return}
+  const by=e.target.closest('[data-buy]');
+  if(by){const r=S.rewards.find(x=>x.id===by.dataset.buy);if(!r||avail()<r.cost)return;
+    message(r.icon,`Get ${r.name}?`,`It costs ${r.cost} points. A grown-up will say OK.`,[{t:'Not yet'},{t:'Yes please!',hot:1,fn:()=>{
+      remember();S.log.unshift({id:uid(),t:Date.now(),type:'spend',name:r.name,icon:r.icon,pts:r.cost,status:'pending'});
+      if(S.goal===r.id)S.goal='';save();toast('Asked a grown-up',true)}}]);return}
+  if(e.target.closest('[data-cash]')){cash=1;showCash();open('cashOv')}
+});
+$('cMinus').onclick=()=>{cash=Math.max(1,cash-1);showCash()};
+$('cPlus').onclick=()=>{cash=Math.min(Math.floor(avail()/Math.max(1,S.rate)),cash+1)||1;showCash()};
+$('cashGo').onclick=()=>{
+  const p=cash*Math.max(1,S.rate);if(avail()<p)return;
+  remember();S.log.unshift({id:uid(),t:Date.now(),type:'cash',name:`$${cash} cash`,icon:'💵',pts:p,status:'pending'});
+  close('cashOv');save();toast(`Asked for $${cash}`,true);
+};
+$('pend').addEventListener('click',e=>{
+  const c=e.target.closest('[data-cancel]');if(!c)return;
+  remember();S.log=S.log.filter(x=>x.id!==c.dataset.cancel);save();toast('Cancelled',true);
+});
+
+// ---------- PIN ----------
+let pin='',pinOk=null;
+$('keys').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" ${k==='⌫'?'aria-label="Delete"':''}>${k}</button>`).join('');
+const dots=()=>{$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pin.length?'f':''}"></i>`).join('')};
+function askPin(then){pin='';pinOk=then;$('pinErr').textContent=S.pin==='1234'?'First time? The PIN is 1234. Change it in Settings.':'';dots();open('pinOv')}
+function key(k){
+  if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+  dots();
+  if(pin.length===4){if(pin===S.pin){close('pinOv');pinOk&&pinOk()}else{$('pinErr').textContent='Not quite. Try again.';pin='';setTimeout(dots,250)}}
+}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('pinOv').classList.contains('on')){if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')}});
+
+// ---------- parent ----------
+$('openParent').onclick=()=>askPin(()=>{renderParent(true);$('parent').classList.add('on');$('closeParent').focus()});
+function closeParent(){$('parent').classList.remove('on');render()}
+$('closeParent').onclick=closeParent;
+function renderParent(full){
+  const pend=S.log.filter(e=>e.status==='pending');
+  $('pq').innerHTML=pend.map(e=>line(e,`<span class="btns" style="flex:0 0 auto"><button class="ghost" data-no="${esc(e.id)}">No</button><button class="hot" data-yes="${esc(e.id)}">OK</button></span>`)).join('')||'<li class="empty">All caught up.</li>';
+  if(!full)return;
+  $('edActs').innerHTML=S.acts.map(a=>`<div class="ed" data-id="${esc(a.id)}"><input class="e" data-f="icon" value="${esc(a.icon)}" aria-label="Icon" maxlength="4"><input data-f="name" value="${esc(a.name)}" aria-label="Activity name" maxlength="30"><input class="n" data-f="pts" type="number" min="0" step="1" value="${a.pts}" aria-label="Points"><select class="u" data-f="unit" aria-label="Per"><option value="hour"${a.unit==='hour'?' selected':''}>per hour</option><option value="time"${a.unit==='time'?' selected':''}>each time</option></select><button data-del aria-label="Delete ${esc(a.name)}">✕</button></div>`).join('');
+  $('edRw').innerHTML=S.rewards.map(r=>`<div class="ed r" data-id="${esc(r.id)}"><input class="e" data-f="icon" value="${esc(r.icon)}" aria-label="Icon" maxlength="4"><input data-f="name" value="${esc(r.name)}" aria-label="Reward name" maxlength="30"><input class="n" data-f="cost" type="number" min="1" step="1" value="${r.cost}" aria-label="Cost in points"><button data-del aria-label="Delete ${esc(r.name)}">✕</button></div>`).join('');
+  $('sName').value=S.kid;$('sRate').value=S.rate;$('sAppr').checked=S.approve;$('sPin').value='';
+  rateNote();
+  $('syncNote').textContent=remoteReady?'Saved online for this page, so it shows the same on every device you open it on. Copy a backup now and then too.':'Saved in this browser only. Copy a backup now and then, or to move to another device.';
+}
+function rateNote(){const b=S.acts.find(a=>a.unit==='hour')||S.acts[0];
+  $('rateNote').textContent=b?`${b.name}: 2 ${b.unit==='hour'?'hours':'times'} = ${ptsFor(b,2)} points = ${usd(ptsFor(b,2))}.`:''}
+$('pq').addEventListener('click',e=>{
+  const y=e.target.closest('[data-yes]'),n=e.target.closest('[data-no]');if(!y&&!n)return;
+  const it=S.log.find(x=>x.id===(y||n).dataset[y?'yes':'no']);if(!it)return;
+  if(y&&!isGain(it)&&balance()<it.pts){toast('Not enough points for that');return}
+  remember();it.status=y?'ok':'no';it.decided=Date.now();save();
+  toast(y?`Approved ${it.name}`:`Said no to ${it.name}`,true);
+  if(y&&isGain(it))boom();
+});
+function bindEditor(box,list,blank){
+  box.addEventListener('input',e=>{
+    const row=e.target.closest('[data-id]');const it=list().find(x=>x.id===row?.dataset.id);if(!it)return;
+    const f=e.target.dataset.f;let v=e.target.value;
+    if(f==='pts'||f==='cost')v=Math.max(0,Math.round(+v||0));
+    it[f]=v;save();rateNote();
+  });
+  box.addEventListener('click',e=>{
+    if(!e.target.closest('[data-del]'))return;
+    const id=e.target.closest('[data-id]').dataset.id;const arr=list();const i=arr.findIndex(x=>x.id===id);
+    const gone=arr.splice(i,1)[0];save();renderParent(true);
+    undoSnap=null;toast(`Removed ${gone.name}`,false);
+  });
+}
+bindEditor($('edActs'),()=>S.acts);
+bindEditor($('edRw'),()=>S.rewards);
+$('addAct').onclick=()=>{S.acts.push({id:uid(),icon:'⭐',name:'New activity',pts:10,unit:'time'});save();renderParent(true);$('edActs').lastElementChild.querySelector('[data-f=name]').select()};
+$('addRw').onclick=()=>{S.rewards.push({id:uid(),icon:'🎁',name:'New reward',cost:100});save();renderParent(true);$('edRw').lastElementChild.querySelector('[data-f=name]').select()};
+$('sName').oninput=e=>{S.kid=e.target.value;save()};
+$('sRate').oninput=e=>{const v=Math.round(+e.target.value);if(v>=1){S.rate=v;save();rateNote()}};
+$('sAppr').onchange=e=>{S.approve=e.target.checked;save()};
+$('sPin').onchange=e=>{const v=e.target.value.trim();if(/^\d{4}$/.test(v)){S.pin=v;save();e.target.value='';toast('PIN changed')}else if(v)toast('PIN needs 4 numbers')};
+$('bGo').onclick=()=>{
+  const p=Math.round(+$('bPts').value);if(!p)return;
+  remember();S.log.unshift({id:uid(),t:Date.now(),type:'bonus',name:$('bWhy').value.trim()||(p>0?'Bonus points':'Points taken away'),icon:p>0?'🌟':'⚠️',pts:p,status:'ok'});
+  $('bPts').value='';$('bWhy').value='';save();renderParent(true);toast(`${p>0?'+':''}${p} points`,true);
+};
+$('copyBk').onclick=async()=>{
+  const txt=JSON.stringify(S);
+  try{await navigator.clipboard.writeText(txt);toast('Backup copied. Paste it somewhere safe.')}
+  catch(e){$('bkIn').value=txt;$('bkIn').select();toast('Select all in the box and copy it')}
+};
+$('restore').onclick=()=>{
+  try{const d=JSON.parse($('bkIn').value);if(!d.v||!Array.isArray(d.log))throw 0;
+    message('📦','Restore this backup?','It replaces everything here now.',[{t:'Cancel'},{t:'Restore',hot:1,fn:()=>{S=d;save();renderParent(true);$('bkIn').value='';toast('Backup restored')}}]);
+  }catch(e){toast('That doesn\'t look like a backup')}
+};
+$('resetAll').onclick=()=>message('🧨','Start over?','Points, history, activities and rewards all go back to the start. Copy a backup first if you might want them.',[{t:'Keep everything',hot:1},{t:'Start over',fn:()=>{const k=S.kid,p=S.pin;S=fresh();S.kid=k;S.pin=p;save();renderParent(true);toast('Fresh start')}}]);
+
+// ---------- confetti ----------
+const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function boom(){
+  if(still.matches)return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  const cols=['#ff5964','#ffb703','#2ec4b6','#0b3954','#ffffff','#4cc9f0'];
+  for(let i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:Math.random()*-15-4,s:Math.random()*8+5,r:Math.random()*6,c:cols[i%cols.length],l:120});
+  if(!raf)tick();
+}
+function tick(){
+  cx.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.l-->0);
+  for(const p of parts){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,fx.width,fx.height);
+}
+
+// ---------- online storage (claude artifact db), when available ----------
+render();
+(async()=>{
+  try{
+    db=await window.claude?.use?.('db');if(!db)return;
+    docRef=db.doc('quest/state');
+    docRef.onSnapshot(snap=>{
+      if(snap.metadata?.fromCache&&!snap.exists)return;
+      if(snap.exists){
+        const d=snap.data();
+        if(!remoteReady||(d.updated||0)>(S.updated||0)){S=JSON.parse(JSON.stringify(d));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+        remoteReady=true;render();
+      }else if(!snap.metadata?.fromCache){
+        remoteReady=true;docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{});render();
+      }
+    },()=>{});
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>

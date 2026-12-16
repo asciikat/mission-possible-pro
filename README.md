@@ -486,3 +486,18 @@ its own sign-in when opened on its own. Nothing to configure beyond the two rule
 
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.
+
+## Point Quest (kid rewards)
+
+`kid-rewards/index.html` is a separate, standalone page for a kid: they log what they did
+(a bike ride, reading, chores) and earn points, which they trade for gifts from a treasure shop
+or for cash. A coin jar fills up toward the reward they've starred as their goal.
+
+- Activities pay **per hour** (logged in 15-minute steps) or **each time**. Out of the box a bike
+  ride is 25 points an hour, so a 2-hour ride earns 50 points.
+- **Points for $1** sets the cash rate (20 by default, so 50 points is worth $2.50).
+- **Grown-ups** (PIN, 1234 until you change it) approves or turns down what's been logged and
+  every shop or cash request, edits activities, rewards and the rate, gives or takes points, and
+  copies or restores a backup. Turn off "Activities need my OK" to let points land straight away.
+- Data stays in the browser it's used in (copy a backup to move it). The PIN keeps little hands
+  out of the settings; it isn't real security.
