@@ -496,6 +496,8 @@ or for cash. The cat jar fills with coins and hearts toward the reward they've s
 
 - Activities pay **per hour** (logged in 15-minute steps) or **each time**. Out of the box a bike
   ride is 25 points an hour, so a 2-hour ride earns 50 points.
+- The shop starts with kitty and anime rewards (plushies, anime books and manga, a cat ear
+  headband, a cat café visit and more), cheapest first. Rename, reprice or delete any of them.
 - **Points for $1** sets the cash rate (20 by default, so 50 points is worth $2.50).
 - **Grown-ups** (PIN, 1234 until you change it) approves or turns down what's been logged and
   every shop or cash request, edits activities, rewards and the rate, gives or takes points, and

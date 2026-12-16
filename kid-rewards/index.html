@@ -226,6 +226,18 @@ const KEY='pointquest.v1';
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const KITTY=[
+  {id:'k1',icon:'📖',name:'Anime book or manga',cost:220},
+  {id:'k2',icon:'📚',name:'Anime book box set',cost:900},
+  {id:'k3',icon:'🧸',name:'Little kitty plushie',cost:300},
+  {id:'k4',icon:'🐈',name:'Squishy cat plushie',cost:400},
+  {id:'k5',icon:'🎀',name:'Cat ear headband',cost:160},
+  {id:'k6',icon:'🔑',name:'Anime keychain',cost:100},
+  {id:'k7',icon:'✏️',name:'Kawaii pens and notebook',cost:160},
+  {id:'k8',icon:'🎨',name:'Anime drawing kit',cost:400},
+  {id:'k9',icon:'🧋',name:'Bubble tea trip',cost:120},
+  {id:'k10',icon:'😺',name:'Kitty pajamas',cost:500},
+  {id:'k11',icon:'☕',name:'Cat café visit',cost:600}];
 const fresh=()=>({v:1,kid:'',pin:'1234',rate:20,approve:true,goal:'r4',updated:Date.now(),
  acts:[
   {id:'a1',icon:'🚲',name:'Bike ride',pts:25,unit:'hour'},
@@ -240,7 +252,8 @@ const fresh=()=>({v:1,kid:'',pin:'1234',rate:20,approve:true,goal:'r4',updated:D
   {id:'r5',icon:'🌸',name:'Kitty sticker pack',cost:50},
   {id:'r2',icon:'🌙',name:'Stay up 30 min late',cost:40},
   {id:'r3',icon:'🎬',name:'Anime movie night',cost:80},
-  {id:'r4',icon:'🐱',name:'Giant kitty plushie',cost:600}],
+  {id:'r4',icon:'🐱',name:'Giant kitty plushie',cost:600},
+  ...KITTY.map(r=>({...r}))],kitty:2,
  log:[]});
 
 let S;
@@ -248,7 +261,9 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hotData=window.claude?.hot?.data;
 if(hotData&&hotData.v)S=hotData;
 if(!S||!S.v)S=fresh();
-function kittify(d){for(const r of d.rewards||[]){if(r.id==='r4'&&r.name==='New building set'){r.name='Giant kitty plushie';r.icon='🐱'}if(r.id==='r3'&&r.name==='Pick movie night')r.name='Anime movie night'}return d}
+function kittify(d){for(const r of d.rewards||[]){if(r.id==='r4'&&r.name==='New building set'){r.name='Giant kitty plushie';r.icon='🐱'}if(r.id==='r3'&&r.name==='Pick movie night')r.name='Anime movie night'}
+  if(d.kitty!==2&&Array.isArray(d.rewards)){for(const k of KITTY)if(!d.rewards.some(r=>r.id===k.id))d.rewards.push({...k});d.kitty=2}
+  return d}
 kittify(S);
 let db=null,docRef=null,remoteReady=false;
 
@@ -347,7 +362,7 @@ function render(){
   $('lvlNext').textContent=`${STEP-life%STEP} more points to level ${lv+2}`;
   $('acts').innerHTML=S.acts.map(x=>`<button class="act" data-act="${esc(x.id)}"><b>${esc(x.icon)}</b><span>${esc(x.name)}</span><small>${x.pts} points ${x.unit==='hour'?'an hour':'each time'}</small></button>`).join('')||'<p class="empty">A grown-up can add activities.</p>';
   const rate=Math.max(1,S.rate);
-  $('shop').innerHTML=S.rewards.map(r=>{
+  $('shop').innerHTML=S.rewards.slice().sort((x,y)=>x.cost-y.cost).map(r=>{
     const g=r.id===S.goal,can=a>=r.cost;
     return `<div class="rw${g?' goal':''}">${g?'<span class="tag">My goal</span>':''}<span class="ic">${esc(r.icon)}</span><h3>${esc(r.name)}</h3><span class="cost">${r.cost} points</span>
     <span class="need">${can?'You can get this!':`${r.cost-a} more points to go`}</span>
