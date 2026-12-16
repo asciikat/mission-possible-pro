@@ -489,18 +489,19 @@ Optional: drop your own jingle next to `index.html` as
 
 ## Little Kitty Cafe (kid rewards)
 
-`kid-rewards/index.html` is a separate, standalone page for a kid, in pastel pinks and lavender
-with a kawaii cat jar, sparkles and blocky pixel edges: they log what they did
-(a bike ride, reading, chores) and earn points, which they trade for gifts from a treasure shop
-or for cash. The cat jar fills with coins and hearts toward the reward they've starred as their goal.
+`kid-rewards/index.html` is a separate, standalone page a parent keeps for their kid, in pastel
+pinks and lavender with a kawaii cat jar, sparkles and blocky pixel edges. You log what she did
+(a bike ride, reading, chores) and the points count straight away; you spend them on a treat from
+the Kitty shop or pay them out as cash. The cat jar fills with coins and hearts toward the reward
+starred as the goal.
 
-- Activities pay **per hour** (logged in 15-minute steps) or **each time**. Out of the box a bike
-  ride is 25 points an hour, so a 2-hour ride earns 50 points.
+- Activities pay **per hour** (logged in 15-minute steps) or **each time**, for today, yesterday
+  or 2 days ago. Out of the box a bike ride is 25 points an hour, so a 2-hour ride earns 50 points.
 - The shop starts with kitty and anime rewards (plushies, anime books and manga, a cat ear
   headband, a cat café visit and more), cheapest first. Rename, reprice or delete any of them.
 - **Points for $1** sets the cash rate (20 by default, so 50 points is worth $2.50).
-- **Grown-ups** (PIN, 1234 until you change it) approves or turns down what's been logged and
-  every shop or cash request, edits activities, rewards and the rate, gives or takes points, and
-  copies or restores a backup. Turn off "Activities need my OK" to let points land straight away.
-- Data stays in the browser it's used in (copy a backup to move it). The PIN keeps little hands
-  out of the settings; it isn't real security.
+- **History** lists everything, each with ✕ to remove a mistake (and Undo). **So far** shows
+  points earned this week and all time, spent on treats and paid out in cash.
+- **Settings** has her name, the rate, activities, rewards, bonus or take-away points, and
+  backup copy and restore.
+- Data stays in the browser it's used in (copy a backup to move it).

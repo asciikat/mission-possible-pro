@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Kitty Cafe</title>
-<meta name="claude:search" content="A cute pastel kitty-themed rewards app for kids: log activities like a bike ride or reading time, earn paw points, and trade them for cash or gifts. A kawaii cat jar with sparkly anime eyes fills with coins and hearts toward the goal reward. A PIN-locked parent mode sets points per hour or per job, the points-to-dollars rate and the reward shop, and approves requests. Also called a chore chart, allowance tracker or reward chart.">
+<meta name="claude:search" content="A cute pastel kitty-themed rewards tracker a parent keeps for their kid: log what the kid did, like a bike ride or reading time, to add paw points, then trade points for cash or gifts. A kawaii cat jar with sparkly anime eyes fills with coins and hearts toward the goal reward. Settings set points per hour or per job, the points-to-dollars rate and the reward shop. Also called a chore chart, allowance tracker or reward chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -57,9 +57,9 @@ header.band{padding-bottom:0}
 .rw .tag{position:absolute;top:12px;right:12px;background:var(--coin);color:#4a1f4f;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800}
 .rw .need{font-size:14px;color:#7a4a7f}
 .list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
-.list li{background:var(--card);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.list li{background:var(--card);border-radius:16px;padding:10px 10px 10px 14px;display:flex;gap:10px;align-items:center}
 .list .ic{font-size:26px}
-.list .what{flex:1 1 180px}
+.list .what{flex:1 1 0}
 .list .what small{display:block;color:var(--muted);font-size:14px}
 .pts{font-weight:800;white-space:nowrap}
 .pts.plus{color:light-dark(#b0127a,#ff9fd0)}.pts.minus{color:var(--accent)}
@@ -67,6 +67,12 @@ header.band{padding-bottom:0}
 .pill.wait{background:var(--coin);color:#4a1f4f}.pill.no{background:var(--accent);color:#fff}
 .muted{color:var(--muted)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,4vw,48px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{background:var(--card);border-radius:16px;padding:14px}
+.stats b{display:block;font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.stats small{color:var(--muted);font-size:14px;font-weight:700}
+.when{display:flex;gap:8px}.when button{flex:1;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft);padding:4px}.when button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.x{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 2px var(--soft);padding:0;width:44px}
 .empty{background:var(--card);border-radius:16px;padding:16px;color:var(--muted)}
 /* overlays */
 .ov{position:fixed;inset:0;background:#4a1f4fcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -109,7 +115,7 @@ header.band{padding-bottom:0}
 <body>
 <header class="band"><div class="wrap top">
   <h1 id="title">Little Kitty Cafe</h1>
-  <button class="ghost" id="openParent">Grown-ups</button>
+  <button class="ghost" id="openParent">Settings</button>
 </div></header>
 
 <main>
@@ -121,20 +127,20 @@ header.band{padding-bottom:0}
     <div class="lvl"><span id="lvlName">Tiny kitten</span> · level <span id="lvlNum">1</span></div>
     <div class="bar" aria-hidden="true"><i id="lvlBar" style="width:0"></i></div>
     <p class="muted" id="lvlNext" style="margin:4px 0 0;font-size:15px"></p>
-    <h3 style="margin-top:22px">What did you do?</h3>
+    <h3 style="margin-top:22px" id="didQ">What did she do?</h3>
     <div class="acts" id="acts"></div>
   </div>
 </div></section>
 
 <div class="blocks" aria-hidden="true"></div><section class="band shop"><div class="wrap">
   <h2>Kitty shop</h2>
-  <p class="muted" style="margin:6px 0 0">Spend points on a gift, or swap them for cash. Tap the star to make something your goal.</p>
+  <p class="muted" style="margin:6px 0 0">Tap Give it to spend points on a treat, or pay points out as cash. The star picks the goal the kitty jar saves for.</p>
   <div class="grid" id="shop"></div>
 </div></section>
 
 <section class="band"><div class="wrap cols">
-  <div><h2>Waiting for OK</h2><ul class="list" id="pend"></ul></div>
-  <div><h2>My adventures</h2><ul class="list" id="hist"></ul></div>
+  <div><h2>History</h2><ul class="list" id="hist"></ul></div>
+  <div><h2>So far</h2><div class="stats" id="week"></div></div>
 </div></section>
 </main>
 
@@ -144,25 +150,17 @@ header.band{padding-bottom:0}
   <h2 id="logName" style="text-align:center"></h2>
   <div class="step"><button id="minus" aria-label="Less">−</button><output id="qty"></output><button id="plus" aria-label="More">+</button></div>
   <div class="preview" id="logPrev"></div>
-  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="logGo">I did it!</button></div>
+  <div class="when" id="when"><button data-d="0" aria-pressed="true">Today</button><button data-d="1" aria-pressed="false">Yesterday</button><button data-d="2" aria-pressed="false">2 days ago</button></div>
+  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="logGo">Add points</button></div>
 </div></div>
 
 <!-- cash dialog -->
 <div class="ov" id="cashOv" role="dialog" aria-modal="true" aria-labelledby="cashT"><div class="box">
   <div class="big">💵</div>
-  <h2 id="cashT" style="text-align:center">Swap points for cash</h2>
+  <h2 id="cashT" style="text-align:center">Pay out cash</h2>
   <div class="step"><button id="cMinus" aria-label="Less">−</button><output id="cAmt"></output><button id="cPlus" aria-label="More">+</button></div>
   <div class="preview" id="cPrev"></div>
-  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="cashGo">Ask for it</button></div>
-</div></div>
-
-<!-- pin dialog -->
-<div class="ov" id="pinOv" role="dialog" aria-modal="true" aria-labelledby="pinT"><div class="box" style="width:min(340px,100%)">
-  <h2 id="pinT" style="text-align:center">Grown-up PIN</h2>
-  <div class="dots" id="dots"></div>
-  <p class="err" id="pinErr"></p>
-  <div class="keys" id="keys"></div>
-  <button class="ghost" data-close>Cancel</button>
+  <div class="btns"><button class="ghost" data-close>Cancel</button><button class="hot" id="cashGo">Pay it out</button></div>
 </div></div>
 
 <!-- message dialog -->
@@ -175,10 +173,9 @@ header.band{padding-bottom:0}
 
 <!-- parent panel -->
 <div id="parent" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="band"><div class="wrap">
-  <div class="top"><h1 id="pT">Grown-up controls</h1><button id="closeParent">Done</button></div>
+  <div class="top"><h1 id="pT">Settings</h1><button id="closeParent">Done</button></div>
 
-  <div class="pp"><h2>To approve</h2><ul class="list" id="pq" style="margin:0"></ul></div>
-
+  
   <div class="pp">
     <h2>Activities and points</h2>
     <p class="note" style="margin:0">Per hour lets your kid log in 15-minute steps. Example: Bike ride at 25 points per hour, so a 2-hour ride earns 50.</p>
@@ -195,12 +192,10 @@ header.band{padding-bottom:0}
   </div>
 
   <div class="pp">
-    <h2>Settings</h2>
+    <h2>Basics</h2>
     <div class="set">
       <label>Kid's name<input id="sName" maxlength="30"></label>
       <label>Points for $1<input id="sRate" type="number" min="1" step="1" inputmode="numeric"></label>
-      <label>New PIN (4 digits)<input id="sPin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Leave blank to keep"></label>
-      <label class="chk"><input type="checkbox" id="sAppr"> Activities need my OK</label>
     </div>
     <p class="note" style="margin:0" id="rateNote"></p>
     <h3>Give or take points</h3>
@@ -238,7 +233,7 @@ const KITTY=[
   {id:'k9',icon:'🧋',name:'Bubble tea trip',cost:120},
   {id:'k10',icon:'😺',name:'Kitty pajamas',cost:500},
   {id:'k11',icon:'☕',name:'Cat café visit',cost:600}];
-const fresh=()=>({v:1,kid:'',pin:'1234',rate:20,approve:true,goal:'r4',updated:Date.now(),
+const fresh=()=>({v:1,kid:'',rate:20,goal:'r4',updated:Date.now(),
  acts:[
   {id:'a1',icon:'🚲',name:'Bike ride',pts:25,unit:'hour'},
   {id:'a2',icon:'📚',name:'Reading',pts:20,unit:'hour'},
@@ -344,8 +339,8 @@ const ago=t=>{const d=new Date(t),n=new Date();const same=d.toDateString()===n.t
   return same?'Today '+tm:(d.toDateString()===y.toDateString()?'Yesterday '+tm:d.toLocaleDateString([], {month:'short',day:'numeric'}))};
 function line(e,controls){
   const plus=isGain(e)&&e.pts>=0;
-  const desc=e.type==='earn'?fmtQty(e.qty,e.unit):e.type==='bonus'?'From a grown-up':e.type==='cash'?'Cash out':'Gift from the shop';
-  const pill=e.status==='pending'?'<span class="pill wait">Waiting</span>':e.status==='no'?'<span class="pill no">Not this time</span>':'';
+  const desc=e.type==='earn'?fmtQty(e.qty,e.unit):e.type==='bonus'?'Bonus':e.type==='cash'?'Paid out':'Treat';
+  const pill=e.status==='pending'?'<span class="pill wait">Not counted yet</span>':e.status==='no'?'<span class="pill no">Not counted</span>':'';
   return `<li><span class="ic">${esc(e.icon)}</span><span class="what"><b>${esc(e.name)}</b><small>${esc(desc)} · ${ago(e.t)}</small></span>${pill}<span class="pts ${plus?'plus':'minus'}">${plus?'+':'−'}${Math.abs(e.pts)}</span>${controls||''}</li>`;
 }
 function render(){
@@ -360,18 +355,20 @@ function render(){
   $('lvlNum').textContent=lv+1;
   $('lvlBar').style.width=((life%STEP)/STEP*100)+'%';
   $('lvlNext').textContent=`${STEP-life%STEP} more points to level ${lv+2}`;
-  $('acts').innerHTML=S.acts.map(x=>`<button class="act" data-act="${esc(x.id)}"><b>${esc(x.icon)}</b><span>${esc(x.name)}</span><small>${x.pts} points ${x.unit==='hour'?'an hour':'each time'}</small></button>`).join('')||'<p class="empty">A grown-up can add activities.</p>';
+  $('acts').innerHTML=S.acts.map(x=>`<button class="act" data-act="${esc(x.id)}"><b>${esc(x.icon)}</b><span>${esc(x.name)}</span><small>${x.pts} points ${x.unit==='hour'?'an hour':'each time'}</small></button>`).join('')||'<p class="empty">Add activities in Settings.</p>';
   const rate=Math.max(1,S.rate);
   $('shop').innerHTML=S.rewards.slice().sort((x,y)=>x.cost-y.cost).map(r=>{
     const g=r.id===S.goal,can=a>=r.cost;
     return `<div class="rw${g?' goal':''}">${g?'<span class="tag">My goal</span>':''}<span class="ic">${esc(r.icon)}</span><h3>${esc(r.name)}</h3><span class="cost">${r.cost} points</span>
-    <span class="need">${can?'You can get this!':`${r.cost-a} more points to go`}</span>
-    <div class="row"><button data-buy="${esc(r.id)}" ${can?'':'disabled style="opacity:.45"'}>Get it</button><button class="ghost" data-goal="${esc(r.id)}" aria-label="Make ${esc(r.name)} my goal">${g?'★':'☆'}</button></div></div>`}).join('')+
-    `<div class="rw"><span class="ic">💵</span><h3>Cash</h3><span class="cost">${rate} points = $1</span><span class="need">${a>=rate?`You could get up to $${Math.floor(a/rate)}`:`${rate-a} more points for $1`}</span><div class="row"><button data-cash ${a>=rate?'':'disabled style="opacity:.45"'}>Swap for cash</button></div></div>`;
-  const pend=S.log.filter(e=>e.status==='pending');
-  $('pend').innerHTML=pend.map(e=>line(e,`<button class="ghost" data-cancel="${esc(e.id)}">Cancel</button>`)).join('')||'<li class="empty">Nothing waiting. Go have an adventure, kitty!</li>';
-  const done=S.log.filter(e=>e.status!=='pending').slice(0,30);
-  $('hist').innerHTML=done.map(e=>line(e)).join('')||'<li class="empty">Your first adventure will show up here.</li>';
+    <span class="need">${can?'Ready to give!':`${r.cost-a} more points to go`}</span>
+    <div class="row"><button data-buy="${esc(r.id)}" ${can?'':'disabled style="opacity:.45"'}>Give it</button><button class="ghost" data-goal="${esc(r.id)}" aria-label="Make ${esc(r.name)} the goal">${g?'★':'☆'}</button></div></div>`}).join('')+
+    `<div class="rw"><span class="ic">💵</span><h3>Cash</h3><span class="cost">${rate} points = $1</span><span class="need">${a>=rate?`Up to $${Math.floor(a/rate)} can be paid out`:`${rate-a} more points for $1`}</span><div class="row"><button data-cash ${a>=rate?'':'disabled style="opacity:.45"'}>Pay out cash</button></div></div>`;
+  $('didQ').textContent=name?`What did ${name} do?`:'What did she do?';
+  $('hist').innerHTML=S.log.slice(0,40).map(e=>line(e,(e.status==='pending'?`<button class="ghost" data-ok="${esc(e.id)}">Count it</button>`:'')+`<button class="x" data-rm="${esc(e.id)}" aria-label="Remove ${esc(e.name)}">✕</button>`)).join('')||'<li class="empty">Tap an activity above when she does something great. It shows up here.</li>';
+  const wk=new Date();wk.setHours(0,0,0,0);wk.setDate(wk.getDate()-((wk.getDay()+6)%7));
+  const sum=f=>S.log.reduce((n,e)=>ok(e)&&f(e)?n+e.pts:n,0);
+  const week=sum(e=>isGain(e)&&e.t>=wk.getTime()),treats=sum(e=>e.type==='spend'),paid=sum(e=>e.type==='cash');
+  $('week').innerHTML=[[week+' pts','Earned since Monday, '+usd(week)],[life+' pts','Earned all time'],[treats+' pts','Spent on treats'],[usd(paid),'Paid out in cash']].map(([b,t])=>`<div><b>${b}</b><small>${t}</small></div>`).join('');
   drawJar();
   if($('parent').classList.contains('on'))renderParent();
 }
@@ -400,7 +397,9 @@ const remember=()=>{undoSnap=JSON.stringify(S.log)};
 $('tUndo').onclick=()=>{if(undoSnap){S.log=JSON.parse(undoSnap);undoSnap=null;save();toast('Undone')}};
 
 // ---------- logging ----------
-let cur=null,q=1;
+let cur=null,q=1,day=0;
+const setDay=()=>$('when').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===day)));
+$('when').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){day=+b.dataset.d;setDay()}});
 function showQty(){
   $('qty').textContent=fmtQty(q,cur.unit);
   $('logPrev').textContent=`= ${ptsFor(cur,q)} points (${usd(ptsFor(cur,q))})`;
@@ -408,16 +407,17 @@ function showQty(){
 $('acts').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   cur=S.acts.find(x=>x.id===b.dataset.act);if(!cur)return;
-  q=1;$('logIc').textContent=cur.icon;$('logName').textContent=cur.name;showQty();open('logOv');
+  q=1;day=0;setDay();$('logIc').textContent=cur.icon;$('logName').textContent=cur.name;showQty();open('logOv');
 });
 $('minus').onclick=()=>{const s=cur.unit==='hour'?.25:1;q=Math.max(s,+(q-s).toFixed(2));showQty()};
 $('plus').onclick=()=>{const s=cur.unit==='hour'?.25:1;q=Math.min(cur.unit==='hour'?12:20,+(q+s).toFixed(2));showQty()};
 $('logGo').onclick=()=>{
   const p=ptsFor(cur,q);remember();
-  S.log.unshift({id:uid(),t:Date.now(),type:'earn',name:cur.name,icon:cur.icon,qty:q,unit:cur.unit,pts:p,status:S.approve?'pending':'ok'});
-  close('logOv');save();
-  if(S.approve){message('💌','Sent to a grown-up!',`${cur.name}, ${fmtQty(q,cur.unit)}: ${p} points once they say OK.`);toast('Waiting for a grown-up',true)}
-  else{boom();message('😻',`+${p} paw points!`,`${cur.name}, ${fmtQty(q,cur.unit)}. Purr-fect job!`);toast(`+${p} points`,true)}
+  const when=new Date();when.setDate(when.getDate()-day);
+  S.log.unshift({id:uid(),t:when.getTime(),type:'earn',name:cur.name,icon:cur.icon,qty:q,unit:cur.unit,pts:p,status:'ok'});
+  S.log.sort((x,y)=>y.t-x.t);
+  close('logOv');save();boom();
+  message('😻',`+${p} paw points!`,`${cur.name}, ${fmtQty(q,cur.unit)}. Purr-fect job${S.kid.trim()?', '+S.kid.trim():''}!`);toast(`+${p} points`,true);
 };
 
 // ---------- shop ----------
@@ -428,60 +428,38 @@ $('shop').addEventListener('click',e=>{
   if(g){S.goal=S.goal===g.dataset.goal?'':g.dataset.goal;save();return}
   const by=e.target.closest('[data-buy]');
   if(by){const r=S.rewards.find(x=>x.id===by.dataset.buy);if(!r||avail()<r.cost)return;
-    message(r.icon,`Get ${r.name}?`,`It costs ${r.cost} points. A grown-up will say OK.`,[{t:'Not yet'},{t:'Yes please!',hot:1,fn:()=>{
-      remember();S.log.unshift({id:uid(),t:Date.now(),type:'spend',name:r.name,icon:r.icon,pts:r.cost,status:'pending'});
-      if(S.goal===r.id)S.goal='';save();toast('Asked a grown-up',true)}}]);return}
+    message(r.icon,`Give ${r.name}?`,`This uses ${r.cost} of ${avail()} paw points.`,[{t:'Not yet'},{t:'Give it',hot:1,fn:()=>{
+      remember();S.log.unshift({id:uid(),t:Date.now(),type:'spend',name:r.name,icon:r.icon,pts:r.cost,status:'ok'});
+      if(S.goal===r.id)S.goal='';save();boom();toast(`Treat time: ${r.name}`,true)}}]);return}
   if(e.target.closest('[data-cash]')){cash=1;showCash();open('cashOv')}
 });
 $('cMinus').onclick=()=>{cash=Math.max(1,cash-1);showCash()};
 $('cPlus').onclick=()=>{cash=Math.min(Math.floor(avail()/Math.max(1,S.rate)),cash+1)||1;showCash()};
 $('cashGo').onclick=()=>{
   const p=cash*Math.max(1,S.rate);if(avail()<p)return;
-  remember();S.log.unshift({id:uid(),t:Date.now(),type:'cash',name:`$${cash} cash`,icon:'💵',pts:p,status:'pending'});
-  close('cashOv');save();toast(`Asked for $${cash}`,true);
+  remember();S.log.unshift({id:uid(),t:Date.now(),type:'cash',name:`$${cash} cash`,icon:'💵',pts:p,status:'ok'});
+  close('cashOv');save();toast(`Paid out $${cash}`,true);
 };
-$('pend').addEventListener('click',e=>{
-  const c=e.target.closest('[data-cancel]');if(!c)return;
-  remember();S.log=S.log.filter(x=>x.id!==c.dataset.cancel);save();toast('Cancelled',true);
+$('hist').addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]'),okb=e.target.closest('[data-ok]');
+  if(rm){const it=S.log.find(x=>x.id===rm.dataset.rm);remember();S.log=S.log.filter(x=>x!==it);save();toast(`Removed ${it?it.name:''}`,true)}
+  if(okb){const it=S.log.find(x=>x.id===okb.dataset.ok);if(!it)return;if(!isGain(it)&&balance()<it.pts){toast('Not enough points for that');return}remember();it.status='ok';save();toast(`Counted ${it.name}`,true)}
 });
 
-// ---------- PIN ----------
-let pin='',pinOk=null;
-$('keys').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" ${k==='⌫'?'aria-label="Delete"':''}>${k}</button>`).join('');
-const dots=()=>{$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pin.length?'f':''}"></i>`).join('')};
-function askPin(then){pin='';pinOk=then;$('pinErr').textContent=S.pin==='1234'?'First time? The PIN is 1234. Change it in Settings.':'';dots();open('pinOv')}
-function key(k){
-  if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
-  dots();
-  if(pin.length===4){if(pin===S.pin){close('pinOv');pinOk&&pinOk()}else{$('pinErr').textContent='Not quite. Try again.';pin='';setTimeout(dots,250)}}
-}
-$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
-document.addEventListener('keydown',e=>{if($('pinOv').classList.contains('on')){if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')}});
-
 // ---------- parent ----------
-$('openParent').onclick=()=>askPin(()=>{renderParent(true);$('parent').classList.add('on');$('closeParent').focus()});
+$('openParent').onclick=()=>{renderParent(true);$('parent').classList.add('on');$('closeParent').focus()};
 function closeParent(){$('parent').classList.remove('on');render()}
 $('closeParent').onclick=closeParent;
 function renderParent(full){
-  const pend=S.log.filter(e=>e.status==='pending');
-  $('pq').innerHTML=pend.map(e=>line(e,`<span class="btns" style="flex:0 0 auto"><button class="ghost" data-no="${esc(e.id)}">No</button><button class="hot" data-yes="${esc(e.id)}">OK</button></span>`)).join('')||'<li class="empty">All caught up.</li>';
   if(!full)return;
   $('edActs').innerHTML=S.acts.map(a=>`<div class="ed" data-id="${esc(a.id)}"><input class="e" data-f="icon" value="${esc(a.icon)}" aria-label="Icon" maxlength="4"><input data-f="name" value="${esc(a.name)}" aria-label="Activity name" maxlength="30"><input class="n" data-f="pts" type="number" min="0" step="1" value="${a.pts}" aria-label="Points"><select class="u" data-f="unit" aria-label="Per"><option value="hour"${a.unit==='hour'?' selected':''}>per hour</option><option value="time"${a.unit==='time'?' selected':''}>each time</option></select><button data-del aria-label="Delete ${esc(a.name)}">✕</button></div>`).join('');
   $('edRw').innerHTML=S.rewards.map(r=>`<div class="ed r" data-id="${esc(r.id)}"><input class="e" data-f="icon" value="${esc(r.icon)}" aria-label="Icon" maxlength="4"><input data-f="name" value="${esc(r.name)}" aria-label="Reward name" maxlength="30"><input class="n" data-f="cost" type="number" min="1" step="1" value="${r.cost}" aria-label="Cost in points"><button data-del aria-label="Delete ${esc(r.name)}">✕</button></div>`).join('');
-  $('sName').value=S.kid;$('sRate').value=S.rate;$('sAppr').checked=S.approve;$('sPin').value='';
+  $('sName').value=S.kid;$('sRate').value=S.rate;
   rateNote();
   $('syncNote').textContent=remoteReady?'Saved online for this page, so it shows the same on every device you open it on. Copy a backup now and then too.':'Saved in this browser only. Copy a backup now and then, or to move to another device.';
 }
 function rateNote(){const b=S.acts.find(a=>a.unit==='hour')||S.acts[0];
   $('rateNote').textContent=b?`${b.name}: 2 ${b.unit==='hour'?'hours':'times'} = ${ptsFor(b,2)} points = ${usd(ptsFor(b,2))}.`:''}
-$('pq').addEventListener('click',e=>{
-  const y=e.target.closest('[data-yes]'),n=e.target.closest('[data-no]');if(!y&&!n)return;
-  const it=S.log.find(x=>x.id===(y||n).dataset[y?'yes':'no']);if(!it)return;
-  if(y&&!isGain(it)&&balance()<it.pts){toast('Not enough points for that');return}
-  remember();it.status=y?'ok':'no';it.decided=Date.now();save();
-  toast(y?`Approved ${it.name}`:`Said no to ${it.name}`,true);
-  if(y&&isGain(it))boom();
-});
 function bindEditor(box,list,blank){
   box.addEventListener('input',e=>{
     const row=e.target.closest('[data-id]');const it=list().find(x=>x.id===row?.dataset.id);if(!it)return;
@@ -502,8 +480,6 @@ $('addAct').onclick=()=>{S.acts.push({id:uid(),icon:'⭐',name:'New activity',pt
 $('addRw').onclick=()=>{S.rewards.push({id:uid(),icon:'🎁',name:'New reward',cost:100});save();renderParent(true);$('edRw').lastElementChild.querySelector('[data-f=name]').select()};
 $('sName').oninput=e=>{S.kid=e.target.value;save()};
 $('sRate').oninput=e=>{const v=Math.round(+e.target.value);if(v>=1){S.rate=v;save();rateNote()}};
-$('sAppr').onchange=e=>{S.approve=e.target.checked;save()};
-$('sPin').onchange=e=>{const v=e.target.value.trim();if(/^\d{4}$/.test(v)){S.pin=v;save();e.target.value='';toast('PIN changed')}else if(v)toast('PIN needs 4 numbers')};
 $('bGo').onclick=()=>{
   const p=Math.round(+$('bPts').value);if(!p)return;
   remember();S.log.unshift({id:uid(),t:Date.now(),type:'bonus',name:$('bWhy').value.trim()||(p>0?'Bonus points':'Points taken away'),icon:p>0?'🌟':'⚠️',pts:p,status:'ok'});
@@ -519,7 +495,7 @@ $('restore').onclick=()=>{
     message('📦','Restore this backup?','It replaces everything here now.',[{t:'Cancel'},{t:'Restore',hot:1,fn:()=>{S=d;save();renderParent(true);$('bkIn').value='';toast('Backup restored')}}]);
   }catch(e){toast('That doesn\'t look like a backup')}
 };
-$('resetAll').onclick=()=>message('🧨','Start over?','Points, history, activities and rewards all go back to the start. Copy a backup first if you might want them.',[{t:'Keep everything',hot:1},{t:'Start over',fn:()=>{const k=S.kid,p=S.pin;S=fresh();S.kid=k;S.pin=p;save();renderParent(true);toast('Fresh start')}}]);
+$('resetAll').onclick=()=>message('🧨','Start over?','Points, history, activities and rewards all go back to the start. Copy a backup first if you might want them.',[{t:'Keep everything',hot:1},{t:'Start over',fn:()=>{const k=S.kid;S=fresh();S.kid=k;save();renderParent(true);toast('Fresh start')}}]);
 
 // ---------- confetti ----------
 const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf=0;const HEART=new Path2D('M0 3C-6-2-5-7-2.5-7 -1-7 0-6 0-5 0-6 1-7 2.5-7 5-7 6-2 0 3Z');
