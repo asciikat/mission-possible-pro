@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Point Quest</title>
-<meta name="claude:search" content="A kid's rewards app: log activities like a bike ride or reading time, earn points, and trade them for cash or gifts. A glass jar fills with coins toward the goal reward. A PIN-locked parent mode sets points per hour or per job, the points-to-dollars rate and the reward shop, and approves requests. Also called a chore chart, allowance tracker or reward chart.">
+<title>Kitty Quest</title>
+<meta name="claude:search" content="A cute pastel kitty-themed rewards app for kids: log activities like a bike ride or reading time, earn paw points, and trade them for cash or gifts. A kawaii cat jar with sparkly anime eyes fills with coins and hearts toward the goal reward. A PIN-locked parent mode sets points per hour or per job, the points-to-dollars rate and the reward shop, and approves requests. Also called a chore chart, allowance tracker or reward chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffd23f,#0b2a3c);--ink:light-dark(#0b3954,#fff6d6);--card:light-dark(#fffaf0,#123d55);
---teal:light-dark(#0b3954,#061c29);--teal-ink:#fff6d6;--accent:#ff5964;--coin:#ffb703;--soft:light-dark(#0b395422,#fff6d61f);--muted:light-dark(#2f5d78,#bcd3df)}
+--bg:light-dark(#ffc8dd,#2a1838);--ink:light-dark(#4a1f4f,#ffe6f1);--card:light-dark(#fff5fa,#3d2350);
+--teal:light-dark(#cdb4ff,#1d0f29);--teal-ink:light-dark(#3a1846,#ffe6f1);--accent:#ff4fa3;--coin:#ffc94d;--soft:light-dark(#4a1f4f1f,#ffe6f124);--muted:light-dark(#7a4a7f,#d9b8e3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,6vw,52px);font-weight:800}
-h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:800}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' opacity='.55'%3E%3Cpath d='M20 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Ccircle cx='90' cy='70' r='3'/%3E%3Cpath d='M80 95l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Mochiy Pop One",Nunito,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5.5vw,50px);font-weight:400}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:400}
+h3{font-size:19px;font-weight:400}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -32,47 +32,49 @@ header.band{padding-bottom:0}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,4vw,48px);align-items:center}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#jar{max-width:260px}}
 #jar{width:100%;max-width:420px;display:block;margin:0 auto}
-.bal{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(56px,10vw,96px);line-height:1}
+.bal{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:clamp(56px,10vw,96px);line-height:1}
 .money{font-size:clamp(22px,3vw,30px);font-weight:800}
 .lvl{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;margin:12px 0 4px}
 .bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;max-width:360px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
 .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
-.act{background:var(--card);color:var(--ink);border-radius:20px;padding:14px;text-align:left;display:grid;gap:2px;box-shadow:0 5px 0 var(--soft)}
+.act{background:var(--card);color:var(--ink);border-radius:18px;padding:14px;text-align:left;display:grid;gap:2px;box-shadow:0 5px 0 var(--accent);border:3px solid var(--ink)}
 .act b{font-size:30px;line-height:1.1}
 .act span{font-weight:800}
 .act small{color:var(--muted);font-size:14px}
-.act:active{transform:translateY(3px);box-shadow:0 2px 0 var(--soft)}
+.act:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accent)}
 .shop{background:var(--teal);color:var(--teal-ink)}
-.shop .muted{color:#bcd3df}
+.shop .muted{color:var(--teal-ink);opacity:.8}
+.blocks{height:28px;background:linear-gradient(90deg,var(--teal) 50%,transparent 0) 0 0/56px 14px repeat-x,linear-gradient(var(--teal),var(--teal)) 0 14px/100% 14px no-repeat}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
-.rw{background:#fff6d6;color:#0b3954;border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start;position:relative}
+.rw{background:#fff5fa;color:#4a1f4f;border:3px solid #4a1f4f;box-shadow:0 5px 0 #4a1f4f;border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start;position:relative}
 .rw .ic{font-size:40px;line-height:1}
 .rw .cost{font-weight:800}
 .rw .row{display:flex;gap:8px;flex-wrap:wrap}
 .rw .row button{flex:1}
+.rw button{background:#4a1f4f;color:#fff5fa}.rw button.ghost{background:transparent;color:#4a1f4f}
 .rw.goal{box-shadow:0 0 0 4px var(--coin)}
-.rw .tag{position:absolute;top:12px;right:12px;background:var(--coin);color:#0b3954;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800}
-.rw .need{font-size:14px;color:#2f5d78}
+.rw .tag{position:absolute;top:12px;right:12px;background:var(--coin);color:#4a1f4f;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800}
+.rw .need{font-size:14px;color:#7a4a7f}
 .list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .list li{background:var(--card);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .list .ic{font-size:26px}
 .list .what{flex:1 1 180px}
 .list .what small{display:block;color:var(--muted);font-size:14px}
 .pts{font-weight:800;white-space:nowrap}
-.pts.plus{color:light-dark(#0a7a45,#7ee2a8)}.pts.minus{color:var(--accent)}
+.pts.plus{color:light-dark(#b0127a,#ff9fd0)}.pts.minus{color:var(--accent)}
 .pill{font-size:14px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft)}
-.pill.wait{background:var(--coin);color:#0b3954}.pill.no{background:var(--accent);color:#fff}
+.pill.wait{background:var(--coin);color:#4a1f4f}.pill.no{background:var(--accent);color:#fff}
 .muted{color:var(--muted)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,4vw,48px)}
 .empty{background:var(--card);border-radius:16px;padding:16px;color:var(--muted)}
 /* overlays */
-.ov{position:fixed;inset:0;background:#0b3954cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov{position:fixed;inset:0;background:#4a1f4fcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.on{display:flex}
 .box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;display:grid;gap:14px}
 .box .big{font-size:54px;line-height:1;text-align:center}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;text-align:center}
-.step output{font-family:"Baloo 2",sans-serif;font-size:34px;font-weight:800}
+.step output{font-family:"Mochiy Pop One",sans-serif;font-size:30px}
 .step button{font-size:28px;padding:0}
 .preview{text-align:center;font-weight:800;font-size:20px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns button{flex:1}
@@ -106,17 +108,17 @@ header.band{padding-bottom:0}
 </head>
 <body>
 <header class="band"><div class="wrap top">
-  <h1 id="title">Point Quest</h1>
+  <h1 id="title">Kitty Quest</h1>
   <button class="ghost" id="openParent">Grown-ups</button>
 </div></header>
 
 <main>
 <section class="band"><div class="wrap hero">
-  <svg id="jar" viewBox="0 0 300 340" role="img" aria-label="Coin jar"></svg>
+  <svg id="jar" viewBox="0 0 300 340" role="img" aria-label="Kitty jar"></svg>
   <div>
-    <div class="bal"><span id="bal">0</span> <small style="font-size:.4em">points</small></div>
+    <div class="bal"><span id="bal">0</span> <small style="font-size:.36em">paw points</small></div>
     <div class="money">worth <span id="dol">$0.00</span></div>
-    <div class="lvl"><span id="lvlName">Rookie</span> · level <span id="lvlNum">1</span></div>
+    <div class="lvl"><span id="lvlName">Tiny kitten</span> · level <span id="lvlNum">1</span></div>
     <div class="bar" aria-hidden="true"><i id="lvlBar" style="width:0"></i></div>
     <p class="muted" id="lvlNext" style="margin:4px 0 0;font-size:15px"></p>
     <h3 style="margin-top:22px">What did you do?</h3>
@@ -124,14 +126,14 @@ header.band{padding-bottom:0}
   </div>
 </div></section>
 
-<section class="band shop"><div class="wrap">
-  <h2>Treasure shop</h2>
+<div class="blocks" aria-hidden="true"></div><section class="band shop"><div class="wrap">
+  <h2>Kitty shop</h2>
   <p class="muted" style="margin:6px 0 0">Spend points on a gift, or swap them for cash. Tap the star to make something your goal.</p>
   <div class="grid" id="shop"></div>
 </div></section>
 
 <section class="band"><div class="wrap cols">
-  <div><h2>Waiting for a grown-up</h2><ul class="list" id="pend"></ul></div>
+  <div><h2>Waiting for OK</h2><ul class="list" id="pend"></ul></div>
   <div><h2>My adventures</h2><ul class="list" id="hist"></ul></div>
 </div></section>
 </main>
@@ -235,9 +237,10 @@ const fresh=()=>({v:1,kid:'',pin:'1234',rate:20,approve:true,goal:'r4',updated:D
   {id:'a7',icon:'✏️',name:'Homework done',pts:10,unit:'time'}],
  rewards:[
   {id:'r1',icon:'🍦',name:'Ice cream trip',cost:60},
+  {id:'r5',icon:'🌸',name:'Kitty sticker pack',cost:50},
   {id:'r2',icon:'🌙',name:'Stay up 30 min late',cost:40},
-  {id:'r3',icon:'🎬',name:'Pick movie night',cost:80},
-  {id:'r4',icon:'🧱',name:'New building set',cost:600}],
+  {id:'r3',icon:'🎬',name:'Anime movie night',cost:80},
+  {id:'r4',icon:'🐱',name:'Giant kitty plushie',cost:600}],
  log:[]});
 
 let S;
@@ -245,6 +248,8 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hotData=window.claude?.hot?.data;
 if(hotData&&hotData.v)S=hotData;
 if(!S||!S.v)S=fresh();
+function kittify(d){for(const r of d.rewards||[]){if(r.id==='r4'&&r.name==='New building set'){r.name='Giant kitty plushie';r.icon='🐱'}if(r.id==='r3'&&r.name==='Pick movie night')r.name='Anime movie night'}return d}
+kittify(S);
 let db=null,docRef=null,remoteReady=false;
 
 // ---------- money / points ----------
@@ -255,7 +260,7 @@ function reserved(){return S.log.reduce((n,e)=>e.status==='pending'&&!isGain(e)?
 const avail=()=>balance()-reserved();
 function lifetime(){return S.log.reduce((n,e)=>ok(e)&&e.type==='earn'?n+e.pts:n,0)}
 const usd=p=>'$'+(p/Math.max(1,S.rate)).toFixed(2);
-const LV=['Rookie','Explorer','Trailblazer','Adventurer','Hero','Champion','Superstar','Legend'];
+const LV=['Tiny kitten','Curious kitten','Cat buddy','Brave kitty','Moon kitty','Star kitty','Kitty princess','Legendary cat queen'];
 const STEP=250;
 const fmtQty=(q,u)=>u==='hour'?(q<1?Math.round(q*60)+' min':(q%1? q.toFixed(2).replace(/0$/,'')+' hours':q+(q===1?' hour':' hours'))):(q+(q===1?' time':' times'));
 const ptsFor=(a,q)=>Math.round(a.pts*q);
@@ -276,30 +281,46 @@ function drawJar(){
   const goal=S.rewards.find(r=>r.id===S.goal);
   const have=Math.max(0,avail());
   const p=goal?Math.min(1,have/Math.max(1,goal.cost)):Math.min(1,have/500);
-  const top=70,bot=318,h=(bot-top)*p,y=bot-h;
+  const top=96,bot=322,h=(bot-top)*p,y=bot-h;
   let coins='';
-  const n=Math.round(p*26);
+  const n=Math.round(p*42);
   for(let i=0;i<n;i++){
-    const row=Math.floor(i/6),col=i%6;
-    const cx=72+col*31+(row%2?15:0),cy=bot-18-row*20;
-    if(cy<y-4||cx>232)continue;
-    coins+=`<g><ellipse cx="${cx}" cy="${cy+3}" rx="15" ry="7" fill="#c77d00"/><ellipse cx="${cx}" cy="${cy}" rx="15" ry="7" fill="var(--coin)"/><ellipse cx="${cx-3}" cy="${cy-2}" rx="6" ry="2" fill="#fff3" /></g>`;
+    const row=Math.floor(i/7),col=i%7;
+    const cx=62+col*30+(row%2?14:0),cy=bot-16-row*19;
+    if(cy<y-2||cx>240)continue;
+    coins+=i%3===1
+      ?`<path transform="translate(${cx} ${cy}) scale(1.9)" d="M0 3C-6-2-5-7-2.5-7 -1-7 0-6 0-5 0-6 1-7 2.5-7 5-7 6-2 0 3Z" fill="var(--accent)" stroke="#4a1f4f" stroke-width="1"/>`
+      :`<g><ellipse cx="${cx}" cy="${cy+3}" rx="14" ry="7" fill="#d99a1a"/><ellipse cx="${cx}" cy="${cy}" rx="14" ry="7" fill="var(--coin)"/><circle cx="${cx}" cy="${cy+1}" r="2.2" fill="#d99a1a"/><circle cx="${cx-4}" cy="${cy-2.5}" r="1.3" fill="#d99a1a"/><circle cx="${cx}" cy="${cy-3.5}" r="1.3" fill="#d99a1a"/><circle cx="${cx+4}" cy="${cy-2.5}" r="1.3" fill="#d99a1a"/></g>`;
   }
-  const label=goal?`${Math.min(have,goal.cost)} of ${goal.cost} to`:'Pick a goal in the shop';
+  const body='M40 150 Q40 92 104 92 L196 92 Q260 92 260 150 L260 292 Q260 322 230 322 L70 322 Q40 322 40 292Z';
+  const spark=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-10L2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="#fff"/>`;
+  const eye=x=>`<ellipse cx="${x}" cy="150" rx="15" ry="19" fill="#4a1f4f"/><ellipse cx="${x}" cy="156" rx="11" ry="10" fill="#b05ad6"/><circle cx="${x-5}" cy="142" r="6" fill="#fff"/><circle cx="${x+5}" cy="158" r="3" fill="#fff"/>`;
+  const label=goal?`${Math.min(have,goal.cost)} of ${goal.cost} to`:'Star a goal in the shop';
   $('jar').innerHTML=`
-  <defs><clipPath id="jc"><path d="M60 70 Q48 76 48 100 L48 300 Q48 322 74 322 L226 322 Q252 322 252 300 L252 100 Q252 76 240 70Z"/></clipPath>
-  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></linearGradient></defs>
-  <ellipse cx="150" cy="330" rx="120" ry="10" fill="#0b395433"/>
-  <path d="M60 70 Q48 76 48 100 L48 300 Q48 322 74 322 L226 322 Q252 322 252 300 L252 100 Q252 76 240 70Z" fill="url(#glass)" stroke="var(--ink)" stroke-width="5"/>
-  <g clip-path="url(#jc)"><rect x="40" y="${y}" width="220" height="${h+10}" fill="#ffe08a" opacity=".55"/>${coins}</g>
-  <path d="M68 110 Q64 200 70 290" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>
-  <rect x="70" y="40" width="160" height="34" rx="10" fill="var(--accent)" stroke="var(--ink)" stroke-width="5"/>
-  <rect x="126" y="50" width="48" height="8" rx="4" fill="var(--ink)"/>
-  <rect x="78" y="150" width="144" height="74" rx="14" fill="#fff6d6" stroke="var(--ink)" stroke-width="4"/>
-  <text x="150" y="180" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28" fill="#0b3954">${goal?Math.round(p*100)+'%':''}</text>
-  <text x="150" y="${goal?205:192}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${goal?13:13}" fill="#0b3954">${esc(label)}</text>
-  ${goal?`<text x="150" y="218" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#0b3954">${esc(goal.name.slice(0,22))}</text>`:''}`;
-  $('jar').setAttribute('aria-label',goal?`Coin jar: ${Math.min(have,goal.cost)} of ${goal.cost} points saved for ${goal.name}`:'Coin jar');
+  <defs><clipPath id="jc"><path d="${body}"/></clipPath>
+  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3f0" stop-opacity=".45"/></linearGradient></defs>
+  <ellipse cx="150" cy="330" rx="118" ry="9" fill="#4a1f4f33"/>
+  <path d="M252 290 Q298 280 290 230 Q286 205 268 214" fill="none" stroke="#4a1f4f" stroke-width="16" stroke-linecap="round"/>
+  <path d="M252 290 Q298 280 290 230 Q286 205 268 214" fill="none" stroke="#ffd6e8" stroke-width="8" stroke-linecap="round"/>
+  <path d="${body}" fill="url(#glass)"/>
+  <g clip-path="url(#jc)"><rect x="36" y="${y}" width="228" height="${h+10}" fill="#ffb3d6" opacity=".55"/>${coins}</g>
+  <path d="${body}" fill="none" stroke="#4a1f4f" stroke-width="5"/>
+  <path d="M52 118 L66 26 L136 96Z" fill="#ffd6e8" stroke="#4a1f4f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M67 92 L73 48 L108 88Z" fill="var(--accent)" opacity=".7"/>
+  <path d="M248 118 L234 26 L164 96Z" fill="#ffd6e8" stroke="#4a1f4f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M233 92 L227 48 L192 88Z" fill="var(--accent)" opacity=".7"/>
+  <path d="M58 140 Q56 200 60 280" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/>
+  ${eye(108)}${eye(192)}
+  <ellipse cx="82" cy="180" rx="15" ry="7" fill="var(--accent)" opacity=".45"/><ellipse cx="218" cy="180" rx="15" ry="7" fill="var(--accent)" opacity=".45"/>
+  <path d="M144 170 L156 170 L150 176Z" fill="var(--accent)" stroke="#4a1f4f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M136 180 Q143 189 150 180 Q157 189 164 180" fill="none" stroke="#4a1f4f" stroke-width="3.5" stroke-linecap="round"/>
+  <g stroke="#4a1f4f" stroke-width="3" stroke-linecap="round"><path d="M28 165 L68 170"/><path d="M30 184 L68 178"/><path d="M272 165 L232 170"/><path d="M270 184 L232 178"/></g>
+  <rect x="84" y="212" width="132" height="62" rx="14" fill="#fff5fa" stroke="#4a1f4f" stroke-width="4"/>
+  <text x="150" y="240" text-anchor="middle" font-family="Mochiy Pop One,sans-serif" font-size="22" fill="#4a1f4f">${goal?Math.round(p*100)+'%':'♡'}</text>
+  <text x="150" y="${goal?256:258}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11.5" fill="#4a1f4f">${esc(label)}</text>
+  ${goal?`<text x="150" y="268" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11.5" fill="#4a1f4f">${esc(goal.name.slice(0,22))}</text>`:''}
+  ${spark(22,60,1.4)}${spark(280,52,1)}${spark(14,250,.8)}${spark(150,40,.9)}`;
+  $('jar').setAttribute('aria-label',goal?`Kitty jar: ${Math.min(have,goal.cost)} of ${goal.cost} points saved for ${goal.name}`:'Kitty jar');
 }
 
 // ---------- render ----------
@@ -314,8 +335,8 @@ function line(e,controls){
 }
 function render(){
   const name=S.kid.trim();
-  $('title').textContent=name?name+"'s Point Quest":'Point Quest';
-  document.title=name?name+"'s Point Quest":'Point Quest';
+  $('title').textContent=name?name+"'s Kitty Quest":'Kitty Quest';
+  document.title=name?name+"'s Kitty Quest":'Kitty Quest';
   const b=balance(),a=avail();
   $('bal').textContent=a;
   $('dol').textContent=usd(a);
@@ -333,7 +354,7 @@ function render(){
     <div class="row"><button data-buy="${esc(r.id)}" ${can?'':'disabled style="opacity:.45"'}>Get it</button><button class="ghost" data-goal="${esc(r.id)}" aria-label="Make ${esc(r.name)} my goal">${g?'★':'☆'}</button></div></div>`}).join('')+
     `<div class="rw"><span class="ic">💵</span><h3>Cash</h3><span class="cost">${rate} points = $1</span><span class="need">${a>=rate?`You could get up to $${Math.floor(a/rate)}`:`${rate-a} more points for $1`}</span><div class="row"><button data-cash ${a>=rate?'':'disabled style="opacity:.45"'}>Swap for cash</button></div></div>`;
   const pend=S.log.filter(e=>e.status==='pending');
-  $('pend').innerHTML=pend.map(e=>line(e,`<button class="ghost" data-cancel="${esc(e.id)}">Cancel</button>`)).join('')||'<li class="empty">Nothing waiting. Go have an adventure!</li>';
+  $('pend').innerHTML=pend.map(e=>line(e,`<button class="ghost" data-cancel="${esc(e.id)}">Cancel</button>`)).join('')||'<li class="empty">Nothing waiting. Go have an adventure, kitty!</li>';
   const done=S.log.filter(e=>e.status!=='pending').slice(0,30);
   $('hist').innerHTML=done.map(e=>line(e)).join('')||'<li class="empty">Your first adventure will show up here.</li>';
   drawJar();
@@ -350,7 +371,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=[...documen
 function message(icon,title,body,buttons){
   $('msgIc').textContent=icon;$('msgT').textContent=title;$('msgB').textContent=body;
   $('msgBtns').innerHTML='';
-  (buttons||[{t:'Yay!',hot:1}]).forEach(b=>{const el=document.createElement('button');el.textContent=b.t;if(b.hot)el.className='hot';else el.className='ghost';el.onclick=()=>{close('msgOv');b.fn&&b.fn()};$('msgBtns').append(el)});
+  (buttons||[{t:'Yay! Nya~',hot:1}]).forEach(b=>{const el=document.createElement('button');el.textContent=b.t;if(b.hot)el.className='hot';else el.className='ghost';el.onclick=()=>{close('msgOv');b.fn&&b.fn()};$('msgBtns').append(el)});
   open('msgOv');
 }
 
@@ -380,8 +401,8 @@ $('logGo').onclick=()=>{
   const p=ptsFor(cur,q);remember();
   S.log.unshift({id:uid(),t:Date.now(),type:'earn',name:cur.name,icon:cur.icon,qty:q,unit:cur.unit,pts:p,status:S.approve?'pending':'ok'});
   close('logOv');save();
-  if(S.approve){message('🚀','Sent to a grown-up!',`${cur.name}, ${fmtQty(q,cur.unit)}: ${p} points once they say OK.`);toast('Waiting for a grown-up',true)}
-  else{boom();message('🎉',`+${p} points!`,`${cur.name}, ${fmtQty(q,cur.unit)}. Awesome job!`);toast(`+${p} points`,true)}
+  if(S.approve){message('💌','Sent to a grown-up!',`${cur.name}, ${fmtQty(q,cur.unit)}: ${p} points once they say OK.`);toast('Waiting for a grown-up',true)}
+  else{boom();message('😻',`+${p} paw points!`,`${cur.name}, ${fmtQty(q,cur.unit)}. Purr-fect job!`);toast(`+${p} points`,true)}
 };
 
 // ---------- shop ----------
@@ -486,19 +507,19 @@ $('restore').onclick=()=>{
 $('resetAll').onclick=()=>message('🧨','Start over?','Points, history, activities and rewards all go back to the start. Copy a backup first if you might want them.',[{t:'Keep everything',hot:1},{t:'Start over',fn:()=>{const k=S.kid,p=S.pin;S=fresh();S.kid=k;S.pin=p;save();renderParent(true);toast('Fresh start')}}]);
 
 // ---------- confetti ----------
-const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf=0;
+const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf=0;const HEART=new Path2D('M0 3C-6-2-5-7-2.5-7 -1-7 0-6 0-5 0-6 1-7 2.5-7 5-7 6-2 0 3Z');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 function boom(){
   if(still.matches)return;
   fx.width=innerWidth;fx.height=innerHeight;
-  const cols=['#ff5964','#ffb703','#2ec4b6','#0b3954','#ffffff','#4cc9f0'];
-  for(let i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:Math.random()*-15-4,s:Math.random()*8+5,r:Math.random()*6,c:cols[i%cols.length],l:120});
+  const cols=['#ff4fa3','#ffc94d','#b98bff','#ffffff','#7ee0d0','#ff9fd0'];
+  for(let i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:Math.random()*-15-4,s:Math.random()*8+5,r:Math.random()*6,c:cols[i%cols.length],l:120,k:i%3!==0});
   if(!raf)tick();
 }
 function tick(){
   cx.clearRect(0,0,fx.width,fx.height);
   parts=parts.filter(p=>p.l-->0);
-  for(const p of parts){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  for(const p of parts){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;const z=p.s/10;cx.scale(z,z);if(p.k)cx.fill(HEART);else cx.fillRect(-5,-2.5,10,5);cx.restore()}
   raf=parts.length?requestAnimationFrame(tick):0;
   if(!raf)cx.clearRect(0,0,fx.width,fx.height);
 }
@@ -513,7 +534,7 @@ render();
       if(snap.metadata?.fromCache&&!snap.exists)return;
       if(snap.exists){
         const d=snap.data();
-        if(!remoteReady||(d.updated||0)>(S.updated||0)){S=JSON.parse(JSON.stringify(d));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+        if(!remoteReady||(d.updated||0)>(S.updated||0)){S=kittify(JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
         remoteReady=true;render();
       }else if(!snap.metadata?.fromCache){
         remoteReady=true;docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{});render();

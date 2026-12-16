@@ -487,11 +487,12 @@ its own sign-in when opened on its own. Nothing to configure beyond the two rule
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.
 
-## Point Quest (kid rewards)
+## Kitty Quest (kid rewards)
 
-`kid-rewards/index.html` is a separate, standalone page for a kid: they log what they did
+`kid-rewards/index.html` is a separate, standalone page for a kid, in pastel pinks and lavender
+with a kawaii cat jar, sparkles and blocky pixel edges: they log what they did
 (a bike ride, reading, chores) and earn points, which they trade for gifts from a treasure shop
-or for cash. A coin jar fills up toward the reward they've starred as their goal.
+or for cash. The cat jar fills with coins and hearts toward the reward they've starred as their goal.
 
 - Activities pay **per hour** (logged in 15-minute steps) or **each time**. Out of the box a bike
   ride is 25 points an hour, so a 2-hour ride earns 50 points.
