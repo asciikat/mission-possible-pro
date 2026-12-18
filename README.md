@@ -442,26 +442,12 @@ changes show up on the other one within a few seconds. About 10 minutes, once.
    `asciikat.github.io` (your GitHub Pages address, without `/todo`).
 4. **Build → Firestore Database → Create database**. Pick a location near you,
    choose **production mode**, **Create**.
-5. In Firestore open the **Rules** tab, replace everything with this, then **Publish**:
-   ```
-   rules_version = '2';
-   service cloud.firestore {
-     match /databases/{database}/documents {
-       match /boards/{uid} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
-       }
-       match /homies/{uid} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
-       }
-       match /calendar/{uid} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
-       }
-     }
-   }
-   ```
-   This makes each board, Hood and calendar readable and writable only by the Google account that owns it.
-   The same rules are in `firestore.rules`. The `homies` and `calendar` lines are what turn on sync for
-   The Hood and Ezycal.
+5. In Firestore open the **Rules** tab, replace everything with the whole of `firestore.rules`, then
+   **Publish**. Each board, Hood and calendar is readable and writable only by the Google account that
+   owns it; the `homies` and `calendar` rules are what turn on sync for The Hood and Ezycal.
+   The same Firebase project also runs Little Kitty Cafe ([asciikat/lkc](https://github.com/asciikat/lkc)),
+   and publishing replaces all the rules, so always paste the whole file. It is kept identical to
+   `lkc/firestore.rules`.
 6. Click the **gear → Project settings → Your apps → Web (`</>`)**, register an
    app called `Mission Board` (no Firebase Hosting needed), and copy the
    `firebaseConfig = { ... }` values it shows.
