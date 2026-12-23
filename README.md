@@ -51,6 +51,25 @@ are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
 keyboard opens Missions and jumps to the job box.
 
+### Add to day planner
+
+Every to-do has an **Add to day planner** button: tap a job on **Now**, **Now now**, **Not now** or
+**Lock up**, or an item in **LC**. It goes into Ezycal for 30 minutes at the next free time today,
+and the to-do shows when (like **10:15am**). A Not now job goes on the day it lands.
+
+**Done in one is done in the other:**
+
+- Tick it in Ezycal and the job is finished here, with its pay, win and heist slot. An LC item gets
+  its heart filled in. If Pro was closed, it catches up when you open it.
+- Finish it here and it's crossed out in Ezycal.
+- Un-tick it in Ezycal and it comes back here, and the pay comes back off.
+
+**Take out of planner** (same place) removes it from the day. So does dropping the job, deleting the
+LC item or pushing it to Not now. Undo puts it back. To change the time, move it in Ezycal. Once a
+planned day has gone by, the button offers to add it again.
+
+It loads Ezycal's own `../calendar/link.js`, so if the calendar isn't there the button just isn't shown.
+
 ## Mission Possible Pro vs Plus vs Mission Possible
 
 All three live on `asciikat.github.io`, so on the same device they share the
@@ -134,7 +153,7 @@ anything added in one shows in the others. It loads the first time you open the 
 
 **Coming up**, at the top of every other section, lists the next three events from Ezycal (today's
 are highlighted; finished, dismissed and past events are skipped). Tap it to open the Calendar. It
-only reads Ezycal's saved events, never changes them, and refreshes when the calendar saves.
+only reads Ezycal's saved events and refreshes when the calendar saves.
 
 The count on the LC tab is how many items are still to go, across all sections. LC is
 kept apart from the jobs board: its items have their own storage and never touch jobs, cash or
@@ -480,6 +499,7 @@ call off a big score) wait about 6 seconds before syncing so Undo still works.
 The Hood (`homies/{uid}`) and Ezycal (`calendar/{uid}`) sync through the same Firebase project and the same
 Google sign-in. Sign in once with **Sign in to sync** on the board and both tabs pick it up; each also has
 its own sign-in when opened on its own. Nothing to configure beyond the two rules above.
+To-dos in the day planner sync both ways through the board, even when Ezycal isn't open.
 
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.
