@@ -43,30 +43,27 @@ in backups.
   up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes, Move to LC and Let it go. ✕, Esc, the back
   gesture or a tap on an empty bit of the screen goes back to the board. Hide the list again with the gear; hiding never deletes what's in it.
 
-  **Crossed off today**: a finished job doesn't vanish. It stays under the list, crossed out, with
-  what it paid, so you can see what you've done. Newest is at the top. When five are crossed off,
-  they squash into a **stack**: one card with the five jobs still showing and what they paid
-  together. The next five are crossed out one by one under it, and when they reach five they don't
-  make a second stack: they join the first to make a **ten**, and that gets the whole screen
-  (**Ten down!!!**: police lights, a tick for each of the ten, the pay counting up, fireworks). Tap
-  or press Esc to carry on. The ten then sits in the list as a gold card; tap it to see all ten
-  jobs and what each paid, and tap again to fold it away. After that it starts again: five more
-  make a stack, five more make the next ten. A heist or promotion that lands on the tenth job is
-  shown on the same screen, not on a second one. The crossed-off list is for today, like the count:
-  it starts empty after midnight. It stays on the device it was done on, and Nuke everything clears it.
+### Everything you finish stays, crossed off
 
-### Finished jobs stay, crossed off
+It works the same on every list: **Now**, **Now now**, **Not now**, **Lock up** and **LC**. Tick a
+to-do and its words turn into marker pen, a neon line swipes through them, then comes a "Mission
+passed" stamp and a firework. It lands under **Crossed off today**, below the list, with what it paid
+(an LC item gets a heart). Newest is at the top.
 
-Finish a job and its words turn into marker pen, a neon line swipes through them, and it lands under
-**Crossed off today** at the bottom of **Now** (and **Lock up**), with what it paid. Everything
-finished today is there, newest first: Now, Lock up, Now now, and anything ticked off in Ezycal.
-Un-tick it in Ezycal and it comes off the list.
+- **One list for the lot.** Everything finished today counts together, whichever list it was on,
+  including things ticked off in Ezycal and a cashed-in Big Score. LC also keeps its own finished
+  items crossed off in their section.
+- **Five make a stack:** one card with the five still showing and what they paid together.
+- **Ten get the whole screen** (**Ten down!!!**: police lights, a tick for each of the ten, the pay
+  counting up, fireworks). Tap or press Esc to carry on. The ten then sits in the list as a gold card;
+  tap it to see all ten, and tap again to fold it away. After that it starts again. A heist or
+  promotion that lands on the tenth is shown on the same screen, not on a second one.
+- **The "3 done" button** next to the job count is always in view; tap it to jump down to the list.
+- **Not now** jobs have **Already done**: tap the job's text. (Its round button still moves it to Now.)
+- **Not done after all?** Un-tick it in LC or Ezycal and it comes off the list.
 
-The **3 done** button next to the job count is always in view; tap it to jump down to the list. The
-list starts empty after midnight, stays on the device it was done on, and Nuke everything clears it.
-
-Done looks the same everywhere: finished LC items, the Now now stacks and Big Score prep steps are
-in marker with a line through them too.
+The list is for today: it starts empty after midnight. It stays on the device it was done on, and
+Nuke everything clears it. Big Score prep steps are in marker with a line through them too.
 
 Missions always opens on Now. The count on the Missions button is how many jobs
 are on Now. Inside the window you can switch lists, add jobs and finish them;
