@@ -24,8 +24,8 @@ Hood's own button in its top bar closes its window too.
 - **Not now**: jobs lined up for later; they land on Now at 7 AM (was "Tomorrow")
 - **Lock up**: jobs 7 days or older (was "Jail")
 - **♥ LC**: a list with no timer, split into sections (see below; was the "Sahara" button)
-- **Now now** (optional): today only. Tap **+ Now now** next to the lists (or push a job there) to
-  add it. It works like Now (stars, pay, finish), and whatever is still on it at midnight goes
+- **Now now**: today only, first in the row. Missions still opens on Now. If you hide it with the gear,
+  **+ Now now** (or pushing a job there) brings it back. It works like Now (stars, pay, finish), and whatever is still on it at midnight goes
   back to Now with its age and stars intact. Every list can move a job to Now now (**Push to Now
   now** / **Do it now now** in a job's tray), and from Now now a job can go back to Now, to Not now
   or to Notes, and a note has a **Now now** button too. Opening Now now goes into **Now now
@@ -93,7 +93,7 @@ deleted note stays deleted). Tab choices and the running timer stay on each devi
 
 ## LC
 
-**LC** (the pink heart, next to Now in Missions) is a to-do list split into sections, dressed like the Sahara app (night purple, pixel
+**LC** (the pink heart, last in the Missions row) is a to-do list split into sections, dressed like the Sahara app (night purple, pixel
 font, pixel hearts). The sections are **Plans**, **Fun**, **Friends**, **To-do**, **Fitness**,
 **Calendar**, **Lessons**, **Dreams** and **Self care**; tap one to switch, and it opens on the one you used last.
 

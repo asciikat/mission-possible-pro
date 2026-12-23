@@ -3109,6 +3109,9 @@ body.is-shake .wrap { animation: shake .4s; }
   .subtabs .tab { font-size: 19px; }
   #top-tabs .tab { padding: 16px 12px; font-size: 21px; }
   .mission-bar .frame-btn span { display: none; }
+  /* every list in view: a second line instead of scrolling sideways */
+  #mission-tabs { flex-wrap: wrap; row-gap: 0; }
+  #mission-tabs .tab { padding: 11px 0 9px; }
   .subtab-add { padding: 0 8px; font-size: 13px; }
   .count { min-width: 17px; padding: 2px 4px; font-size: 11px; }
   .stash { gap: 6px; }
@@ -3886,11 +3889,11 @@ body.is-shake .wrap { animation: shake .4s; }
       <div class="missions-panel frame-panel" id="missions-panel" role="region" aria-label="Missions" data-name="Missions">
       <div class="frame-bar mission-bar">
         <div class="tabs subtabs" id="mission-tabs" role="tablist" aria-label="Job lists">
-          <button class="tab" id="tab-active" role="tab" type="button" aria-selected="true" aria-controls="active-list">Now <span class="count" id="count-active">0</span></button>
           <button class="tab" id="tab-nownow" role="tab" type="button" aria-selected="false" aria-controls="nownow-list" tabindex="-1" hidden>Now now <span class="count" id="count-nownow">0</span></button>
-          <button class="tab" id="tab-sahara" role="tab" type="button" aria-selected="false" aria-controls="sahara-panel" aria-label="LC" tabindex="-1"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>LC <span class="count" id="count-sahara">0</span></button>
+          <button class="tab" id="tab-active" role="tab" type="button" aria-selected="true" aria-controls="active-list">Now <span class="count" id="count-active">0</span></button>
           <button class="tab" id="tab-tomorrow" role="tab" type="button" aria-selected="false" aria-controls="tomorrow-list" tabindex="-1">Not now <span class="count" id="count-tomorrow">0</span></button>
           <button class="tab" id="tab-jail" role="tab" type="button" aria-selected="false" aria-controls="jail-list" tabindex="-1">Lock up <span class="count" id="count-jail">0</span></button>
+          <button class="tab" id="tab-sahara" role="tab" type="button" aria-selected="false" aria-controls="sahara-panel" aria-label="LC" tabindex="-1"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>LC <span class="count" id="count-sahara">0</span></button>
         </div>
         <button class="subtab-add" id="add-nownow" type="button" aria-label="Add a Now now list: today only, back on Now at midnight">+ Now now</button>
         <button class="frame-btn" type="button" data-full="missions-panel" aria-label="Close Missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button>
@@ -4952,7 +4955,7 @@ body.is-shake .wrap { animation: shake .4s; }
   const tomorrowEmptyEl = $('tomorrow-empty-state');
   const nowNowListEl = $('nownow-list');
   const nowNowEmptyEl = $('nownow-empty-state');
-  const TAB_ORDER = ['active', 'nownow', 'sahara', 'tomorrow', 'jail', 'calendar', 'hood', 'notes', 'wins', 'shelf', 'hours', 'shots'];
+  const TAB_ORDER = ['nownow', 'active', 'tomorrow', 'jail', 'sahara', 'calendar', 'hood', 'notes', 'wins', 'shelf', 'hours', 'shots'];
   const TAB_EL = {
     active: tabActive, nownow: $('tab-nownow'), tomorrow: tabTomorrow, jail: tabJail, calendar: $('tab-calendar'), hood: $('tab-hood'),
     notes: $('tab-notes'), sahara: $('tab-sahara'), wins: $('tab-wins'), shelf: $('tab-shelf'), hours: $('tab-hours'), shots: $('tab-shots'),
@@ -4966,7 +4969,7 @@ body.is-shake .wrap { animation: shake .4s; }
   const PANEL_TABS = { calendar: $('calendar-panel'), hood: $('hood-panel'), notes: $('notes-panel'), wins: $('wins-panel'), shelf: $('shelf-panel'), hours: $('hours-panel'), shots: $('shots-panel'), quick: $('quick-panel') };
   // Now, Now now, Not now, Lock up and LC live inside the Missions tab; the rest have a button on the home screen.
   // LC used to be called Sahara and is still saved under that name, so nobody's list is lost.
-  const MISSION_TABS = ['active', 'nownow', 'sahara', 'tomorrow', 'jail'];
+  const MISSION_TABS = ['nownow', 'active', 'tomorrow', 'jail', 'sahara'];
   const isMissionTab = (tab) => MISSION_TABS.includes(tab);
   const tabMissions = $('tab-missions');
   const missionsPanel = $('missions-panel');
@@ -4980,8 +4983,16 @@ body.is-shake .wrap { animation: shake .4s; }
     if (!tabsOff.includes('nownow')) tabsOff = tabsOff.concat('nownow');
     store.set('mp_tabs_off', tabsOff);
   }
+  // Once: show every Missions list again (Now now used to start hidden, and Plus shares this setting).
+  // After that the gear decides.
+  if (!store.has('mp_lists_back')) {
+    store.set('mp_lists_back', true);
+    tabsOff = tabsOff.filter((t) => !MISSION_TABS.includes(t));
+    store.set('mp_tabs_off', tabsOff);
+  }
   const isTabOn = (tab) => !tabsOff.includes(tab);
   const shownTabs = () => TAB_ORDER.filter(isTabOn);
+  const firstTab = () => (isTabOn('active') ? 'active' : shownTabs()[0]); // Now, though Now now sits before it
   const calendarPanel = $('calendar-panel');
   const calendarFrame = $('calendar-frame');
   const CALENDAR_URL = '../calendar/?embed=1';
@@ -5595,7 +5606,7 @@ body.is-shake .wrap { animation: shake .4s; }
 
   function renderBoard() {
     // A tab switched off with the gear can't be the open one: fall back to the first one shown.
-    if (!isTabOn(currentTab)) { currentTab = shownTabs()[0]; openTray = null; }
+    if (!isTabOn(currentTab)) { currentTab = firstTab(); openTray = null; }
     TAB_ORDER.forEach((tab) => { TAB_EL[tab].hidden = !isTabOn(tab); });
     const onMissions = isMissionTab(currentTab);
     tabMissions.hidden = !MISSION_TABS.some(isTabOn);
@@ -7259,7 +7270,7 @@ body.is-shake .wrap { animation: shake .4s; }
   });
 
   function setTab(tab, focus) {
-    if (tab === 'missions') tab = MISSION_TABS.find(isTabOn); // Missions always opens on Now
+    if (tab === 'missions') tab = isTabOn('active') ? 'active' : MISSION_TABS.find(isTabOn); // Missions always opens on Now
     currentTab = tab;
     openTray = null;
     renderBoard();
@@ -7282,7 +7293,7 @@ body.is-shake .wrap { animation: shake .4s; }
     sfx.add();
     toast('Now now is on · jobs here go back to Now at midnight', { duration: 3600 });
   });
-  // Arrow keys step through Now, Now now, LC, Not now, Lock up.
+  // Arrow keys step through Now now, Now, Not now, Lock up, LC.
   $('mission-tabs').addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
