@@ -1219,22 +1219,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .sweep { transform-origin: 24px 24px; animation: sweep 4s linear infinite; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 
-/* ───────────────────────── pay rates and ranks (in the gear settings) ───────────────────────── */
-.rates { margin: 12px 0 0; }
-.rates > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-.rates dt { font: 600 15px/1.2 var(--font-hud); letter-spacing: .08em; text-transform: uppercase; color: var(--smog); }
-.rates dd { margin: 0; font: 900 26px/1 var(--font-display); color: var(--cash); font-variant-numeric: tabular-nums; }
-.rates .rate--gold dt { color: var(--gold); }
-.rates .rate--gold dd { color: var(--gold); }
-.rates .rate--jail dt { color: #ff8a96; }
-.modal .intel-note { margin: 12px 0 4px; font-size: 15px; }
+/* ───────────────────────── rank ladder (in the gear settings) ───────────────────────── */
 .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .ladder li {
   display: flex;
@@ -1309,6 +1294,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   color: var(--dusk-ink);
   overflow-wrap: anywhere;
 }
+.sync-status--cal { flex-basis: 100%; color: var(--gold); }
 .btn--sync { border-color: rgba(154, 107, 255, .6); color: var(--dusk-ink); }
 .btn--install { border-color: rgba(255, 61, 127, .6); color: var(--neon); }
 .icon-btn--install { color: var(--neon); border-color: rgba(255, 61, 127, .45); }
@@ -4530,6 +4516,7 @@ body.is-shake .wrap { animation: shake .4s; }
     <div class="sync" id="sync-box" hidden>
       <span class="sync-status" id="sync-status" aria-live="polite">Sync off</span>
       <button class="btn btn--sync" id="sync-btn" type="button">Sign in to sync</button>
+      <span class="sync-status sync-status--cal" id="sync-cal" aria-live="polite" hidden></span>
     </div>
     <details class="devtools">
       <summary>Dev tools</summary>
@@ -4752,18 +4739,6 @@ body.is-shake .wrap { animation: shake .4s; }
         <option value="7">Move them into Notes after a week</option>
       </select>
     </div>
-    <details class="settings-more">
-      <summary>Pay rates &amp; rules</summary>
-      <dl class="rates">
-        <div><dt>Same day</dt><dd>$50</dd></div>
-        <div><dt>Day 1–4</dt><dd>$40</dd></div>
-        <div class="rate--gold"><dt>Day 5–6 · last call</dt><dd>$100</dd></div>
-        <div class="rate--jail"><dt>Day 7+ · lock up</dt><dd>$50</dd></div>
-        <div class="rate--gold"><dt>Big score prep step</dt><dd>$25</dd></div>
-        <div class="rate--gold"><dt>The big score</dt><dd>$500</dd></div>
-      </dl>
-      <p class="intel-note">At day 14 the Five-0 come knocking. Every 5 wins scores a heist. Tap a job's stars to raise its wanted level and jump it up the list; stars cool off at 7 AM. Jobs on Not now land on Now at 7 AM and start fresh. The big score never ages.</p>
-    </details>
     <details class="settings-more">
       <summary>Rank ladder</summary>
       <ol class="ladder" id="ladder"></ol>
@@ -6175,6 +6150,8 @@ body.is-shake .wrap { animation: shake .4s; }
     jobsIn(kind).splice(jobsIn(kind).indexOf(m), 1);
     swJobFinished(m.text);
     markGone(m.id);
+    // and no device brings it in again from Ezycal before hearing that it's done
+    if (planner && ezIdNow(m.cal)) markGone(ezIdNow(m.cal));
     if (pickedId === m.id) pickedId = null;
     const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
     if (heistDone) heistsScored++;
@@ -6367,11 +6344,15 @@ body.is-shake .wrap { animation: shake .4s; }
   // end of this script; until it's there the board works as usual, without the planner buttons.
   let planner = null;
   let plannerDoc = null; // the signed-in calendar document, so it reaches other devices too
-  const calOf = (x) => (x.cal ? { cal: x.cal, calAt: x.calAt } : {});
+  // `ez` marks a job that came from Ezycal rather than the other way round. It's the day the job is
+  // for, and the job comes and goes with its event; once it's been moved here (to Not now, LC, or
+  // another time) it's 'kept' and stays put. Either way, dropping it never touches the event.
+  const calOf = (x) => (x.cal ? { cal: x.cal, calAt: x.calAt, ...(x.ez ? { ez: 'kept' } : {}) } : {});
   const plannedWhen = (x) => (planner && x.cal ? planner.when(x.cal) : null);
   const allTodos = () => [...missions, ...nowNowMissions, ...tomorrowMissions, ...sahara];
   const planSignature = () => allTodos().filter((x) => x.cal).map((x) => `${x.id}:${plannedWhen(x)}`).join('|');
   let planShown = '';
+  let matchedDay = ''; // the day matchPlanner() last ran, so a new one brings in its events
   function planChip(x, svg = ICON.plan) {
     const when = plannedWhen(x);
     return when ? h('span', { class: 'plan-chip' }, iconEl(svg), h('span', { class: 'sr-only' }, 'In the day planner: '), when) : null;
@@ -6385,6 +6366,7 @@ body.is-shake .wrap { animation: shake .4s; }
   };
   function addToPlanner(x, where) {
     const moved = !!plannedWhen(x);
+    keepJob(x);
     const p = planner.plan(x.text, x.cal, where);
     x.cal = p.id;
     savePlanned(x);
@@ -6393,8 +6375,16 @@ body.is-shake .wrap { animation: shake .4s; }
     haptic(12);
     toast(`${moved ? 'Moved to' : 'In the day planner ·'} ${planner.when(p.id)}`, { action: 'Undo', duration: 5000, onAction: () => { p.undo(); renderUI(); } });
   }
-  // Out of the planner, if it's in there and not done. Returns how to put it back.
+  // Out of the planner, if it's in there and not done. Returns how to put it back. An event made in
+  // Ezycal stays in the calendar: the job just doesn't come back for it.
   function unplan(x) {
+    if (x.ez) {
+      const id = planner && ezIdNow(x.cal);
+      if (!id || gone.includes(id)) return () => {};
+      markGone(id);
+      saveData();
+      return () => { unmarkGone(id); saveData(); };
+    }
     const out = !!planner && planner.remove(x.cal);
     return () => { if (out) planner.restore(x.cal); };
   }
@@ -6403,7 +6393,9 @@ body.is-shake .wrap { animation: shake .4s; }
     return !!ev && ev.date < window.EasyCore.toISO(new Date(t));
   };
   function takeOutOfPlanner(x) {
-    const replan = unplan(x);
+    keepJob(x);
+    const out = planner.remove(x.cal); // asked for, so an event made in Ezycal goes too
+    const replan = () => { if (out) planner.restore(x.cal); };
     renderUI();
     sfx.drop();
     toast('Out of the day planner', { action: 'Undo', duration: 5000, onAction: () => { replan(); renderUI(); } });
@@ -6542,7 +6534,7 @@ body.is-shake .wrap { animation: shake .4s; }
   // unless it hadn't heard about the plan yet. So a minute later, if the event's still open and no
   // to-do is behind it, it comes out.
   function noteLoosePlans(jobs) {
-    const loose = jobs.filter((m) => m.cal).map((m) => ({ cal: m.cal, at: Date.now() }));
+    const loose = jobs.filter((m) => m.cal).map((m) => ({ cal: m.cal, at: Date.now(), ez: !!m.ez }));
     if (loose.length) store.set('mp_plan_loose', store.get('mp_plan_loose', []).concat(loose).slice(-50));
   }
   function clearLoosePlans() {
@@ -6551,10 +6543,61 @@ body.is-shake .wrap { animation: shake .4s; }
     if (!due.length) return;
     store.set('mp_plan_loose', loose.filter((l) => !due.includes(l)));
     const live = new Set(allTodos().map((x) => x.cal));
-    due.forEach((l) => { if (!live.has(l.cal)) planner.remove(l.cal); });
+    due.forEach((l) => { if (!live.has(l.cal) && !l.ez) planner.remove(l.cal); });
   }
-  // Make the board agree with Ezycal. Runs when events change there or on another device, and
-  // after the board itself syncs.
+  // ── Today's events in Ezycal are jobs on Now ──
+  // The job's id is worked out from the event and its day, so every device makes the same job (not
+  // one each), and one that was finished or dropped doesn't come back. It's always lower than the id
+  // of a job made today, so a job that's since been moved here wins over a fresh copy.
+  function ezId(cal, day) {
+    let n = 5381;
+    for (const ch of `${cal}|${day}`) n = (n * 33 + ch.charCodeAt(0)) % 2147483647;
+    const [y, m, d] = day.split('-').map(Number);
+    return Date.UTC(y, m - 1, d - 2) + (n % DAY_MS);
+  }
+  const ezIdNow = (cal) => { const ev = planner.get(cal); return ev && ev.date ? ezId(cal, ev.date) : 0; };
+  // Moved by hand here: from now on it's an ordinary job that happens to be in the planner. It gets a
+  // new id, like any move, so another device can't take it away for no longer matching its event.
+  function keepJob(x) {
+    if (!x.ez || x.ez === 'kept') return;
+    markGone(x.id);
+    x.id = freshId();
+    x.ez = 'kept';
+    saveData();
+  }
+  // Its event was deleted or moved to another day, or the day is over: off the list it goes.
+  function dropEnded() {
+    const today = planToday();
+    const out = [];
+    ['now', 'nownow'].forEach((kind) => jobsIn(kind).filter((m) => m.ez && m.ez !== 'kept').forEach((m) => {
+      const ev = planner.get(m.cal);
+      const moved = planner.isRemoved(m.cal) || (ev && ev.date !== m.ez);
+      if (!moved && m.ez >= today) return;
+      jobsIn(kind).splice(jobsIn(kind).indexOf(m), 1);
+      markGone(m.id);
+      if (moved) out.push(m.cal);
+    }));
+    if (out.length) store.set('mp_ez_out', store.get('mp_ez_out', []).concat(out).slice(-50));
+  }
+  function bringInToday() {
+    const day = planToday();
+    const [y, m, d] = day.split('-').map(Number);
+    // already here, finished here, or just finished on another device
+    const known = new Set([...allTodos(), ...store.get('mp_planned_done', []), ...store.get('mp_plan_loose', [])].map((x) => x.cal));
+    const out = store.get('mp_ez_out', []);
+    planner.dueToday().filter((ev) => !known.has(ev.id)).forEach((ev) => {
+      let id = ezId(ev.id, day);
+      const again = out.includes(ev.id); // deleted or moved away, then put back: that's a new job
+      if (again && gone.includes(id)) id = ezId(`${ev.id}|${ev.updatedAt}`, day);
+      if (gone.includes(id)) return;
+      if (again) store.set('mp_ez_out', store.get('mp_ez_out', []).filter((cal) => cal !== ev.id));
+      missions.push({ id, text: ev.title, createdAt: new Date(y, m - 1, d).getTime(), cal: ev.id, calAt: 0, ez: day });
+      landedIds.add(id);
+    });
+  }
+
+  // Make the board agree with Ezycal. Runs when events change there or on another device, after
+  // the board itself syncs, and when the day turns over.
   function matchPlanner() {
     if (!planner) return;
     const prevCash = totalCash;
@@ -6563,9 +6606,11 @@ body.is-shake .wrap { animation: shake .4s; }
     const back = [];
     let heist = false;
     // Moved to two different lists on two devices before they synced: one event means it's one
-    // to-do, so the latest move stands.
+    // to-do, so the latest move stands. A to-do that was put in the planner from here comes before
+    // a copy another device brought in from Ezycal.
     const latest = new Map();
-    allTodos().filter((x) => x.cal).forEach((x) => { if (!latest.has(x.cal) || x.id > latest.get(x.cal).id) latest.set(x.cal, x); });
+    const beats = (a, b) => (!!a.ez === !!b.ez ? a.id > b.id : !a.ez);
+    allTodos().filter((x) => x.cal).forEach((x) => { if (!latest.has(x.cal) || beats(x, latest.get(x.cal))) latest.set(x.cal, x); });
     const extra = new Set(allTodos().filter((x) => x.cal && latest.get(x.cal) !== x));
     if (extra.size) {
       sahara.filter((x) => extra.has(x)).forEach((x) => markSaharaGone(x.id));
@@ -6593,6 +6638,16 @@ body.is-shake .wrap { animation: shake .4s; }
       return false;
     });
     const jobsMoved = done.length + back.length > 0;
+    if (jobsMoved) store.set('mp_planned_done', kept);
+    let ezMoved = false;
+    if (planner.dueToday) { // (an older Ezycal still in the browser's cache can't say)
+      const ezJobs = () => missions.concat(nowNowMissions).filter((m) => m.ez).map((m) => m.id).join();
+      const before = ezJobs();
+      dropEnded();
+      bringInToday();
+      ezMoved = ezJobs() !== before;
+    }
+    matchedDay = planToday();
     // LC items stay on their list either way, so the newest tick wins
     let lcMoved = false;
     sahara.forEach((x) => {
@@ -6620,13 +6675,12 @@ body.is-shake .wrap { animation: shake .4s; }
       renamed = lcMoved = true;
     });
     if (jobsMoved) {
-      store.set('mp_planned_done', kept);
       holdSync(); // Undo in Ezycal lasts a few seconds: let it pass before other devices hear
       saveData();
-    } else if (renamed || extra.size) saveData();
+    } else if (renamed || extra.size || ezMoved) saveData();
     if (lcMoved || extra.size) saveSahara();
     const sig = planSignature();
-    if (jobsMoved || lcMoved || renamed || extra.size || sig !== planShown) renderUI();
+    if (jobsMoved || lcMoved || renamed || extra.size || ezMoved || sig !== planShown) renderUI();
     planShown = sig;
     if (!done.length && !back.length) return;
     const gained = totalCash - prevCash;
@@ -6644,7 +6698,13 @@ body.is-shake .wrap { animation: shake .4s; }
   }
   function connectPlanner(docRef) {
     plannerDoc = docRef;
-    if (planner) planner.connect(docRef);
+    if (planner) planner.connect(docRef, calStatus);
+    if (!docRef) calStatus('');
+  }
+  // The calendar syncs on its own document, so it can be stuck while the board is fine: say so.
+  function calStatus(text, wrong) {
+    $('sync-cal').hidden = !wrong;
+    $('sync-cal').textContent = wrong ? `Ezycal: ${text}` : '';
   }
 
   // ── Now now: today only; whatever is left goes back to Now at the end of the day ──
@@ -7793,6 +7853,9 @@ body.is-shake .wrap { animation: shake .4s; }
     store.set('mp_nownow_done', null);
     store.set('mp_planned_done', []);
     store.set('mp_plan_loose', []);
+    store.set('mp_ez_out', []);
+    // today's events stay in Ezycal, but don't come straight back here
+    if (planner && planner.dueToday) planner.dueToday().forEach((ev) => markGone(ezId(ev.id, planToday())));
     nnTensOpen.clear();
     openTray = null;
     pickedId = null;
@@ -7930,7 +7993,7 @@ body.is-shake .wrap { animation: shake .4s; }
     // Same job on both: the most recent time it was put in the day planner wins.
     const takePlan = (m) => {
       const mine = [...missions, ...nowNowMissions, ...tomorrowMissions].find((x) => x.id === m.id);
-      if (mine && typeof m.cal === 'string' && (m.calAt || 0) > (mine.calAt || 0)) { mine.cal = m.cal; mine.calAt = m.calAt; }
+      if (mine && typeof m.cal === 'string' && (m.calAt || 0) > (mine.calAt || 0)) { mine.cal = m.cal; mine.calAt = m.calAt; mine.ez = m.ez; }
     };
     const takeJob = (m) => {
       if (goneSet.has(m.id)) return false;
@@ -8268,7 +8331,7 @@ body.is-shake .wrap { animation: shake .4s; }
         const remote = snap.exists ? snap.data() : null;
         // A brand-new device joining an existing board: don't copy its untouched starter jobs across.
         const untouched = totalWinsCount === 0 && totalCash === 0 && !tomorrowMissions.length
-          && missions.every((m) => STARTER_JOBS.includes(m.text));
+          && missions.every((m) => m.ez || STARTER_JOBS.includes(m.text));
         if (remote && remote.data && untouched) missions = []; // the merge below saves
         if (remote && remote.data) apply(remote.data, true);
         else await push();
@@ -8394,6 +8457,7 @@ body.is-shake .wrap { animation: shake .4s; }
   let ageSignature = '';
   const signature = () => missions.concat(nowNowMissions).map((m) => calculateDaysOld(m.createdAt)).join(',') + '|' + tomorrowMissions.length + '|' + skyPhase() + '|' + planSignature();
   function refreshIfAged() {
+    if (planner && matchedDay !== planToday()) matchPlanner(); // yesterday's events go, today's come in
     const landed = landTomorrowJobs();
     const swept = sweepQuick();
     const timedOut = landNowNowJobs();
@@ -9152,7 +9216,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (!x || typeof x.text !== 'string' || !x.text.trim() || !Number.isFinite(x.id)) return null;
     const sec = shSec(x.sec);
     return { id: x.id, sec: sec.fit || sec.cal ? 'todo' : sec.id, text: x.text.slice(0, 200), done: x.done === true, updatedAt: Number.isFinite(x.updatedAt) ? x.updatedAt : x.id,
-      ...(typeof x.cal === 'string' && x.cal ? { cal: x.cal, doneAt: Number.isFinite(x.doneAt) ? x.doneAt : 0 } : {}) }; // its event in Ezycal, and when it was last ticked
+      ...(typeof x.cal === 'string' && x.cal ? { cal: x.cal, doneAt: Number.isFinite(x.doneAt) ? x.doneAt : 0, ...(x.ez ? { ez: 'kept' } : {}) } : {}) }; // its event in Ezycal, and when it was last ticked
   }
   let sahara = (Array.isArray(store.get('mp_sahara', [])) ? store.get('mp_sahara', []) : []).map(cleanSahara).filter(Boolean);
   // Ids of items deleted on this device, so a sync or merge doesn't bring them back.
@@ -9305,7 +9369,7 @@ body.is-shake .wrap { animation: shake .4s; }
   function addToSahara(text, link = {}) {
     let id = Date.now();
     while (sahara.some((x) => x.id === id) || saharaGone.includes(id)) id++;
-    sahara.push({ id, sec: 'todo', text: text.trim().replace(/\s+/g, ' ').slice(0, 200), done: false, updatedAt: Date.now(), ...(link.cal ? { cal: link.cal, doneAt: 0 } : {}) });
+    sahara.push({ id, sec: 'todo', text: text.trim().replace(/\s+/g, ' ').slice(0, 200), done: false, updatedAt: Date.now(), ...(link.cal ? { cal: link.cal, doneAt: 0, ...(link.ez ? { ez: link.ez } : {}) } : {}) });
     holdSync();
     saveSahara();
     return () => {
@@ -13588,6 +13652,28 @@ body.is-shake .wrap { animation: shake .4s; }
     } else showCoon(false);
   }
 
+  // ── Staying up to date ─────────────────────────────────────────────────
+  // Left open for days, the app would stay on the version it started with. So when it's come back to
+  // and the site has a newer one: on the home screen it loads it, and with something open it offers to.
+  // when the site was last updated, or null with no signal
+  const siteVersion = () => fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })
+    .then((res) => (res.ok ? res.headers.get('last-modified') : null)).catch(() => null);
+  const loadedVersion = siteVersion();
+  let lookedAt = Date.now();
+  async function getNewest() {
+    if (document.hidden || Date.now() - lookedAt < 60 * 1000) return;
+    lookedAt = Date.now();
+    const newest = await siteVersion();
+    if (!newest || newest === await loadedVersion) return;
+    const root = document.documentElement.classList;
+    if (root.contains('nn-open') || root.contains('coon-open') || !overlay.hidden || !boss.hidden
+      || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(document.activeElement.tagName)) return;
+    if (root.contains('frame-open')) toast('New version ready', { action: 'Update', duration: 10000, onAction: () => location.reload() });
+    else location.reload();
+  }
+  document.addEventListener('visibilitychange', getNewest);
+  window.addEventListener('focus', getNewest);
+
   // ── Boot ───────────────────────────────────────────────────────────────
   // Arrived from the share menu (the service worker adds ?shared=1): go straight to it.
   const sharedAtBoot = /[?&]shared=1/.test(location.search);
@@ -13616,7 +13702,7 @@ body.is-shake .wrap { animation: shake .4s; }
   }))).then(() => {
     planner = window.EzycalLink ? window.EzycalLink.open({ onChange: matchPlanner }) : null;
     if (!planner) return;
-    if (plannerDoc) planner.connect(plannerDoc);
+    if (plannerDoc) planner.connect(plannerDoc, calStatus);
     renderUI();
     matchPlanner();
   }).catch(() => {});
