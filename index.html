@@ -1572,6 +1572,77 @@ body.is-shake .wrap { animation: shake .4s; }
 .modal .eyebrow { color: #ff6b7a; }
 .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
+/* ───────────────────────── put a job on Ezycal ───────────────────────── */
+.tray-btn--cal { border-color: rgba(46, 230, 200, .5); color: var(--palm); }
+.cal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 12px/1 var(--font-hud);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--palm);
+  white-space: nowrap;
+}
+.cal-tag svg { width: 13px; height: 13px; }
+.cal-tag.is-done { text-decoration: line-through; opacity: .7; }
+.nn-body .cal-tag { display: flex; margin-top: 4px; }
+.cal-modal { max-height: calc(100dvh - 24px); overflow-y: auto; border-color: rgba(46, 230, 200, .45); }
+.cal-modal .eyebrow { color: var(--palm); }
+.cal-modal .cal-job { margin: 0 0 4px; color: var(--ink); font: 600 17px/1.25 var(--font-body); overflow-wrap: anywhere; }
+.cal-label { display: block; margin: 18px 0 8px; color: var(--smog); font: 700 13px/1 var(--font-hud); letter-spacing: .14em; text-transform: uppercase; }
+.cal-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cal-opts--times { grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+.cal-opts--len { grid-template-columns: repeat(4, 1fr); }
+.cal-opt {
+  min-height: 56px;
+  padding: 0 6px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .04);
+  color: var(--ink);
+  font: 800 17px/1.05 var(--font-hud);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cal-opt[aria-pressed="true"] { border-color: var(--palm); background: rgba(46, 230, 200, .16); color: var(--palm); }
+.cal-opt:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+.cal-field {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: var(--asphalt-hi);
+  color: var(--ink);
+  color-scheme: dark;
+  font: 700 18px/1 var(--font-hud);
+}
+.cal-modal .cal-say {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--palm);
+  background: rgba(46, 230, 200, .08);
+  color: var(--ink);
+  font: 700 17px/1.3 var(--font-hud);
+  letter-spacing: .04em;
+}
+.cal-modal h2 { font-size: 34px; }
+/* the buttons stay in reach however long the choices get */
+.cal-actions {
+  position: sticky;
+  bottom: -22px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  margin: 16px -22px -22px;
+  padding: 12px 22px 22px;
+  background: var(--asphalt);
+  border-top: 1px solid var(--line);
+}
+.cal-actions .btn, .cal-actions .cal-go { min-height: 60px; }
+.cal-actions .btn { flex: none; padding: 0 12px; letter-spacing: .08em; }
+.cal-actions .cal-go { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 10px; font-size: 18px; letter-spacing: .06em; white-space: nowrap; }
+
 /* ───────────────────────── tab settings (gear) ───────────────────────── */
 .modal--tabs { border-color: rgba(255, 255, 255, .2); }
 .modal--tabs .eyebrow { color: var(--smog); }
@@ -4746,6 +4817,62 @@ body.is-shake .wrap { animation: shake .4s; }
   </form>
 </dialog>
 
+<dialog class="modal cal-modal" id="cal-sheet" aria-labelledby="cal-sheet-title">
+  <form method="dialog" id="cal-form" novalidate>
+    <p class="eyebrow">Ezycal</p>
+    <h2 id="cal-sheet-title">When?</h2>
+    <p class="cal-job" id="cal-job"></p>
+
+    <span class="cal-label" id="cal-day-label">Which day?</span>
+    <div class="cal-opts" role="group" aria-labelledby="cal-day-label">
+      <button class="cal-opt" type="button" data-day="today">Today</button>
+      <button class="cal-opt" type="button" data-day="tomorrow">Tomorrow</button>
+      <button class="cal-opt" type="button" data-day="pick">Pick a day</button>
+    </div>
+    <input class="cal-field" type="date" id="cal-date" aria-label="Pick a day" hidden>
+
+    <span class="cal-label" id="cal-when-label">Day planner</span>
+    <div class="cal-opts" role="group" aria-labelledby="cal-when-label">
+      <button class="cal-opt" type="button" data-when="next">Next free time</button>
+      <button class="cal-opt" type="button" data-when="pick">Pick a time</button>
+      <button class="cal-opt" type="button" data-when="none">No time</button>
+    </div>
+    <div id="cal-times" hidden>
+      <div class="cal-opts cal-opts--times" role="group" aria-label="Time">
+        <button class="cal-opt" type="button" data-time="08:00">8am</button>
+        <button class="cal-opt" type="button" data-time="09:00">9am</button>
+        <button class="cal-opt" type="button" data-time="10:00">10am</button>
+        <button class="cal-opt" type="button" data-time="11:00">11am</button>
+        <button class="cal-opt" type="button" data-time="12:00">12pm</button>
+        <button class="cal-opt" type="button" data-time="13:00">1pm</button>
+        <button class="cal-opt" type="button" data-time="14:00">2pm</button>
+        <button class="cal-opt" type="button" data-time="15:00">3pm</button>
+        <button class="cal-opt" type="button" data-time="16:00">4pm</button>
+        <button class="cal-opt" type="button" data-time="17:00">5pm</button>
+        <button class="cal-opt" type="button" data-time="18:00">6pm</button>
+        <button class="cal-opt" type="button" data-time="19:00">7pm</button>
+      </div>
+      <input class="cal-field" type="time" id="cal-other" aria-label="Another time" step="300">
+    </div>
+
+    <div id="cal-len-box">
+      <span class="cal-label" id="cal-len-label">How long?</span>
+      <div class="cal-opts cal-opts--len" role="group" aria-labelledby="cal-len-label">
+        <button class="cal-opt" type="button" data-len="15">15 min</button>
+        <button class="cal-opt" type="button" data-len="30">30 min</button>
+        <button class="cal-opt" type="button" data-len="60">1 hour</button>
+        <button class="cal-opt" type="button" data-len="120">2 hours</button>
+      </div>
+    </div>
+
+    <p class="cal-say" id="cal-say" aria-live="polite"></p>
+    <div class="modal-actions cal-actions">
+      <button class="btn" id="cal-cancel" type="button">Cancel</button>
+      <button class="add-btn cal-go" id="cal-go" type="submit">Add to Ezycal</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog class="modal hr-modal" id="hr-edit" aria-labelledby="hr-edit-title">
   <form method="dialog" novalidate>
     <p class="eyebrow">Hours</p>
@@ -5009,6 +5136,7 @@ body.is-shake .wrap { animation: shake .4s; }
     sahara: '<svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6l-1 6.5 3.5 3.5v1h-11v-1L10 10z"/><path d="M12 14.5V21"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>',
@@ -5295,6 +5423,8 @@ body.is-shake .wrap { animation: shake .4s; }
     } catch { sfx.jingle(); }
   }
   function haptic(pattern) {
+    // Chrome only buzzes after a tap on the page; a job finished from Ezycal at load has had none
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch { /* not supported */ }
   }
 
@@ -5537,7 +5667,7 @@ body.is-shake .wrap { animation: shake .4s; }
       meta.append(h('span', { class: 'fuse', 'aria-hidden': 'true' },
         Array.from({ length: 7 }, (_, i) => h('i', { class: i < left ? 'on' : null }))));
     }
-    meta.append(h('span', { class: 'job-age' }, age));
+    meta.append(h('span', { class: 'job-age' }, age), calTag(m));
 
     return h('li', { class: cls.join(' '), 'data-id': String(m.id), 'data-heat': String(heat) },
       five0 ? h('div', { class: 'siren' }, 'Five-0 inbound. Finish this now, homie!') : null,
@@ -5557,6 +5687,7 @@ body.is-shake .wrap { animation: shake .4s; }
           ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now')
           : h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Push to Now now'),
         jail && !nowNow ? null : h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Push to Not now'),
+        calTrayBtn(m),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
         isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
@@ -5575,11 +5706,12 @@ body.is-shake .wrap { animation: shake .4s; }
       h('button', { class: 'job-done', type: 'button', 'data-act': 'today', 'aria-label': `Move "${m.text}" to Now`, icon: ICON.sunrise }),
       h('button', { class: 'job-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open), 'aria-controls': `tray-${key}` },
         h('span', { class: 'job-text' }, m.text),
-        h('span', { class: 'job-meta' }, iconEl(ICON.moon), h('span', { class: 'job-age' }, `Lands ${landLabel(m.startsAt)}`))),
+        h('span', { class: 'job-meta' }, iconEl(ICON.moon), h('span', { class: 'job-age' }, `Lands ${landLabel(m.startsAt)}`), calTag(m))),
       h('span', { class: 'pay' }, money(calculateReward(0))),
       h('div', { class: 'job-tray', id: `tray-${key}`, hidden: !open },
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Do it now'),
         h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Do it now now'),
+        calTrayBtn(m),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
         isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
@@ -6002,6 +6134,9 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0) { kind = 'nownow'; index = nowNowMissions.findIndex((m) => m.id === id); }
     return { kind, index };
   }
+  // A job put on Ezycal carries a link code (`cal`) that moving it between lists must keep,
+  // because a move gives the job a new id.
+  const keepCal = (m) => (m && m.cal ? { cal: m.cal } : {});
   const freshId = () => {
     let id = Date.now();
     while ([missions, nowNowMissions, tomorrowMissions].some((l) => l.some((x) => x.id === id))) id++;
@@ -6024,9 +6159,10 @@ body.is-shake .wrap { animation: shake .4s; }
   function completeMission(id, btn) {
     const { kind, index } = locate(id);
     if (index < 0) return;
-    const card = btn.closest('.job, .nn-card');
-    const doneCls = card.classList.contains('nn-card') ? 'is-won' : 'is-done';
-    if (card.classList.contains(doneCls)) return;
+    // `btn` is missing when Ezycal ticked this job off while its card isn't on screen
+    const card = btn ? btn.closest('.job, .nn-card') : null;
+    const doneCls = card && card.classList.contains('nn-card') ? 'is-won' : 'is-done';
+    if (card && card.classList.contains(doneCls)) return;
     const m = jobsIn(kind)[index];
     const reward = calculateReward(calculateDaysOld(m.createdAt));
     const wasWanted = heatOf(m) > 0;
@@ -6039,6 +6175,7 @@ body.is-shake .wrap { animation: shake .4s; }
     jobsIn(kind).splice(index, 1);
     swJobFinished(m.text);
     markGone(id);
+    calJobDone(m);
     if (pickedId === id) pickedId = null;
     const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
     if (heistDone) heistsScored++;
@@ -6052,9 +6189,11 @@ body.is-shake .wrap { animation: shake .4s; }
 
     sfx.coin();
     haptic(25);
-    floatText(btn, `+${money(reward)}`);
-    const r = btn.getBoundingClientRect();
-    confetti.burst(14, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    if (btn) {
+      floatText(btn, `+${money(reward)}`);
+      const r = btn.getBoundingClientRect();
+      confetti.burst(14, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    }
     animateCash(prevCash, totalCash);
 
     const newRank = rankIndex(totalCash);
@@ -6070,7 +6209,7 @@ body.is-shake .wrap { animation: shake .4s; }
       if (wasWanted) sfx.sirenDown();
     };
     if (doneCls === 'is-won') nnCelebrate(btn, !!(nn && nn.stacked), party);
-    if (reduceMotion()) { finish(); return; }
+    if (!card || reduceMotion()) { finish(); return; }
     card.classList.add(doneCls);
     setTimeout(() => collapseThen(card, finish), 430);
   }
@@ -6146,7 +6285,7 @@ body.is-shake .wrap { animation: shake .4s; }
     // A moved job gets a fresh id and the old one is marked gone, so the move
     // carries over to other devices instead of leaving a copy in both lists.
     const newId = freshId();
-    const item = { id: newId, text: m.text, startsAt: nextMorning(now()) };
+    const item = { id: newId, text: m.text, startsAt: nextMorning(now()), ...keepCal(m) };
     tomorrowMissions.push(item);
     markGone(m.id);
     if (pickedId === id) pickedId = null;
@@ -6174,7 +6313,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0) return;
     const [m] = tomorrowMissions.splice(index, 1);
     const newId = freshId();
-    missions.push({ id: newId, text: m.text, createdAt: now() });
+    missions.push({ id: newId, text: m.text, createdAt: now(), ...keepCal(m) });
     markGone(m.id);
     justAddedId = newId;
     openTray = null;
@@ -6277,7 +6416,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0) return;
     const [m] = tomorrowMissions.splice(index, 1);
     const newId = freshId();
-    nowNowMissions.push({ id: newId, text: m.text, createdAt: now(), expiresAt: endOfDay(now()) });
+    nowNowMissions.push({ id: newId, text: m.text, createdAt: now(), expiresAt: endOfDay(now()), ...keepCal(m) });
     markGone(m.id);
     justAddedId = newId;
     openTray = null;
@@ -6586,11 +6725,12 @@ body.is-shake .wrap { animation: shake .4s; }
     if (m.id === nnJustAdded) cls.push('is-new');
     const li = h('li', { class: cls.join(' '), 'data-id': String(m.id) },
       h('button', { class: 'nn-done', type: 'button', 'data-act': 'done', 'aria-label': `Done: "${m.text}" (+${money(reward)})`, icon: ICON.check }),
-      h('button', { class: 'nn-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open) }, h('span', { class: 'nn-text' }, m.text)),
+      h('button', { class: 'nn-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open) }, h('span', { class: 'nn-text' }, m.text), calTag(m)),
       h('span', { class: 'nn-pay' }, `+${money(reward)}`),
       open ? h('div', { class: 'nn-tray' },
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now'),
         h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Tomorrow'),
+        calTrayBtn(m),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
         isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Let it go')) : null);
@@ -6738,6 +6878,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'drop') dropMission(id, btn);
     else if (act === 'note') jobToNote(id);
     else if (act === 'sahara') jobToSahara(id);
+    else if (act === 'ezycal') openCalSheet(id);
   });
   // A ten opens up to show all ten jobs (and closes again).
   nnXListEl.addEventListener('click', (e) => {
@@ -6771,7 +6912,7 @@ body.is-shake .wrap { animation: shake .4s; }
     due.forEach((m) => {
       let id = m.id;
       while (missions.some((x) => x.id === id)) id++;
-      missions.push({ id, text: m.text, createdAt: m.startsAt });
+      missions.push({ id, text: m.text, createdAt: m.startsAt, ...keepCal(m) });
       landedIds.add(id);
       pay += calculateReward(calculateDaysOld(m.startsAt));
     });
@@ -7246,6 +7387,7 @@ body.is-shake .wrap { animation: shake .4s; }
       else if (act === 'nownow') tomorrowToNowNow(id);
       else if (act === 'note') jobToNote(id);
       else if (act === 'sahara') jobToSahara(id);
+      else if (act === 'ezycal') openCalSheet(id);
       else if (act === 'drop') dropTomorrow(id, card);
       return;
     }
@@ -7257,6 +7399,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'today') nowNowToToday(id, card);
     else if (act === 'note') jobToNote(id);
     else if (act === 'sahara') jobToSahara(id);
+    else if (act === 'ezycal') openCalSheet(id);
     else if (act === 'heat') raiseHeat(id, btn);
     else if (act === 'cool') coolDown(id, card);
   }
@@ -13063,6 +13206,215 @@ body.is-shake .wrap { animation: shake .4s; }
     } else showCoon(false);
   }
 
+  // ── Put a job on Ezycal ────────────────────────────────────────────────
+  // Any job (Now, Now now, Not now, Lock up) can go on Ezycal with a day, a time and a length, and
+  // the two stay in step: finish the job here and Ezycal crosses it out; tick it off in Ezycal and
+  // the job is finished here, just as if you'd tapped it. Each app only ever writes its own data:
+  //  - here -> Ezycal: a small note left in storage ("mplink.cal.<id>"). Ezycal picks it up and
+  //    adds or crosses out the event itself, so its own saving and sync are never disturbed.
+  //  - Ezycal -> here: read straight from Ezycal's saved events (same site, so same storage), the
+  //    way Coming up does. An event with a `todoId` that is done finishes the job with that code.
+  // The job's link code is `cal` on the job. It stays through every move between lists.
+  const CAL_NOTE = 'mplink.cal.';
+  let calRaw = null;
+  let calList = [];
+  function calItems() {
+    let raw = null;
+    try { raw = localStorage.getItem(EZYCAL_KEY); } catch { raw = null; }
+    if (raw === calRaw) return calList;
+    calRaw = raw;
+    let data = null;
+    try { data = JSON.parse(raw); } catch { data = null; }
+    calList = data && data.items && typeof data.items === 'object'
+      ? Object.values(data.items).filter((it) => it && typeof it.todoId === 'string' && it.todoId && !it.deleted)
+      : [];
+    return calList;
+  }
+  const calItemFor = (code) => (code ? calItems().find((it) => it.todoId === code) || null : null);
+  const calSignature = () => calItems().map((it) => `${it.todoId}|${it.date}|${it.time}|${it.status}`).join(';');
+  const calAllJobs = () => missions.concat(nowNowMissions, tomorrowMissions);
+  function calFindJob(code) {
+    const lists = [[missions, 'now'], [nowNowMissions, 'nownow'], [tomorrowMissions, 'tomorrow']];
+    for (const [list, where] of lists) {
+      const job = list.find((m) => m.cal === code);
+      if (job) return { job, where };
+    }
+    return null;
+  }
+  function calNote(msg) {
+    const key = CAL_NOTE + Date.now().toString(36).padStart(9, '0') + Math.random().toString(36).slice(2, 6);
+    try { localStorage.setItem(key, JSON.stringify(msg)); } catch { return false; }
+    calWake();
+    return true;
+  }
+  // Ezycal has to be open somewhere to pick a note up. Its window loads the first time you open it;
+  // this loads it quietly in the background so a job you've just added doesn't wait for that.
+  function calWake() {
+    if (calendarFrame.getAttribute('src')) return;
+    calendarFrame.loading = 'eager';
+    calendarFrame.setAttribute('src', CALENDAR_URL);
+  }
+  // finishing a job here crosses it out on Ezycal (unless it was Ezycal that finished it)
+  function calJobDone(m) {
+    if (!m.cal) return;
+    const it = calItemFor(m.cal);
+    if (it && it.status === 'done') return;
+    calNote({ k: 'done', todo: m.cal });
+  }
+  function calWhen(date, time) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const d = new Date(`${date}T00:00:00`);
+    const diff = Math.round((d - today) / DAY_MS);
+    const day = diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff === -1 ? 'Yesterday'
+      : d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+    return /^\d{2}:\d{2}$/.test(time || '') ? `${day} ${calClock(time)}` : day;
+  }
+  function calClock(time) {
+    const [hh, mm] = time.split(':').map(Number);
+    const t = new Date(); t.setHours(hh, mm, 0, 0);
+    return t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function calTag(m) {
+    const it = m.cal ? calItemFor(m.cal) : null;
+    if (!it || typeof it.date !== 'string') return null;
+    return h('span', { class: it.status === 'done' ? 'cal-tag is-done' : 'cal-tag', title: 'On Ezycal' },
+      iconEl(ICON.cal), calWhen(it.date, it.time));
+  }
+  function calTrayBtn(m) {
+    if (!isTabOn('calendar')) return null;
+    const on = !!(m.cal && calItemFor(m.cal));
+    return h('button', { class: 'tray-btn tray-btn--cal', type: 'button', 'data-act': 'ezycal' },
+      iconEl(ICON.cal), on ? 'Change Ezycal time' : 'Add to Ezycal');
+  }
+
+  // the sheet: day, then the day planner (a time, or the next free one), then how long
+  const calDlg = $('cal-sheet');
+  const calDateEl = $('cal-date');
+  const calOtherEl = $('cal-other');
+  const CAL_LENGTHS = { 15: '15 min', 30: '30 min', 60: '1 hour', 120: '2 hours' };
+  let calPick = null; // { id, day, date, when, time, len }
+  function calDayISO(offset) {
+    const d = new Date(); d.setDate(d.getDate() + offset);
+    return isoDay(d);
+  }
+  function calPickDate(p) {
+    return p.day === 'today' ? calDayISO(0) : p.day === 'tomorrow' ? calDayISO(1) : p.date;
+  }
+  function calSay(p) {
+    const day = calWhen(calPickDate(p), null);
+    if (p.when === 'none') return `${day}, no set time`;
+    return `${day}, ${p.when === 'next' ? 'next free time' : calClock(p.time)}, ${CAL_LENGTHS[p.len] || `${p.len} min`}`;
+  }
+  function calRenderSheet() {
+    const p = calPick;
+    if (!p) return;
+    calDlg.querySelectorAll('[data-day]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === p.day)));
+    calDlg.querySelectorAll('[data-when]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.when === p.when)));
+    calDlg.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', String(p.when === 'pick' && b.dataset.time === p.time)));
+    calDlg.querySelectorAll('[data-len]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.len) === p.len)));
+    calDateEl.hidden = p.day !== 'pick';
+    $('cal-times').hidden = p.when !== 'pick';
+    $('cal-len-box').hidden = p.when === 'none';
+    if (p.day === 'pick' && calDateEl.value !== p.date) calDateEl.value = p.date;
+    if (p.when === 'pick' && calOtherEl.value !== p.time) calOtherEl.value = p.time;
+    $('cal-say').textContent = calSay(p);
+  }
+  function openCalSheet(id) {
+    const job = calAllJobs().find((m) => m.id === id);
+    if (!job) return;
+    const it = job.cal ? calItemFor(job.cal) : null;
+    const hour = new Date().getHours();
+    calPick = { id, day: hour >= 21 ? 'tomorrow' : 'today', date: calDayISO(1), when: 'next', time: '09:00', len: 30 };
+    if (it && typeof it.date === 'string') { // already there: start from where it is now
+      const offset = Math.round((new Date(`${it.date}T00:00:00`) - new Date(`${calDayISO(0)}T00:00:00`)) / DAY_MS);
+      calPick.day = offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : 'pick';
+      calPick.date = it.date;
+      if (/^\d{2}:\d{2}$/.test(it.time || '')) { calPick.when = 'pick'; calPick.time = it.time; } else calPick.when = 'none';
+      if (CAL_LENGTHS[it.durationMin]) calPick.len = it.durationMin;
+    }
+    openTray = null;
+    $('cal-job').textContent = job.text;
+    $('cal-go').textContent = it ? 'Move it' : 'Add to Ezycal';
+    calRenderSheet();
+    if (typeof calDlg.showModal === 'function') calDlg.showModal(); else calDlg.setAttribute('open', '');
+    haptic(8);
+  }
+  calDlg.addEventListener('click', (e) => {
+    const b = e.target.closest('button.cal-opt');
+    const p = calPick;
+    if (!b || !p) return;
+    if (b.dataset.day) p.day = b.dataset.day;
+    else if (b.dataset.when) p.when = b.dataset.when;
+    else if (b.dataset.time) { p.when = 'pick'; p.time = b.dataset.time; }
+    else if (b.dataset.len) p.len = Number(b.dataset.len);
+    calRenderSheet();
+    sfx.tick();
+  });
+  calDateEl.addEventListener('change', () => {
+    if (calPick && /^\d{4}-\d{2}-\d{2}$/.test(calDateEl.value)) { calPick.date = calDateEl.value; calRenderSheet(); }
+  });
+  calOtherEl.addEventListener('change', () => {
+    if (calPick && /^\d{2}:\d{2}$/.test(calOtherEl.value)) { calPick.when = 'pick'; calPick.time = calOtherEl.value; calRenderSheet(); }
+  });
+  const calClose = () => { if (calDlg.open) calDlg.close(); calPick = null; };
+  $('cal-cancel').addEventListener('click', calClose);
+  calDlg.addEventListener('close', () => { calPick = null; });
+  $('cal-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = calPick;
+    const job = p && calAllJobs().find((m) => m.id === p.id);
+    if (!job) { calClose(); toast('That job has moved on'); return; }
+    if (!job.cal) { job.cal = `j${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; saveData(); }
+    const when = p.when;
+    const say = calSay(p);
+    if (!calNote({
+      k: 'add',
+      todo: job.cal,
+      title: job.text,
+      date: calPickDate(p),
+      time: when === 'pick' ? p.time : null,
+      slot: when === 'next' ? 'next' : null,
+      durationMin: when === 'none' ? null : p.len,
+    })) { calClose(); toast('Could not reach Ezycal on this device'); return; }
+    calClose();
+    sfx.add();
+    haptic(12);
+    toast(`On Ezycal · ${say}`, { action: 'Open', onAction: () => openApp('calendar'), duration: 4200 });
+  });
+
+  // Ezycal -> here: an event ticked off in Ezycal finishes its job
+  function calFinishJob({ job, where }) {
+    let target = job;
+    if (where === 'tomorrow') { // a Not now job can't be finished from there: it comes back to Now first
+      tomorrowMissions = tomorrowMissions.filter((t) => t !== job);
+      markGone(job.id);
+      target = { id: freshId(), text: job.text, createdAt: now(), ...keepCal(job) };
+      missions.push(target);
+      saveData();
+    }
+    const btn = document.querySelector(`.job[data-id="${target.id}"] .job-done, .nn-card[data-id="${target.id}"] .nn-done`);
+    completeMission(target.id, btn);
+  }
+  function calReconcile() {
+    let finished = 0;
+    for (const it of calItems()) {
+      if (it.status !== 'done') continue;
+      const hit = calFindJob(it.todoId);
+      if (hit) { calFinishJob(hit); finished++; }
+    }
+    return finished;
+  }
+  let calSeen = '';
+  function calOnEzycal() {
+    const finished = calReconcile();
+    const sig = calSignature();
+    if (sig === calSeen) return;
+    calSeen = sig;
+    if (!finished) renderUI(); // the "On Ezycal" tags; finishing a job already redraws
+  }
+  window.addEventListener('storage', (e) => { if (e.key === EZYCAL_KEY || e.key === null) calOnEzycal(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) calOnEzycal(); });
+
   // ── Boot ───────────────────────────────────────────────────────────────
   // Arrived from the share menu (the service worker adds ?shared=1): go straight to it.
   const sharedAtBoot = /[?&]shared=1/.test(location.search);
@@ -13072,8 +13424,10 @@ body.is-shake .wrap { animation: shake .4s; }
   const sweptAtBoot = sweepQuick();
   const timedOutAtBoot = landNowNowJobs();
   if (timedOutAtBoot) saveData();
+  calSeen = calSignature();
   renderUI();
   ageSignature = signature();
+  calReconcile();
   announceLanded(landedAtBoot, false);
   announceTimedOut(timedOutAtBoot, false);
   announceQuick(sweptAtBoot);

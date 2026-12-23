@@ -51,6 +51,36 @@ are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
 keyboard opens Missions and jumps to the job box.
 
+### Add a job to Ezycal
+
+Every job on **Now**, **Now now**, **Not now** and **Lock up** has an **Add to Ezycal** button in
+its tray (tap the job's text to open the tray). It is only there while the Ezycal tab is on.
+It opens a sheet of big buttons:
+
+- **Which day?** **Today**, **Tomorrow** or **Pick a day**.
+- **Day planner**: **Next free time** (the first gap after what's already there), **Pick a time**
+  (8 AM to 7 PM, or any time) or **No time**.
+- **How long?** 15 min, 30 min, 1 hour or 2 hours.
+
+A line under the buttons says what you're about to do ("Today, next free time, 30 min"), and
+**Add to Ezycal** sits in a bar that stays in view. The job then shows a small tag with its day and
+time, and its button becomes **Change Ezycal time** (the sheet's button says **Move it**).
+
+It's a two-way link, so ticking either one finishes the other:
+
+- Finish the job here and its event in Ezycal is crossed out.
+- Tick the event off in Ezycal and the job is finished here as if you'd tapped it: cash, win and
+  all. This still works if Pro was closed when you ticked it (it catches up when Pro opens), if
+  you ticked it on another device, and if the job was on Not now or Now now. A Not now job moves to
+  Now first.
+- Un-ticking in Ezycal doesn't bring a finished job back. Dropping a job, or moving it to Notes or
+  Sahara, leaves its event in Ezycal.
+
+The link is a `cal` code on the job that survives every move between lists. Pro never writes
+Ezycal's data: it leaves a note under `mplink.cal.*` in `localStorage` that Ezycal picks up (Pro
+keeps the hidden Ezycal window loaded so that happens straight away), and it reads Ezycal's saved
+events to see what's been ticked. See Ezycal's README for the note format.
+
 ## Mission Possible Pro vs Plus vs Mission Possible
 
 All three live on `asciikat.github.io`, so on the same device they share the
