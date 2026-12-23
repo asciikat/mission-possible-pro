@@ -6735,34 +6735,40 @@ body.is-shake .wrap { animation: shake .4s; }
   }
 
   // ── Tap the screen to close full screen ──
-  // In a full-screen view, a tap on any empty bit of screen closes it. Things you can use (buttons,
-  // boxes, cards) don't count, and nor does a near miss, a drag, a scroll or a long press. With the
-  // phone's keyboard up, or something half typed, the first tap only leaves the box.
+  // In a full-screen view, a tap or click anywhere closes it, unless it's on something you can use (a
+  // button, link or box): the gaps in and around cards, rows and forms all count as the screen. A
+  // drag, or the second half of a double-click, doesn't. On a touch screen nor does a long press,
+  // and with the keyboard up or text selected the first tap only puts that away.
   const emptyTap = (() => {
-    const IN_USE = 'a, button, input, select, textarea, label, summary, form, li, dialog, iframe, [role="button"], [contenteditable], .nn-big';
+    const IN_USE = 'a, button, input, select, textarea, label, summary, dialog, [role="button"], [contenteditable], .nn-big';
+    const NO_KEYBOARD = '[type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="date"], [type="time"]';
     const inUse = (el) => !!el && !!el.closest(IN_USE);
     let down = null;
-    let usedAt = -Infinity;
+    let used = null; // the last thing used: where and when
     document.addEventListener('pointerdown', (e) => {
       const { target: t, clientX: x, clientY: y, timeStamp: at } = e;
+      const touch = e.pointerType !== 'mouse';
       down = null;
-      if (inUse(t)) { usedAt = at; return; }
-      if (!e.isPrimary || e.button || at - usedAt < 500 || String(getSelection())) return;
-      const box = document.activeElement;
-      if (box && box.matches('textarea, input:not([type="checkbox"], [type="radio"])') && (e.pointerType !== 'mouse' || box.value)) return;
-      if ([[0, -12], [12, 0], [0, 12], [-12, 0]].some(([dx, dy]) => inUse(document.elementFromPoint(x + dx, y + dy)))) return;
+      if (inUse(t)) { used = { x, y, at }; return; }
+      if (!e.isPrimary || e.button) return;
+      if (used && at - used.at < 500 && (used.anywhere || Math.hypot(x - used.x, y - used.y) < 30)) return;
       if (t.clientWidth && x >= t.getBoundingClientRect().left + t.clientLeft + t.clientWidth) return; // the scrollbar
-      down = { x, y, at };
+      const box = document.activeElement;
+      const typing = touch && !!box && box.matches('textarea, input') && !box.matches(NO_KEYBOARD);
+      down = { x, y, at, touch, box: typing ? box : null, picked: touch && !!String(getSelection()) };
     }, true);
     return {
       // was this click one? Each tap only counts once, so it closes one thing at a time
       hit(e) {
         const d = down;
         down = null;
-        return !!d && !inUse(e.target) && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10 && e.timeStamp - d.at < 600 && !String(getSelection());
+        if (!d || inUse(e.target) || Math.hypot(e.clientX - d.x, e.clientY - d.y) >= (d.touch ? 24 : 10) || (d.touch && e.timeStamp - d.at >= 600)) return false;
+        if (d.box) d.box.blur();
+        if (d.picked) getSelection().removeAllRanges();
+        return !d.box && !d.picked;
       },
       // something just filled the screen by itself: don't let a tap meant for what was there close it
-      wait() { down = null; usedAt = performance.now(); },
+      wait() { down = null; used = { at: performance.now(), anywhere: true }; },
     };
   })();
 
@@ -12853,8 +12859,10 @@ body.is-shake .wrap { animation: shake .4s; }
   const appWin = (() => {
     const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     let open = null;
+    let openedAt = 0; // a double-click on a tile lands its second half in the app that just opened
+    const justOpened = () => performance.now() - openedAt < 500;
     function tellHood(panel, on){
-      if (panel.id === 'hood-panel' && hoodFrame.contentWindow) hoodFrame.contentWindow.postMessage({ source: 'mission-possible', type: 'fullscreen-state', on }, location.origin);
+      if (panel.id === 'hood-panel' && hoodFrame.contentWindow) hoodFrame.contentWindow.postMessage({ source: 'mission-possible', type: 'fullscreen-state', on, tap: true }, location.origin);
     }
     function show(panel, on){
       panel.classList.toggle('is-full', on);
@@ -12868,7 +12876,7 @@ body.is-shake .wrap { animation: shake .4s; }
       home.setAttribute('aria-label', `Close ${panel.dataset.name}`);
       home.addEventListener('click', () => exit());
       panel.append(home);
-      // any empty bit of the screen: in the app, or around it on a computer
+      // anywhere on the screen that isn't a button or a box: in the app, or around it on a computer
       panel.addEventListener('click', (e) => { if (emptyTap.hit(e)) exit(); });
     });
     // Esc works from inside Ezycal too, once it has nothing of its own open
@@ -12898,6 +12906,7 @@ body.is-shake .wrap { animation: shake .4s; }
       if (open === panel) return;
       if (open) { show(open, false); open = panel; show(panel, true); fitFrames(); fitNotes(); fitQuick(); return; } // switch apps in place
       open = panel;
+      openedAt = performance.now();
       show(panel, true);
       const body = panel.querySelector('.frame-body');
       if (body) body.scrollTop = 0; // an app always opens at the top
@@ -12942,12 +12951,12 @@ body.is-shake .wrap { animation: shake .4s; }
       if (e.origin !== location.origin || e.source !== hoodFrame.contentWindow) return;
       const d = e.data;
       if (!d || d.source !== 'homies' || d.type !== 'fullscreen') return;
-      if (open && open.id === 'hood-panel') exit();
+      if (open && open.id === 'hood-panel' && !justOpened()) exit();
     });
     // Ezycal says when an empty bit of it was tapped (its own window, or the one inside LC)
     window.addEventListener('message', (e) => {
       const d = e.data;
-      if (e.origin !== location.origin || !d || d.source !== 'easycal' || d.type !== 'empty-tap' || !open) return;
+      if (e.origin !== location.origin || !d || d.source !== 'easycal' || d.type !== 'empty-tap' || !open || justOpened()) return;
       if ([...open.querySelectorAll('iframe')].some((f) => f.contentWindow === e.source)) exit();
     });
     // an app switched off with the gear (or otherwise hidden) closes its window
