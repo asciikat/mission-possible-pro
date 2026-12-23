@@ -55,6 +55,19 @@ in backups.
   shown on the same screen, not on a second one. The crossed-off list is for today, like the count:
   it starts empty after midnight. It stays on the device it was done on, and Nuke everything clears it.
 
+### Finished jobs stay, crossed off
+
+Finish a job and its words turn into marker pen, a neon line swipes through them, and it lands under
+**Crossed off today** at the bottom of **Now** (and **Lock up**), with what it paid. Everything
+finished today is there, newest first: Now, Lock up, Now now, and anything ticked off in Ezycal.
+Un-tick it in Ezycal and it comes off the list.
+
+The **3 done** button next to the job count is always in view; tap it to jump down to the list. The
+list starts empty after midnight, stays on the device it was done on, and Nuke everything clears it.
+
+Done looks the same everywhere: finished LC items, the Now now stacks and Big Score prep steps are
+in marker with a line through them too.
+
 Missions always opens on Now. The count on the Missions button is how many jobs
 are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
