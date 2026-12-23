@@ -14,9 +14,11 @@ loaded the first time you open the tab).
 The home screen shows eight big buttons: **Missions**, **Ezycal**, **Hood**, **Notes**,
 **Wins**, **Shelf**, **Hours** and **Screenshots**. Tapping one opens that app in its own full-page window (in a browser tab it also
 goes full screen; the installed app already fills the screen, so it skips that and
-Android's "to exit full screen" message), so you only see that app, never the others. **✕
-Close**, Esc, or the phone's back gesture takes you back to the home screen. The
-Hood's own button in its top bar closes its window too.
+Android's "to exit full screen" message), so you only see that app, never the others.
+
+Getting out is easy, and the same everywhere: the big pink **✕ Close**, or a click anywhere around
+the app on a computer, or the **Close** bar along the bottom on a phone. Esc and the phone's back
+gesture work too, and so does The Hood's own button in its top bar.
 
 **Missions** is the to-do board. Its lists only show once you open it:
 
@@ -51,6 +53,33 @@ are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
 keyboard opens Missions and jumps to the job box.
 
+### Add to day planner
+
+Every to-do has an **Add to day planner** button: tap a job on **Now**, **Now now**, **Not now** or
+**Lock up**, or an item in **LC**. It asks when, with everything picked already, so the quick way is
+just **Add**:
+
+- **Which day?** Today, Tomorrow or any day. A Not now job starts on the day it lands.
+- **What time?** The next free time (it shows which), a time you pick, or any time that day.
+- **How long?** 15 or 30 minutes, 1 or 2 hours.
+
+A line at the bottom says it back, like **Today, 10:15am to 10:45am**, and tells you if something is
+already on then. The to-do then shows its time, and the button becomes **Change planner time**.
+
+**Done in one is done in the other:**
+
+- Tick it in Ezycal and the job is finished here, with its pay, win and heist slot. An LC item gets
+  its heart filled in. If Pro was closed, it catches up when you open it.
+- Finish it here and it's crossed out in Ezycal.
+- Un-tick it in Ezycal and it comes back here, and the pay comes back off.
+- Rename it in either app and the other follows (LC items can be renamed here; jobs only in Ezycal).
+
+**Take out** (in the same sheet) removes it from the day. So does dropping the job, deleting the LC
+item, moving the job to Notes or pushing it to Not now. Undo puts it back. Moving it in Ezycal works too: the time shown here
+follows. Once a planned day has gone by, the button offers to add it again.
+
+It loads Ezycal's own `../calendar/link.js`, so if the calendar isn't there the button just isn't shown.
+
 ## Mission Possible Pro vs Plus vs Mission Possible
 
 All three live on `asciikat.github.io`, so on the same device they share the
@@ -58,7 +87,7 @@ same board (jobs, cash, notes) and, once you sign in, the same synced board.
 They install as separate apps, and Pro keeps its offline copy under its own name
 (`mppro-*`) so none of them clear each other's. The
 **gear** at the top right switches any tab on or off; hiding a tab never deletes
-what's in it. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
+what's in it. The **pay rates & rules** and the **rank ladder** are in there too. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
 Score** is the slim gold bar under the banner; tap it to plan it, add prep steps or
 cash it in.
 
@@ -134,7 +163,7 @@ anything added in one shows in the others. It loads the first time you open the 
 
 **Coming up**, at the top of every other section, lists the next three events from Ezycal (today's
 are highlighted; finished, dismissed and past events are skipped). Tap it to open the Calendar. It
-only reads Ezycal's saved events, never changes them, and refreshes when the calendar saves.
+only reads Ezycal's saved events and refreshes when the calendar saves.
 
 The count on the LC tab is how many items are still to go, across all sections. LC is
 kept apart from the jobs board: its items have their own storage and never touch jobs, cash or
@@ -480,6 +509,7 @@ call off a big score) wait about 6 seconds before syncing so Undo still works.
 The Hood (`homies/{uid}`) and Ezycal (`calendar/{uid}`) sync through the same Firebase project and the same
 Google sign-in. Sign in once with **Sign in to sync** on the board and both tabs pick it up; each also has
 its own sign-in when opened on its own. Nothing to configure beyond the two rules above.
+To-dos in the day planner sync both ways through the board, even when Ezycal isn't open.
 
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.

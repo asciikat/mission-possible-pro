@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Press+Start+2P&display=swap">
 <style>
 /* Layout: a sticky game HUD over a night-city postcard; below it the job board,
-   with the heist tracker + pay rates in a side rail on desktop that folds under
+   with the heist tracker in a side rail on desktop that folds under
    the board on phones. One dark world on purpose: it's a game, not a settings page. */
 :root {
   color-scheme: dark;
@@ -307,7 +307,6 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .board { order: 1; }
 .big { scroll-margin-top: 76px; }
 .heist { order: 2; }
-.intel { order: 3; }
 
 .panel {
   position: relative;
@@ -722,7 +721,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   letter-spacing: normal;
   text-transform: none;
 }
-.mission-bar .frame-btn { align-self: center; flex: none; }
+.mission-bar .frame-btn { align-self: center; flex: none; margin-block: 8px; }
 /* the little button that adds the Now now list; gone once the list is on */
 .subtab-add {
   align-self: center;
@@ -788,23 +787,28 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   text-transform: uppercase;
   color: var(--smog);
 }
-.frame-btn {
+/* the way out: big, pink and in the same corner in every app */
+.frame-btn, .nn-close {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .04);
-  color: var(--ink);
-  font: 800 13px/1 var(--font-hud);
-  letter-spacing: .12em;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--neon);
+  color: var(--shade);
+  font: 800 18px/1 var(--font-hud);
+  letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
 }
-.frame-btn svg { width: 16px; height: 16px; }
-/* The Hood has its own full-screen button in its top bar, so its bar here is hidden */
-#hood-panel .frame-bar { display: none; }
+.frame-btn svg, .nn-close svg { width: 24px; height: 24px; stroke-width: 3.2; }
+.frame-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* phones: a second way out along the bottom, where your thumb is */
+.frame-home { display: none; }
 /* Pro: each app (Missions, Ezycal, Hood, Notes) only shows in its own full-page window */
 .frame-panel:not(.is-full) { display: none !important; }
 .frame-panel.is-full {
@@ -828,6 +832,46 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .frame-panel.is-full .frame-body > * { max-width: 900px; margin-inline: auto; }
 #missions-panel.is-full .frame-body > .empty { margin-inline: max(12px, calc((100% - 900px) / 2)); }
 .frame-panel.is-full iframe { flex: 1; height: auto !important; min-height: 0; }
+@media (max-width: 719px) {
+  .frame-panel.is-full .frame-home {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 60px;
+    border: 0;
+    border-top: 2px solid var(--neon);
+    background: #1c0f22;
+    color: var(--ink);
+    font: 800 19px/1 var(--font-hud);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .frame-home svg { width: 24px; height: 24px; color: var(--neon); }
+  /* not while you're typing: the keyboard needs the room */
+  .frame-panel.is-full:has(input:not([type="checkbox"]):focus, textarea:focus) .frame-home { display: none; }
+  .frame-open:not(.nn-open) .toast-zone { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+/* computers: the app floats over the home screen, and clicking anywhere around it closes it */
+@media (min-width: 980px) {
+  .frame-panel.is-full { padding: 32px max(72px, (100% - 1240px) / 2); background: rgba(5, 4, 10, .82); cursor: pointer; }
+  .frame-panel.is-full > * { cursor: auto; }
+  .frame-panel.is-full > .frame-bar { background: #070912; }
+  .frame-panel.is-full::before {
+    content: "Click out here to close";
+    position: absolute;
+    top: 9px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--smog);
+    font: 700 14px/1 var(--font-hud);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+}
 .frame-open body { overflow: hidden; }
 /* the Hood tab: The Hood (../homies/) in a frame, tall enough to use the map and scroll inside */
 .hood-panel iframe {
@@ -1019,6 +1063,12 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .tray-btn--flare { border-color: rgba(255, 155, 61, .55); color: var(--flare); }
 .tray-btn--note { border-color: rgba(255, 209, 102, .5); color: var(--gold); }
 .tray-btn--sahara { border-color: rgba(255, 92, 153, .55); color: #ff7fb0; }
+.tray-btn--plan { border-color: rgba(46, 230, 200, .5); color: var(--palm); }
+/* a job that's in Ezycal's day planner says when */
+.job .plan-chip, .nn-card .plan-chip { display: inline-flex; align-items: center; gap: 5px; font: 700 11px/1.1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--palm); white-space: nowrap; }
+.plan-chip svg { width: 13px; height: 13px; flex: none; }
+.job .job-meta .plan-chip svg { color: var(--palm); }
+.nn-card .plan-chip { font-size: 13px; }
 .tray-btn--danger { border-color: rgba(255, 51, 73, .45); color: #ff6b7a; }
 .job.is-open { border-color: rgba(255, 255, 255, .26); }
 /* wanted level 3+: the cops are on it; 5: full lights */
@@ -1169,7 +1219,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .sweep { transform-origin: 24px 24px; animation: sweep 4s linear infinite; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 
-/* ───────────────────────── intel ───────────────────────── */
+/* ───────────────────────── pay rates and ranks (in the gear settings) ───────────────────────── */
 .rates { margin: 12px 0 0; }
 .rates > div {
   display: flex;
@@ -1184,8 +1234,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .rates .rate--gold dt { color: var(--gold); }
 .rates .rate--gold dd { color: var(--gold); }
 .rates .rate--jail dt { color: #ff8a96; }
-.intel-note { margin: 12px 0 0; font-size: 15px; color: var(--smog); }
-.intel h3 { margin: 22px 0 10px; }
+.modal .intel-note { margin: 12px 0 4px; font-size: 15px; }
 .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .ladder li {
   display: flex;
@@ -1572,6 +1621,54 @@ body.is-shake .wrap { animation: shake .4s; }
 .modal .eyebrow { color: #ff6b7a; }
 .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
+/* ───────────────────────── day planner: when? ───────────────────────── */
+.modal--plan { width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding-bottom: 0; border-color: rgba(46, 230, 200, .45); }
+.modal--plan .eyebrow { color: var(--palm); }
+.modal--plan .plan-job { color: var(--ink); font: 600 17px/1.25 var(--font-body); overflow-wrap: anywhere; }
+.plan-label { display: block; margin: 16px 0 8px; color: var(--smog); font: 700 13px/1 var(--font-hud); letter-spacing: .14em; text-transform: uppercase; }
+.plan-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.plan-opts--4 { grid-template-columns: repeat(4, 1fr); }
+.plan-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .04);
+  color: var(--ink);
+  font: 800 16px/1.05 var(--font-hud);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.plan-opt small { font: 700 12px/1 var(--font-hud); letter-spacing: .06em; color: var(--smog); }
+.plan-opt[aria-pressed="true"] { border-color: var(--palm); background: rgba(46, 230, 200, .16); color: var(--palm); }
+.plan-opt[aria-pressed="true"] small { color: inherit; }
+.plan-opt:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+.plan-field {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: var(--asphalt-hi);
+  color: var(--ink);
+  color-scheme: dark;
+  font: 700 18px/1 var(--font-hud);
+}
+.plan-hours { margin-top: 8px; }
+/* what you're about to do, and the buttons, stay in view however long the choices get */
+.plan-foot { position: sticky; bottom: 0; margin: 18px -22px 0; padding: 14px 22px 18px; background: var(--asphalt); border-top: 1px solid var(--line); }
+.modal--plan .plan-say { color: var(--palm); font: 800 20px/1.2 var(--font-hud); letter-spacing: .04em; }
+.modal--plan .plan-clash { margin-top: 4px; color: var(--gold); font: 600 15px/1.3 var(--font-body); }
+.plan-foot .modal-actions { flex-wrap: nowrap; margin-top: 12px; }
+.plan-foot .btn, .plan-foot .add-btn { min-height: 52px; }
+.plan-foot .btn { padding: 0 12px; }
+.plan-foot .add-btn { flex: 1 1 0; justify-content: center; padding: 0 10px; white-space: nowrap; }
+
 /* ───────────────────────── tab settings (gear) ───────────────────────── */
 .modal--tabs { border-color: rgba(255, 255, 255, .2); }
 .modal--tabs .eyebrow { color: var(--smog); }
@@ -1733,6 +1830,24 @@ body.is-shake .wrap { animation: shake .4s; }
 .note-age { color: var(--gold); }
 #quick-bar { flex-wrap: wrap; }
 /* settings: what happens to quick notes left over from a past day */
+.settings-more { margin-top: 12px; border-top: 1px solid var(--line); }
+.settings-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 2px;
+  cursor: pointer;
+  list-style: none;
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.settings-more > summary::-webkit-details-marker { display: none; }
+.settings-more > summary::after { content: "+"; color: var(--dim); font-size: 26px; }
+.settings-more[open] > summary::after { content: "\2212"; }
+.settings-more > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.settings-more .ladder { margin-top: 12px; }
 .quick-setting { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .quick-setting h3 { margin: 0 0 6px; font: 800 22px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
 .quick-setting p { margin: 0 0 10px; font-size: 15px; }
@@ -2482,6 +2597,9 @@ body.is-shake .wrap { animation: shake .4s; }
 .sh-move { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 9px; border: 2px solid var(--sh-border); background: none; color: var(--sh-text); font: 400 8px/1 var(--sh-pixel); cursor: pointer; }
 .sh-move .px { width: 12px; height: 12px; color: var(--sec); }
 .sh-tray-row { display: flex; justify-content: space-between; gap: 8px; }
+.sh-row .plan-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding-right: 12px; font: 400 8px/1 var(--sh-pixel); color: #ff9fc0; }
+.sh-plan-btn { align-self: flex-start; border-color: #ff9fc0; color: #ff9fc0; }
+.sh-plan-btn .px { color: inherit; }
 .sh-small { min-height: 38px; padding: 0 12px; border: 2px solid var(--sh-border); background: none; color: var(--sh-text); font: 400 9px/1 var(--sh-pixel); cursor: pointer; }
 .sh-small--danger { border-color: #ff8a8a; color: #ff8a8a; }
 .sh-clear { display: block; margin: 14px 0 0 auto; }
@@ -3074,7 +3192,7 @@ body.is-shake .wrap { animation: shake .4s; }
   .tab { gap: 6px; padding: 8px 0 10px; font-size: 22px; }
   .mission-bar { padding: 0 12px; }
   .subtabs .tab { padding: 12px 0 10px; font-size: 24px; }
-  .mission-bar .frame-btn { min-height: 32px; padding: 0 9px; }
+  .mission-bar .frame-btn { display: none; } /* the bar along the bottom closes it; the lists need the row */
   .count { min-width: 20px; padding: 3px 5px; font-size: 12px; }
   .composer { padding: 10px 12px 0; }
   .dock-row { padding: 4px; }
@@ -3108,7 +3226,6 @@ body.is-shake .wrap { animation: shake .4s; }
   .subtabs { gap: 12px; }
   .subtabs .tab { font-size: 19px; }
   #top-tabs .tab { padding: 16px 12px; font-size: 21px; }
-  .mission-bar .frame-btn span { display: none; }
   /* every list in view: a second line instead of scrolling sideways */
   #mission-tabs { flex-wrap: wrap; row-gap: 0; }
   #mission-tabs .tab { padding: 11px 0 9px; }
@@ -3220,22 +3337,6 @@ body.is-shake .wrap { animation: shake .4s; }
   color: transparent;
 }
 .nn-title svg { width: .62em; height: .62em; color: var(--gold); flex: none; }
-.nn-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, .22);
-  background: rgba(5, 4, 10, .5);
-  color: var(--ink);
-  font: 800 14px/1 var(--font-hud);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.nn-close svg { width: 18px; height: 18px; }
 .nn-hype { margin: 0; min-height: 1.3em; font: 700 18px/1.3 var(--font-hud); letter-spacing: .04em; color: var(--smog); }
 /* jobs pulled today: only shows once there's something to show */
 .nn-score {
@@ -3710,7 +3811,7 @@ body.is-shake .wrap { animation: shake .4s; }
 @media (hover: hover) {
   .nn-done:hover { background: var(--c); color: var(--shade); }
   .nn-done:hover svg { opacity: 1; }
-  .nn-close:hover { background: rgba(255, 255, 255, .1); }
+  .nn-close:hover, .frame-btn:hover { background: #ff6a9c; }
   .nn-pick:hover { background: rgba(255, 209, 102, .18); }
   .nn-haul-head:hover .nn-haul-more { color: #fff4c8; }
 }
@@ -3851,22 +3952,6 @@ body.is-shake .wrap { animation: shake .4s; }
           <span><b id="heist-total">0</b> heists</span>
           <span><b id="big-total">0</b> big scores</span>
         </p>
-      </section>
-
-      <section class="panel intel" aria-labelledby="intel-title">
-        <p class="eyebrow">The rules</p>
-        <h2 class="panel-title" id="intel-title">Pay rates</h2>
-        <dl class="rates">
-          <div><dt>Same day</dt><dd>$50</dd></div>
-          <div><dt>Day 1–4</dt><dd>$40</dd></div>
-          <div class="rate--gold"><dt>Day 5–6 · last call</dt><dd>$100</dd></div>
-          <div class="rate--jail"><dt>Day 7+ · lock up</dt><dd>$50</dd></div>
-          <div class="rate--gold"><dt>Big score prep step</dt><dd>$25</dd></div>
-          <div class="rate--gold"><dt>The big score</dt><dd>$500</dd></div>
-        </dl>
-        <p class="intel-note">At day 14 the Five-0 come knocking. Every 5 wins scores a heist. Tap a job's stars to raise its wanted level and jump it up the list; stars cool off at 7 AM. Jobs on Not now land on Now at 7 AM and start fresh. The big score never ages.</p>
-        <h3 class="eyebrow">Rank ladder</h3>
-        <ol class="ladder" id="ladder"></ol>
       </section>
     </div>
 
@@ -4667,6 +4752,22 @@ body.is-shake .wrap { animation: shake .4s; }
         <option value="7">Move them into Notes after a week</option>
       </select>
     </div>
+    <details class="settings-more">
+      <summary>Pay rates &amp; rules</summary>
+      <dl class="rates">
+        <div><dt>Same day</dt><dd>$50</dd></div>
+        <div><dt>Day 1–4</dt><dd>$40</dd></div>
+        <div class="rate--gold"><dt>Day 5–6 · last call</dt><dd>$100</dd></div>
+        <div class="rate--jail"><dt>Day 7+ · lock up</dt><dd>$50</dd></div>
+        <div class="rate--gold"><dt>Big score prep step</dt><dd>$25</dd></div>
+        <div class="rate--gold"><dt>The big score</dt><dd>$500</dd></div>
+      </dl>
+      <p class="intel-note">At day 14 the Five-0 come knocking. Every 5 wins scores a heist. Tap a job's stars to raise its wanted level and jump it up the list; stars cool off at 7 AM. Jobs on Not now land on Now at 7 AM and start fresh. The big score never ages.</p>
+    </details>
+    <details class="settings-more">
+      <summary>Rank ladder</summary>
+      <ol class="ladder" id="ladder"></ol>
+    </details>
     <div class="modal-actions">
       <button class="btn" id="tabs-all" type="button">All on</button>
       <button class="btn" value="close" type="submit" autofocus>Done</button>
@@ -4787,6 +4888,44 @@ body.is-shake .wrap { animation: shake .4s; }
       <span>
         <button class="add-btn" id="hrr-save" type="submit">Done</button>
       </span>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal--plan" id="plan-sheet" aria-labelledby="plan-title" aria-describedby="plan-job">
+  <form method="dialog" id="plan-form" novalidate>
+    <p class="eyebrow">Day planner</p>
+    <h2 id="plan-title">When?</h2>
+    <p class="plan-job" id="plan-job"></p>
+    <span class="plan-label" id="plan-day-label">Which day?</span>
+    <div class="plan-opts" role="group" aria-labelledby="plan-day-label">
+      <button class="plan-opt" type="button" data-day="today">Today</button>
+      <button class="plan-opt" type="button" data-day="tomorrow">Tomorrow</button>
+      <button class="plan-opt" type="button" data-day="pick">Pick a day</button>
+    </div>
+    <input class="plan-field" type="date" id="plan-date" aria-label="Pick a day" hidden>
+    <span class="plan-label" id="plan-time-label">What time?</span>
+    <div class="plan-opts" role="group" aria-labelledby="plan-time-label">
+      <button class="plan-opt" type="button" data-when="next">Next free <small id="plan-next"></small></button>
+      <button class="plan-opt" type="button" data-when="pick">Pick a time</button>
+      <button class="plan-opt" type="button" data-when="none">Any time</button>
+    </div>
+    <div id="plan-times" hidden>
+      <div class="plan-opts plan-opts--4 plan-hours" id="plan-hours" role="group" aria-labelledby="plan-time-label"></div>
+      <input class="plan-field" type="time" id="plan-time" step="300" aria-label="Exact time">
+    </div>
+    <div id="plan-long">
+      <span class="plan-label" id="plan-long-label">How long?</span>
+      <div class="plan-opts plan-opts--4" id="plan-lengths" role="group" aria-labelledby="plan-long-label"></div>
+    </div>
+    <div class="plan-foot">
+      <p class="plan-say" id="plan-say" aria-live="polite"></p>
+      <p class="plan-clash" id="plan-clash" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn--danger" id="plan-out" type="button">Take out</button>
+        <button class="btn" id="plan-cancel" type="button">Cancel</button>
+        <button class="add-btn" id="plan-go" type="submit">Add</button>
+      </div>
     </div>
   </form>
 </dialog>
@@ -5020,6 +5159,7 @@ body.is-shake .wrap { animation: shake .4s; }
     sunrise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4"/></svg>',
     note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>',
+    plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5V7M16 3.5V7M9 15.5l2 2 4-4"/></svg>',
     crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>',
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v3M8 20h8M9.5 17h5"/></svg>',
     flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8.3.4 1.9 1.4 3 2.6 3.6C12 7 13.2 4.6 15.6 3c-.3 2.9.8 4.6 2 6.3 1 1.4 1.9 3 1.9 5.2 0 3.9-3 6.5-7.5 6.5z"/></svg>',
@@ -5295,6 +5435,8 @@ body.is-shake .wrap { animation: shake .4s; }
     } catch { sfx.jingle(); }
   }
   function haptic(pattern) {
+    // (browsers refuse, and grumble, before the first tap: a job finished in Ezycal can get here first)
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch { /* not supported */ }
   }
 
@@ -5538,6 +5680,7 @@ body.is-shake .wrap { animation: shake .4s; }
         Array.from({ length: 7 }, (_, i) => h('i', { class: i < left ? 'on' : null }))));
     }
     meta.append(h('span', { class: 'job-age' }, age));
+    meta.append(planChip(m) || '');
 
     return h('li', { class: cls.join(' '), 'data-id': String(m.id), 'data-heat': String(heat) },
       five0 ? h('div', { class: 'siren' }, 'Five-0 inbound. Finish this now, homie!') : null,
@@ -5553,6 +5696,7 @@ body.is-shake .wrap { animation: shake .4s; }
           stars)),
       h('div', { class: 'job-tray', id: `tray-${key}`, hidden: !open },
         heat ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'cool' }, iconEl(ICON.star), 'Reset stars') : null,
+        planBtn(m),
         nowNow
           ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now')
           : h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Push to Now now'),
@@ -5575,11 +5719,12 @@ body.is-shake .wrap { animation: shake .4s; }
       h('button', { class: 'job-done', type: 'button', 'data-act': 'today', 'aria-label': `Move "${m.text}" to Now`, icon: ICON.sunrise }),
       h('button', { class: 'job-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open), 'aria-controls': `tray-${key}` },
         h('span', { class: 'job-text' }, m.text),
-        h('span', { class: 'job-meta' }, iconEl(ICON.moon), h('span', { class: 'job-age' }, `Lands ${landLabel(m.startsAt)}`))),
+        h('span', { class: 'job-meta' }, iconEl(ICON.moon), h('span', { class: 'job-age' }, `Lands ${landLabel(m.startsAt)}`), planChip(m))),
       h('span', { class: 'pay' }, money(calculateReward(0))),
       h('div', { class: 'job-tray', id: `tray-${key}`, hidden: !open },
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Do it now'),
         h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Do it now now'),
+        planBtn(m),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
         isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
@@ -5995,7 +6140,7 @@ body.is-shake .wrap { animation: shake .4s; }
   }
 
   // Jobs on Now and Now now work the same, so most actions look the job up in whichever list holds it.
-  const jobsIn = (kind) => (kind === 'nownow' ? nowNowMissions : missions);
+  const jobsIn = (kind) => (kind === 'nownow' ? nowNowMissions : kind === 'tomorrow' ? tomorrowMissions : missions);
   function locate(id) {
     let kind = 'now';
     let index = missions.findIndex((m) => m.id === id);
@@ -6021,6 +6166,22 @@ body.is-shake .wrap { animation: shake .4s; }
     toast('Job on the board', { amount: `pays ${money(50)}` });
   }
 
+  // Takes a finished job off its list and pays for it, whichever app it was ticked off in.
+  function bankJob(kind, m) {
+    const reward = calculateReward(kind === 'tomorrow' ? 0 : calculateDaysOld(m.createdAt));
+    totalCash += reward;
+    totalWinsCount++;
+    visibleCompletedMissions.push(m.text);
+    jobsIn(kind).splice(jobsIn(kind).indexOf(m), 1);
+    swJobFinished(m.text);
+    markGone(m.id);
+    if (pickedId === m.id) pickedId = null;
+    const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
+    if (heistDone) heistsScored++;
+    rememberDone(m, kind, reward);
+    return { reward, heistDone };
+  }
+
   function completeMission(id, btn) {
     const { kind, index } = locate(id);
     if (index < 0) return;
@@ -6028,20 +6189,11 @@ body.is-shake .wrap { animation: shake .4s; }
     const doneCls = card.classList.contains('nn-card') ? 'is-won' : 'is-done';
     if (card.classList.contains(doneCls)) return;
     const m = jobsIn(kind)[index];
-    const reward = calculateReward(calculateDaysOld(m.createdAt));
     const wasWanted = heatOf(m) > 0;
     const prevCash = totalCash;
     const prevRank = rankIndex(prevCash);
-
-    totalCash += reward;
-    totalWinsCount++;
-    visibleCompletedMissions.push(m.text);
-    jobsIn(kind).splice(index, 1);
-    swJobFinished(m.text);
-    markGone(id);
-    if (pickedId === id) pickedId = null;
-    const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
-    if (heistDone) heistsScored++;
+    const { reward, heistDone } = bankJob(kind, m);
+    if (planner) planner.setDone(m.cal, true);
     // Now now keeps it, to show crossed out. The tenth crossed off in Now now mode gets a party of
     // its own, and a heist or promotion on the same job joins it. That heist is paid out right
     // here, so a job finished while the party is on its way starts the next one.
@@ -6083,11 +6235,13 @@ body.is-shake .wrap { animation: shake .4s; }
     const [m] = jobsIn(kind).splice(index, 1);
     markGone(id);
     if (pickedId === id) pickedId = null;
+    const replan = unplan(m);
     holdSync();
     saveData();
     sfx.drop();
     haptic(10);
     const undo = () => {
+      replan();
       const list = jobsIn(kind);
       list.splice(Math.min(index, list.length), 0, m);
       unmarkGone(m.id);
@@ -6146,9 +6300,11 @@ body.is-shake .wrap { animation: shake .4s; }
     // A moved job gets a fresh id and the old one is marked gone, so the move
     // carries over to other devices instead of leaving a copy in both lists.
     const newId = freshId();
-    const item = { id: newId, text: m.text, startsAt: nextMorning(now()) };
+    const item = { id: newId, text: m.text, startsAt: nextMorning(now()), ...calOf(m) };
     tomorrowMissions.push(item);
     markGone(m.id);
+    // not today after all: it comes out of the planner too, unless it's planned for a later day
+    const replan = plannedBefore(m, item.startsAt) ? unplan(m) : () => {};
     if (pickedId === id) pickedId = null;
     openTray = null;
     holdSync();
@@ -6156,6 +6312,7 @@ body.is-shake .wrap { animation: shake .4s; }
     sfx.lock();
     haptic(10);
     const undo = () => {
+      replan();
       tomorrowMissions = tomorrowMissions.filter((t) => t.id !== item.id);
       const list = jobsIn(kind);
       list.splice(Math.min(index, list.length), 0, m);
@@ -6174,7 +6331,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0) return;
     const [m] = tomorrowMissions.splice(index, 1);
     const newId = freshId();
-    missions.push({ id: newId, text: m.text, createdAt: now() });
+    missions.push({ id: newId, text: m.text, createdAt: now(), ...calOf(m) });
     markGone(m.id);
     justAddedId = newId;
     openTray = null;
@@ -6191,16 +6348,303 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0 || card.classList.contains('is-dropped')) return;
     const [m] = tomorrowMissions.splice(index, 1);
     markGone(id);
+    const replan = unplan(m);
     openTray = null;
     holdSync();
     saveData();
     sfx.drop();
     haptic(10);
-    const undo = () => { tomorrowMissions.push(m); unmarkGone(m.id); saveData(); renderUI(); };
+    const undo = () => { replan(); tomorrowMissions.push(m); unmarkGone(m.id); saveData(); renderUI(); };
     animateOut(card, 'is-dropped', () => {
       renderUI();
       toast('Job dropped', { action: 'Undo', onAction: undo, duration: 5000 });
     });
+  }
+
+  // ── The day planner: Ezycal's plan for the day ──
+  // A job or LC item put in the planner is an event in Ezycal, and remembers that event's id (cal).
+  // Done in one app is done in the other. The calendar side is Ezycal's own link.js, loaded at the
+  // end of this script; until it's there the board works as usual, without the planner buttons.
+  let planner = null;
+  let plannerDoc = null; // the signed-in calendar document, so it reaches other devices too
+  const calOf = (x) => (x.cal ? { cal: x.cal, calAt: x.calAt } : {});
+  const plannedWhen = (x) => (planner && x.cal ? planner.when(x.cal) : null);
+  const allTodos = () => [...missions, ...nowNowMissions, ...tomorrowMissions, ...sahara];
+  const planSignature = () => allTodos().filter((x) => x.cal).map((x) => `${x.id}:${plannedWhen(x)}`).join('|');
+  let planShown = '';
+  function planChip(x, svg = ICON.plan) {
+    const when = plannedWhen(x);
+    return when ? h('span', { class: 'plan-chip' }, iconEl(svg), h('span', { class: 'sr-only' }, 'In the day planner: '), when) : null;
+  }
+  function planBtn(x, cls = 'tray-btn tray-btn--plan', svg = ICON.plan) {
+    if (!planner) return null;
+    return h('button', { class: cls, type: 'button', 'data-act': 'plan' }, iconEl(svg), plannedWhen(x) ? 'Change planner time' : 'Add to day planner');
+  }
+  const savePlanned = (x) => {
+    if (sahara.includes(x)) { x.updatedAt = Date.now(); saveSahara(); } else { x.calAt = Date.now(); saveData(); }
+  };
+  function addToPlanner(x, where) {
+    const moved = !!plannedWhen(x);
+    const p = planner.plan(x.text, x.cal, where);
+    x.cal = p.id;
+    savePlanned(x);
+    renderUI();
+    sfx.add();
+    haptic(12);
+    toast(`${moved ? 'Moved to' : 'In the day planner ·'} ${planner.when(p.id)}`, { action: 'Undo', duration: 5000, onAction: () => { p.undo(); renderUI(); } });
+  }
+  // Out of the planner, if it's in there and not done. Returns how to put it back.
+  function unplan(x) {
+    const out = !!planner && planner.remove(x.cal);
+    return () => { if (out) planner.restore(x.cal); };
+  }
+  const plannedBefore = (x, t) => {
+    const ev = planner && planner.get(x.cal);
+    return !!ev && ev.date < window.EasyCore.toISO(new Date(t));
+  };
+  function takeOutOfPlanner(x) {
+    const replan = unplan(x);
+    renderUI();
+    sfx.drop();
+    toast('Out of the day planner', { action: 'Undo', duration: 5000, onAction: () => { replan(); renderUI(); } });
+  }
+
+  // The sheet that asks when. Everything is picked already (today, next free time, 30 minutes),
+  // so the quick way is one tap on Add.
+  const planSheet = $('plan-sheet');
+  const PLAN_LENGTHS = [15, 30, 60, 120];
+  let planPick = null; // { x: the to-do, mode: today|tomorrow|pick, date, when: next|pick|none, time, length }
+  const planToday = () => window.EasyCore.toISO(new Date());
+  const planTomorrow = () => window.EasyCore.addDays(planToday(), 1);
+  const planDayMode = (iso) => (iso <= planToday() ? 'today' : iso === planTomorrow() ? 'tomorrow' : 'pick');
+  const planWhere = (p) => ({
+    day: p.mode === 'today' ? planToday() : p.mode === 'tomorrow' ? planTomorrow() : p.date,
+    time: p.when === 'none' ? null : p.when === 'pick' ? p.time : undefined,
+    length: p.length,
+  });
+  const planClock = (time) => window.EasyCore.fmtTime(window.EasyCore.timeToMin(time));
+  function openPlanSheet(x) {
+    if (!planner || !x) return;
+    const ev = plannedWhen(x) ? planner.get(x.cal) : null;
+    // a Not now job starts on the day it lands. Late at night, with no room left, start on tomorrow
+    let day = x.startsAt ? window.EasyCore.toISO(new Date(x.startsAt)) : planToday();
+    if (!ev && day === planToday() && planner.place(x.cal, {}).durationMin < 30) day = planTomorrow();
+    if (ev) day = ev.date;
+    planPick = {
+      x, mode: planDayMode(day), date: day > planToday() ? day : planTomorrow(),
+      when: ev ? (ev.time ? 'pick' : 'none') : 'next', time: (ev && ev.time) || null,
+      length: (ev && ev.durationMin) || 30,
+    };
+    openTray = null;
+    nnTray = null;
+    shOpen = null;
+    renderUI();
+    $('plan-job').textContent = x.text;
+    $('plan-out').hidden = !ev;
+    $('plan-go').textContent = ev ? 'Move it' : 'Add';
+    $('plan-lengths').replaceChildren(...[...new Set([...PLAN_LENGTHS, planPick.length])].sort((m, n) => m - n)
+      .map((n) => h('button', { class: 'plan-opt', type: 'button', 'data-length': String(n) }, n < 60 ? `${n} min` : n % 60 ? window.EasyCore.fmtDuration(n) : `${n / 60} hour${n > 60 ? 's' : ''}`)));
+    renderPlanSheet();
+    if (typeof planSheet.showModal === 'function') planSheet.showModal(); else planSheet.setAttribute('open', '');
+    planSheet.scrollTop = 0;
+    $('plan-go').focus({ preventScroll: true });
+  }
+  function renderPlanSheet() {
+    const p = planPick;
+    if (!p) return;
+    const press = (key, on) => planSheet.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === on)));
+    const where = planWhere(p);
+    press('day', p.mode);
+    press('when', p.when);
+    press('length', String(p.length));
+    $('plan-date').hidden = p.mode !== 'pick';
+    $('plan-date').min = planToday();
+    if ($('plan-date').value !== p.date) $('plan-date').value = p.date;
+    const next = planner.place(p.x.cal, { ...where, time: undefined });
+    $('plan-next').textContent = planClock(next.time);
+    $('plan-times').hidden = p.when !== 'pick';
+    $('plan-long').hidden = p.when === 'none';
+    if (p.when === 'pick') {
+      // twelve hours to tap, from the next one today or from 7am; the box takes any exact time
+      const from = p.mode === 'today' ? Math.min(12, Math.max(7, new Date().getHours() + 1)) : 7;
+      if ($('plan-hours').dataset.from !== String(from)) {
+        $('plan-hours').dataset.from = String(from);
+        $('plan-hours').replaceChildren(...Array.from({ length: 12 }, (_, i) => `${String(from + i).padStart(2, '0')}:00`)
+          .map((t) => h('button', { class: 'plan-opt', type: 'button', 'data-time': t }, planClock(t))));
+      }
+      press('time', p.time);
+      if ($('plan-time').value !== p.time) $('plan-time').value = p.time;
+    }
+    const at = planner.place(p.x.cal, where);
+    const day = window.EasyCore.fmtDay(at.date, planToday());
+    $('plan-say').textContent = at.time
+      ? `${day}, ${planClock(at.time)} to ${window.EasyCore.fmtTime(window.EasyCore.timeToMin(at.time) + at.durationMin)}`
+      : `${day}, any time`;
+    $('plan-clash').hidden = !at.clash.length;
+    $('plan-clash').textContent = at.clash.length ? `Already on then: ${at.clash.join(', ')}` : '';
+  }
+  const closePlanSheet = () => { if (planSheet.open) { if (typeof planSheet.close === 'function') planSheet.close(); else planSheet.removeAttribute('open'); } };
+  planSheet.addEventListener('close', () => { planPick = null; });
+  planSheet.addEventListener('click', (e) => {
+    if (e.target === planSheet) { // the dark part around it
+      const r = planSheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePlanSheet();
+      return;
+    }
+    const b = e.target.closest('.plan-opt');
+    const p = planPick;
+    if (!b || !p) return;
+    const { day, when, time, length } = b.dataset;
+    if (day) p.mode = day;
+    else if (when) {
+      if (when === 'pick' && !p.time) p.time = planner.place(p.x.cal, { ...planWhere(p), time: undefined }).time;
+      p.when = when;
+    } else if (time) p.time = time;
+    else if (length) p.length = Number(length);
+    renderPlanSheet();
+    haptic(8);
+  });
+  $('plan-date').addEventListener('input', (e) => { if (planPick && e.target.value) { planPick.date = e.target.value; renderPlanSheet(); } });
+  $('plan-time').addEventListener('input', (e) => { if (planPick && e.target.value) { planPick.time = e.target.value; renderPlanSheet(); } });
+  $('plan-cancel').addEventListener('click', closePlanSheet);
+  $('plan-out').addEventListener('click', () => {
+    const { x } = planPick;
+    closePlanSheet();
+    takeOutOfPlanner(x);
+  });
+  $('plan-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = planPick;
+    closePlanSheet();
+    // finished or dropped on another device while this was open: nothing left to plan
+    if (p && allTodos().includes(p.x)) addToPlanner(p.x, planWhere(p));
+  });
+  // Finished jobs that were in the planner, kept on this device so un-ticking one in Ezycal can
+  // bring it back.
+  function rememberDone(m, kind, reward) {
+    if (!m.cal) return;
+    store.set('mp_planned_done', store.get('mp_planned_done', []).filter((d) => d.cal !== m.cal)
+      .concat({ cal: m.cal, at: Date.now(), kind, reward, job: m }).slice(-50));
+  }
+  // Un-ticked in Ezycal: the job goes back on its list and its pay comes back off. The new id is
+  // the moment it was un-ticked, so two devices doing this at once make the same job, not two.
+  function bringBack(d, at) {
+    jobsIn(d.kind).push({ ...d.job, id: at });
+    landedIds.add(at);
+    totalCash = Math.max(0, totalCash - d.reward);
+    totalWinsCount = Math.max(0, totalWinsCount - 1);
+    const banked = visibleCompletedMissions.lastIndexOf(d.job.text);
+    if (banked >= 0) visibleCompletedMissions.splice(banked, 1);
+    lastBankedCount = visibleCompletedMissions.length;
+    if (d.kind === 'nownow') unbumpNowNowDone(d.job.text);
+  }
+  // A planned job was finished, moved or dropped on another device. That device sees to the event,
+  // unless it hadn't heard about the plan yet. So a minute later, if the event's still open and no
+  // to-do is behind it, it comes out.
+  function noteLoosePlans(jobs) {
+    const loose = jobs.filter((m) => m.cal).map((m) => ({ cal: m.cal, at: Date.now() }));
+    if (loose.length) store.set('mp_plan_loose', store.get('mp_plan_loose', []).concat(loose).slice(-50));
+  }
+  function clearLoosePlans() {
+    const loose = planner ? store.get('mp_plan_loose', []) : [];
+    const due = loose.filter((l) => Date.now() - l.at > 60 * 1000);
+    if (!due.length) return;
+    store.set('mp_plan_loose', loose.filter((l) => !due.includes(l)));
+    const live = new Set(allTodos().map((x) => x.cal));
+    due.forEach((l) => { if (!live.has(l.cal)) planner.remove(l.cal); });
+  }
+  // Make the board agree with Ezycal. Runs when events change there or on another device, and
+  // after the board itself syncs.
+  function matchPlanner() {
+    if (!planner) return;
+    const prevCash = totalCash;
+    const prevRank = rankIndex(prevCash);
+    const done = [];
+    const back = [];
+    let heist = false;
+    // Moved to two different lists on two devices before they synced: one event means it's one
+    // to-do, so the latest move stands.
+    const latest = new Map();
+    allTodos().filter((x) => x.cal).forEach((x) => { if (!latest.has(x.cal) || x.id > latest.get(x.cal).id) latest.set(x.cal, x); });
+    const extra = new Set(allTodos().filter((x) => x.cal && latest.get(x.cal) !== x));
+    if (extra.size) {
+      sahara.filter((x) => extra.has(x)).forEach((x) => markSaharaGone(x.id));
+      sahara = sahara.filter((x) => !extra.has(x));
+      ['now', 'nownow', 'tomorrow'].forEach((kind) => jobsIn(kind).filter((m) => extra.has(m)).forEach((m) => {
+        jobsIn(kind).splice(jobsIn(kind).indexOf(m), 1);
+        markGone(m.id);
+      }));
+    }
+    ['now', 'nownow', 'tomorrow'].forEach((kind) => jobsIn(kind).filter((m) => planner.isDone(m.cal)).forEach((m) => {
+      const { reward, heistDone } = bankJob(kind, m);
+      if (kind === 'nownow') { bumpNowNowDone(m, reward); nnHold = false; }
+      if (heistDone) { heist = true; visibleCompletedMissions = []; lastBankedCount = 0; }
+      done.push(m.text);
+    }));
+    const live = new Set(allTodos().map((x) => x.cal));
+    const kept = store.get('mp_planned_done', []).filter((d) => {
+      const ev = planner.get(d.cal);
+      if (!ev || planner.isDone(d.cal)) return true;
+      if (live.has(d.cal)) return false;
+      // finished here before the event had reached this device
+      if (ev.updatedAt <= d.at) { planner.setDone(d.cal, true); return true; }
+      bringBack(d, ev.updatedAt);
+      back.push(d.job.text);
+      return false;
+    });
+    const jobsMoved = done.length + back.length > 0;
+    // LC items stay on their list either way, so the newest tick wins
+    let lcMoved = false;
+    sahara.forEach((x) => {
+      const ev = planner.get(x.cal);
+      if (!ev || planner.isDone(x.cal) === x.done) return;
+      if (ev.updatedAt <= (x.doneAt || 0)) { planner.setDone(x.cal, x.done); return; }
+      x.done = !x.done;
+      x.doneAt = ev.updatedAt;
+      x.updatedAt = Date.now();
+      lcMoved = true;
+      (x.done ? done : back).push(x.text);
+    });
+    // Renamed in Ezycal. A job's words can't be changed here, so the event's are the newest; an LC
+    // item's can, so the newer one wins
+    let renamed = false;
+    [...missions, ...nowNowMissions, ...tomorrowMissions].forEach((m) => {
+      const name = planner.newName(m.cal, m.text);
+      if (name) { swJobRenamed(m.text, name); m.text = name; renamed = true; }
+    });
+    sahara.forEach((x) => {
+      const name = planner.newName(x.cal, x.text);
+      if (!name || planner.get(x.cal).updatedAt <= x.updatedAt) return;
+      x.text = name;
+      x.updatedAt = planner.get(x.cal).updatedAt;
+      renamed = lcMoved = true;
+    });
+    if (jobsMoved) {
+      store.set('mp_planned_done', kept);
+      holdSync(); // Undo in Ezycal lasts a few seconds: let it pass before other devices hear
+      saveData();
+    } else if (renamed || extra.size) saveData();
+    if (lcMoved || extra.size) saveSahara();
+    const sig = planSignature();
+    if (jobsMoved || lcMoved || renamed || extra.size || sig !== planShown) renderUI();
+    planShown = sig;
+    if (!done.length && !back.length) return;
+    const gained = totalCash - prevCash;
+    if (gained) animateCash(prevCash, totalCash);
+    const names = done.length ? done : back;
+    // ticked in the Ezycal window right here: leave its own message, with Undo, on show
+    const inEzycal = String((document.activeElement || {}).src || '').includes('/calendar/');
+    if (!inEzycal) toast(`${done.length ? 'Done in Ezycal' : 'Not done after all'} · ${names.length > 1 ? `${names.length} things` : names[0]}`,
+      { amount: gained > 0 ? `+${money(gained)}` : null, duration: 4000 });
+    if (done.length) { sfx.coin(); haptic(25); }
+    const newRank = rankIndex(totalCash);
+    const promoted = newRank > prevRank ? newRank : null;
+    if (heist && !visibleCompletedMissions.length) setTimeout(() => triggerGTAAnimation(promoted), 900);
+    else if (promoted != null) showPromo(promoted);
+  }
+  function connectPlanner(docRef) {
+    plannerDoc = docRef;
+    if (planner) planner.connect(docRef);
   }
 
   // ── Now now: today only; whatever is left goes back to Now at the end of the day ──
@@ -6277,7 +6721,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (index < 0) return;
     const [m] = tomorrowMissions.splice(index, 1);
     const newId = freshId();
-    nowNowMissions.push({ id: newId, text: m.text, createdAt: now(), expiresAt: endOfDay(now()) });
+    nowNowMissions.push({ id: newId, text: m.text, createdAt: now(), expiresAt: endOfDay(now()), ...calOf(m) });
     markGone(m.id);
     justAddedId = newId;
     openTray = null;
@@ -6371,6 +6815,15 @@ body.is-shake .wrap { animation: shake .4s; }
     return res;
   }
 
+  // Un-ticked in Ezycal: it wasn't done after all, so it comes off today's tally.
+  function unbumpNowNowDone(text) {
+    const jobs = nnDoneJobs().slice();
+    const i = jobs.map((j) => j.text).lastIndexOf(text);
+    if (i < 0) return;
+    const [j] = jobs.splice(i, 1);
+    nnDone = { day: nnDone.day, n: Math.max(0, nnDoneToday() - 1), cash: Math.max(0, nnCashToday() - j.pay), jobs };
+    store.set('mp_nownow_done', nnDone);
+  }
   function nnXEl(j, k) {
     const li = h('li', { class: k === nnFresh ? 'nn-x is-fresh' : 'nn-x' },
       h('span', { class: 'nn-x-tick', icon: ICON.check }),
@@ -6586,9 +7039,10 @@ body.is-shake .wrap { animation: shake .4s; }
     if (m.id === nnJustAdded) cls.push('is-new');
     const li = h('li', { class: cls.join(' '), 'data-id': String(m.id) },
       h('button', { class: 'nn-done', type: 'button', 'data-act': 'done', 'aria-label': `Done: "${m.text}" (+${money(reward)})`, icon: ICON.check }),
-      h('button', { class: 'nn-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open) }, h('span', { class: 'nn-text' }, m.text)),
+      h('button', { class: 'nn-body', type: 'button', 'data-act': 'toggle', 'aria-expanded': String(open) }, h('span', { class: 'nn-text' }, m.text), planChip(m)),
       h('span', { class: 'nn-pay' }, `+${money(reward)}`),
       open ? h('div', { class: 'nn-tray' },
+        planBtn(m),
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now'),
         h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Tomorrow'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
@@ -6700,6 +7154,8 @@ body.is-shake .wrap { animation: shake .4s; }
   }
 
   $('nn-close').addEventListener('click', () => closeNowNowMode());
+  // on a computer, a click on the empty street beside the list closes it too
+  nnEl.addEventListener('click', (e) => { if (e.target === nnEl && window.matchMedia('(min-width: 980px)').matches) closeNowNowMode(); });
   $('nn-pick').addEventListener('click', nnPick);
   $('nn-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -6738,6 +7194,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'drop') dropMission(id, btn);
     else if (act === 'note') jobToNote(id);
     else if (act === 'sahara') jobToSahara(id);
+    else if (act === 'plan') openPlanSheet(nowNowMissions.find((m) => m.id === id));
   });
   // A ten opens up to show all ten jobs (and closes again).
   nnXListEl.addEventListener('click', (e) => {
@@ -6771,7 +7228,7 @@ body.is-shake .wrap { animation: shake .4s; }
     due.forEach((m) => {
       let id = m.id;
       while (missions.some((x) => x.id === id)) id++;
-      missions.push({ id, text: m.text, createdAt: m.startsAt });
+      missions.push({ id, text: m.text, createdAt: m.startsAt, ...calOf(m) });
       landedIds.add(id);
       pay += calculateReward(calculateDaysOld(m.startsAt));
     });
@@ -7241,6 +7698,7 @@ body.is-shake .wrap { animation: shake .4s; }
     const act = btn.dataset.act;
     if (act === 'toggle') { toggleTray(card); return; }
     if (act === 'shot') { const m = swAllJobs().find((x) => x.id === id); if (m) swOpenFromJob(m.text); return; }
+    if (act === 'plan') { openPlanSheet(swAllJobs().find((x) => x.id === id)); return; }
     if (card.classList.contains('job--tomorrow')) {
       if (act === 'today') moveToToday(id);
       else if (act === 'nownow') tomorrowToNowNow(id);
@@ -7333,6 +7791,8 @@ body.is-shake .wrap { animation: shake .4s; }
     nowNowMissions = [];
     nnDone = null; // today's Now now tally and its crossed-off jobs go too
     store.set('mp_nownow_done', null);
+    store.set('mp_planned_done', []);
+    store.set('mp_plan_loose', []);
     nnTensOpen.clear();
     openTray = null;
     pickedId = null;
@@ -7460,15 +7920,22 @@ body.is-shake .wrap { animation: shake .4s; }
     const sum = { added: 0, removed: 0, lined: 0 };
 
     const before = missions.length + tomorrowMissions.length + nowNowMissions.length;
+    noteLoosePlans([...missions, ...nowNowMissions, ...tomorrowMissions].filter((m) => goneSet.has(m.id)));
     missions = missions.filter((m) => !goneSet.has(m.id));
     tomorrowMissions = tomorrowMissions.filter((m) => !goneSet.has(m.id));
     nowNowMissions = nowNowMissions.filter((m) => !goneSet.has(m.id));
     sum.removed = before - missions.length - tomorrowMissions.length - nowNowMissions.length;
 
     const have = new Set([...missions, ...tomorrowMissions, ...nowNowMissions].map((m) => m.id));
+    // Same job on both: the most recent time it was put in the day planner wins.
+    const takePlan = (m) => {
+      const mine = [...missions, ...nowNowMissions, ...tomorrowMissions].find((x) => x.id === m.id);
+      if (mine && typeof m.cal === 'string' && (m.calAt || 0) > (mine.calAt || 0)) { mine.cal = m.cal; mine.calAt = m.calAt; }
+    };
     const takeJob = (m) => {
       if (goneSet.has(m.id)) return false;
       if (have.has(m.id)) {
+        takePlan(m);
         // Same job on both: the most recent star change wins.
         const mine = missions.concat(nowNowMissions).find((x) => x.id === m.id);
         if (mine && (m.heatAt || 0) > (mine.heatAt || 0)) {
@@ -7487,7 +7954,8 @@ body.is-shake .wrap { animation: shake .4s; }
       if (takeJob(m)) { nowNowMissions.push(m); sum.added++; }
     });
     list(d.gta_tomorrow).filter((m) => isJob(m, 'startsAt')).forEach((m) => {
-      if (goneSet.has(m.id) || have.has(m.id)) return;
+      if (goneSet.has(m.id)) return;
+      if (have.has(m.id)) { takePlan(m); return; }
       tomorrowMissions.push(m); have.add(m.id); sum.lined++;
     });
 
@@ -7539,6 +8007,7 @@ body.is-shake .wrap { animation: shake .4s; }
     saveHours();
     saveShelf();
     renderUI();
+    setTimeout(matchPlanner, 0); // a job that just arrived may already be done in Ezycal
     return sum;
   }
   $('export-btn').addEventListener('click', () => {
@@ -7673,6 +8142,7 @@ body.is-shake .wrap { animation: shake .4s; }
     let user = null;
     let unsub = null;
     let ready = false;
+    let failed = false;
     let applying = false;
     let timer = 0;
     const setStatus = (text) => { statusEl.textContent = text; };
@@ -7705,7 +8175,8 @@ body.is-shake .wrap { animation: shake .4s; }
       if (gone.some((g) => !theirGone.has(g))) return true;
       if (totalCash > toInt(d.gta_cash) || totalWinsCount > toInt(d.gta_wins) || heistsScored > toInt(d.gta_heists)) return true;
       if (trophies.length > list(d.gta_big_trophies).length) return true;
-      const theirs = new Map([...list(d.gta_missions), ...list(d.gta_nownow)].map((m) => [m && m.id, m]));
+      const theirs = new Map([...list(d.gta_tomorrow), ...list(d.gta_missions), ...list(d.gta_nownow)].map((m) => [m && m.id, m]));
+      if ([...missions, ...nowNowMissions, ...tomorrowMissions].some((m) => (m.calAt || 0) > ((theirs.get(m.id) || {}).calAt || 0))) return true;
       if (missions.concat(nowNowMissions).some((m) => (m.heatAt || 0) > ((theirs.get(m.id) || {}).heatAt || 0))) return true;
       const theirNotes = new Map(list(d.mp_notes).map((n) => [n && n.id, n]));
       if (notes.some((n) => !theirNotes.has(n.id) || n.updatedAt > theirNotes.get(n.id).updatedAt)) return true;
@@ -7773,6 +8244,8 @@ body.is-shake .wrap { animation: shake .4s; }
       setStatus('Saving…');
     }
     async function push() {
+      clearTimeout(timer);
+      timer = 0;
       if (!ready) return;
       try {
         await docRef.set({ data: payload(), device: deviceId, updatedAt: Date.now() });
@@ -7799,6 +8272,7 @@ body.is-shake .wrap { animation: shake .4s; }
         if (remote && remote.data && untouched) missions = []; // the merge below saves
         if (remote && remote.data) apply(remote.data, true);
         else await push();
+        if (user) connectPlanner(firebase.firestore().collection('calendar').doc(user.uid));
         unsub = docRef.onSnapshot((s) => {
           if (!s.exists || (s.metadata && s.metadata.hasPendingWrites)) return;
           const v = s.data();
@@ -7808,6 +8282,7 @@ body.is-shake .wrap { animation: shake .4s; }
       } catch (e) {
         clearTimeout(slow);
         ready = false;
+        failed = !!user;
         const code = (e && e.code) || 'unknown';
         setStatus(code === 'unavailable'
           ? "Can't reach the database · check your connection or ad blocker, then reload"
@@ -7816,9 +8291,11 @@ body.is-shake .wrap { animation: shake .4s; }
     }
     function stop() {
       ready = false;
+      failed = false;
       clearTimeout(timer);
       if (unsub) unsub();
       unsub = null;
+      connectPlanner(null);
     }
 
     async function init() {
@@ -7859,6 +8336,14 @@ body.is-shake .wrap { animation: shake .4s; }
         if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') auth.signInWithRedirect(provider);
         else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') toast("Sign-in didn't finish");
       }
+    });
+
+    // A phone stops the page soon after you leave it: send what's waiting right away (unless it's
+    // only waiting for an Undo to pass).
+    document.addEventListener('visibilitychange', () => { if (document.hidden && timer && Date.now() >= syncHoldUntil) push(); });
+    // Opened with no signal: start syncing once there is one.
+    window.addEventListener('online', () => {
+      if (!auth) { if (!btn.disabled) init(); } else if (failed) { failed = false; start(); }
     });
 
     onSaved = () => schedule();
@@ -7907,12 +8392,13 @@ body.is-shake .wrap { animation: shake .4s; }
 
   // Jobs age by the hour, so refresh when something would actually change.
   let ageSignature = '';
-  const signature = () => missions.concat(nowNowMissions).map((m) => calculateDaysOld(m.createdAt)).join(',') + '|' + tomorrowMissions.length + '|' + skyPhase();
+  const signature = () => missions.concat(nowNowMissions).map((m) => calculateDaysOld(m.createdAt)).join(',') + '|' + tomorrowMissions.length + '|' + skyPhase() + '|' + planSignature();
   function refreshIfAged() {
     const landed = landTomorrowJobs();
     const swept = sweepQuick();
     const timedOut = landNowNowJobs();
     if (timedOut) saveData();
+    clearLoosePlans();
     const sig = signature();
     if (sig !== ageSignature || landed || timedOut || swept) { ageSignature = sig; renderUI(); }
     announceLanded(landed, true);
@@ -8171,6 +8657,7 @@ body.is-shake .wrap { animation: shake .4s; }
       : fromNowNow >= 0 ? nowNowMissions.splice(fromNowNow, 1)[0]
       : tomorrowMissions.splice(fromTomorrow, 1)[0];
     markGone(id);
+    const replan = unplan(job); // a note can't be ticked off, so it leaves the day planner
     if (pickedId === id) pickedId = null;
     openTray = null;
     const note = { id: uniqueId(), text: job.text, updatedAt: Date.now() };
@@ -8185,6 +8672,7 @@ body.is-shake .wrap { animation: shake .4s; }
       action: 'Undo',
       duration: 6000,
       onAction: () => {
+        replan();
         notes = notes.filter((n) => n !== note);
         markNoteGone(note.id);
         if (fromToday >= 0) missions.splice(Math.min(fromToday, missions.length), 0, job);
@@ -8663,7 +9151,8 @@ body.is-shake .wrap { animation: shake .4s; }
   function cleanSahara(x) {
     if (!x || typeof x.text !== 'string' || !x.text.trim() || !Number.isFinite(x.id)) return null;
     const sec = shSec(x.sec);
-    return { id: x.id, sec: sec.fit || sec.cal ? 'todo' : sec.id, text: x.text.slice(0, 200), done: x.done === true, updatedAt: Number.isFinite(x.updatedAt) ? x.updatedAt : x.id };
+    return { id: x.id, sec: sec.fit || sec.cal ? 'todo' : sec.id, text: x.text.slice(0, 200), done: x.done === true, updatedAt: Number.isFinite(x.updatedAt) ? x.updatedAt : x.id,
+      ...(typeof x.cal === 'string' && x.cal ? { cal: x.cal, doneAt: Number.isFinite(x.doneAt) ? x.doneAt : 0 } : {}) }; // its event in Ezycal, and when it was last ticked
   }
   let sahara = (Array.isArray(store.get('mp_sahara', [])) ? store.get('mp_sahara', []) : []).map(cleanSahara).filter(Boolean);
   // Ids of items deleted on this device, so a sync or merge doesn't bring them back.
@@ -8687,12 +9176,14 @@ body.is-shake .wrap { animation: shake .4s; }
     const li = h('li', { class: x.done ? 'sh-item is-done' : 'sh-item', 'data-id': String(x.id) },
       h('div', { class: 'sh-row' },
         h('button', { class: 'sh-tick', type: 'button', 'data-act': 'tick', 'aria-pressed': String(x.done), 'aria-label': x.done ? `Not done yet: ${x.text}` : `Done: ${x.text}`, icon: pixelSvg(x.done ? PX.heart : PX.heartOff) }),
-        h('button', { class: 'sh-text', type: 'button', 'data-act': 'open', 'aria-expanded': String(shOpen === x.id) }, x.text)));
+        h('button', { class: 'sh-text', type: 'button', 'data-act': 'open', 'aria-expanded': String(shOpen === x.id) }, x.text),
+        planChip(x, pixelSvg(PX.calendar))));
     if (shOpen === x.id) {
       const edit = h('input', { class: 'sh-edit', type: 'text', maxlength: '200', 'aria-label': 'Edit item', enterkeyhint: 'done' });
       edit.value = x.text;
       li.append(h('div', { class: 'sh-tray' },
         edit,
+        x.done ? '' : planBtn(x, 'sh-move sh-plan-btn', pixelSvg(PX.calendar)) || '',
         h('span', { class: 'sh-tray-label' }, 'Move to'),
         h('div', { class: 'sh-moves' }, ...SAHARA_SECTIONS.filter((s) => s.id !== sec.id && !s.fit && !s.cal).map((s) => h('button', { class: 'sh-move', type: 'button', 'data-act': 'move', 'data-sec': s.id, style: `--sec:${s.color}` }, iconEl(pixelSvg(s.px)), s.name))),
         h('div', { class: 'sh-tray-row' },
@@ -8701,8 +9192,8 @@ body.is-shake .wrap { animation: shake .4s; }
     }
     return li;
   }
-  // Coming up: read straight from Ezycal's saved events (same site, so same storage). Read only:
-  // nothing here ever writes to the calendar, so it can't disturb Ezycal or its sync.
+  // Coming up: read straight from Ezycal's saved events (same site, so same storage). Read only;
+  // anything that changes the calendar goes through the day planner section above.
   const SAHARA_CAL_URL = '../calendar/?embed=1&theme=sahara';
   const EZYCAL_KEY = 'easycal.simple.v1';
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -8810,10 +9301,11 @@ body.is-shake .wrap { animation: shake .4s; }
   }
   // ── Moving things into Sahara from the other tabs ──
   // They land in To-do; tap one there to move it to another section. Returns how to take it back out.
-  function addToSahara(text) {
+  // `link` is the job's place in the day planner, if it has one.
+  function addToSahara(text, link = {}) {
     let id = Date.now();
     while (sahara.some((x) => x.id === id) || saharaGone.includes(id)) id++;
-    sahara.push({ id, sec: 'todo', text: text.trim().replace(/\s+/g, ' ').slice(0, 200), done: false, updatedAt: Date.now() });
+    sahara.push({ id, sec: 'todo', text: text.trim().replace(/\s+/g, ' ').slice(0, 200), done: false, updatedAt: Date.now(), ...(link.cal ? { cal: link.cal, doneAt: 0 } : {}) });
     holdSync();
     saveSahara();
     return () => {
@@ -8838,7 +9330,7 @@ body.is-shake .wrap { animation: shake .4s; }
     markGone(id);
     if (pickedId === id) pickedId = null;
     openTray = null;
-    const takeBack = addToSahara(job.text);
+    const takeBack = addToSahara(job.text, calOf(job));
     saveData();
     movedToSahara(() => {
       takeBack();
@@ -8938,9 +9430,15 @@ body.is-shake .wrap { animation: shake .4s; }
     if (act === 'tick') {
       x.done = !x.done;
       x.updatedAt = Date.now();
+      if (x.cal) {
+        x.doneAt = x.updatedAt;
+        if (planner) planner.setDone(x.cal, x.done);
+      }
       saveSahara();
       renderSahara(x.done ? x.id : null);
       if (x.done) { sfx.coin(); haptic([12, 30, 12]); toast(`${pick(SAHARA_CHEERS)} ♥`); } else sfx.tick();
+    } else if (act === 'plan') {
+      openPlanSheet(x);
     } else if (act === 'open') {
       shOpen = shOpen === x.id ? null : x.id;
       renderSahara();
@@ -8959,6 +9457,7 @@ body.is-shake .wrap { animation: shake .4s; }
     } else if (act === 'del') {
       sahara = sahara.filter((y) => y !== x);
       markSaharaGone(x.id);
+      const replan = unplan(x);
       shOpen = null;
       holdSync();
       saveSahara();
@@ -8968,6 +9467,7 @@ body.is-shake .wrap { animation: shake .4s; }
         action: 'Undo',
         duration: 6000,
         onAction: () => {
+          replan();
           saharaGone = saharaGone.filter((g) => g !== x.id);
           x.updatedAt = Date.now();
           sahara.push(x);
@@ -8985,6 +9485,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (!x || !text) return;
     x.text = text;
     x.updatedAt = Date.now();
+    if (planner) planner.rename(x.cal, text);
     saveSahara();
     e.target.closest('.sh-item').querySelector('.sh-text').textContent = text;
   });
@@ -12126,6 +12627,10 @@ body.is-shake .wrap { animation: shake .4s; }
     const rec = swShotFor(text);
     if (rec && !rec.done) swSetDone(rec, true);
   }
+  // Renamed in Ezycal: it's still the same screenshot's job.
+  function swJobRenamed(from, to) {
+    try { swItems.filter((r) => r.jobText === from).forEach((r) => { r.jobText = to; swLib.put(r).catch(() => {}); }); } catch { /* screenshots aren't loaded yet */ }
+  }
   function swOpenFromJob(text) {
     const rec = swShotFor(text);
     if (!rec) { toast("That screenshot isn't on this phone"); return; }
@@ -12321,6 +12826,25 @@ body.is-shake .wrap { animation: shake .4s; }
       btn.innerHTML = CLOSE_ICON + '<span>Close</span>';
       btn.setAttribute('aria-label', `Close ${panel.dataset.name}`);
     }
+    document.querySelectorAll('.frame-panel').forEach((panel) => {
+      const home = h('button', { class: 'frame-home', type: 'button', icon: CLOSE_ICON }, 'Close');
+      home.setAttribute('aria-label', `Close ${panel.dataset.name}`);
+      home.addEventListener('click', () => exit());
+      panel.append(home);
+      // on a computer, the space around the app (a drag that only ends out there doesn't count)
+      let down = null;
+      panel.addEventListener('pointerdown', (e) => { down = e.target; });
+      panel.addEventListener('click', (e) => { if (e.target === panel && down === panel) exit(); });
+    });
+    // Esc works from inside Ezycal too, once it has nothing of its own open
+    calendarFrame.addEventListener('load', () => {
+      try {
+        const w = calendarFrame.contentWindow;
+        let busy = false;
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape') busy = !!w.document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(w.document.activeElement.tagName); }, true);
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !busy && !e.defaultPrevented && open) exit(); });
+      } catch { /* not ours to listen to */ }
+    });
     function exit(fromHistory){
       if (!open) return;
       const nnWasOpen = nnOpen;
@@ -12353,7 +12877,8 @@ body.is-shake .wrap { animation: shake .4s; }
       const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       if (!installed && root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen({navigationUI: 'hide'}).catch(() => {});
       if (!(history.state && history.state.mpApp)) history.pushState({ mpApp: 1 }, '');
-      panel.querySelector('[data-full]').focus({ preventScroll: true });
+      const out = [...panel.querySelectorAll('[data-full], .frame-home')].find((b) => b.offsetParent);
+      if (out) out.focus({ preventScroll: true });
     }
     document.querySelectorAll('[data-full]').forEach((btn) => btn.addEventListener('click', () => exit()));
     // the system's own back gesture or Esc leaves real full screen or the window: follow it
@@ -13078,6 +13603,23 @@ body.is-shake .wrap { animation: shake .4s; }
   announceTimedOut(timedOutAtBoot, false);
   announceQuick(sweptAtBoot);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => paintSky(true));
+
+  // The day planner's side of things comes from Ezycal itself (one copy for every to-do app). It
+  // loads after the board is up, so a slow or missing calendar never holds the board back.
+  Promise.all(['core.js', 'sync.js', 'link.js'].map((file) => new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = `../calendar/${file}`;
+    s.async = false; // they run in this order
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.append(s);
+  }))).then(() => {
+    planner = window.EzycalLink ? window.EzycalLink.open({ onChange: matchPlanner }) : null;
+    if (!planner) return;
+    if (plannerDoc) planner.connect(plannerDoc);
+    renderUI();
+    matchPlanner();
+  }).catch(() => {});
 })();
 </script>
 </body>
