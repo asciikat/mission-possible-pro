@@ -1088,11 +1088,11 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   100% { transform: none; opacity: 1; }
 }
 /* finished: the words turn into a marker tag, the line swipes through them, then the card slides off */
-.job.is-done { animation: jobTag .35s var(--snap), jobDone .3s .6s cubic-bezier(.55, 0, .75, .2) forwards; border-color: var(--palm); pointer-events: none; }
-.job.is-done .job-done { background: var(--palm); border-color: var(--palm); color: var(--shade); }
+.job.is-done { --c: var(--palm); animation: jobTag .35s var(--snap), jobDone .3s .6s cubic-bezier(.55, 0, .75, .2) forwards; border-color: var(--c); pointer-events: none; }
+.job.is-done .job-done { background: var(--c); border-color: var(--c); border-style: solid; color: var(--shade); }
 .job.is-done .job-done svg { opacity: 1; animation: xoTick .4s var(--snap); }
-@keyframes jobTag { 40% { transform: scale(1.03); background: color-mix(in srgb, var(--palm) 45%, var(--asphalt-hi)); } }
-@keyframes jobDone { to { transform: translateX(70%) skewX(-12deg); opacity: 0; background: var(--palm); } }
+@keyframes jobTag { 40% { transform: scale(1.03); background: color-mix(in srgb, var(--c) 45%, var(--asphalt-hi)); } }
+@keyframes jobDone { to { transform: translateX(70%) skewX(-12deg); opacity: 0; background: var(--c); } }
 .job.is-dropped { animation: jobDrop .3s ease-in forwards; pointer-events: none; }
 @keyframes jobDrop { to { transform: translateX(-40%); opacity: 0; } }
 
@@ -3359,12 +3359,12 @@ body.is-shake .wrap { animation: shake .4s; }
 }
 .nn-pick svg { width: 22px; height: 22px; }
 .nn-pick:active { transform: scale(.96); }
-/* "Mission passed": the board's own stamp, after every job */
+/* "Mission passed": the board's own stamp, after every to-do on any list */
 .nn-splash {
   position: fixed;
   left: 50%;
   top: 40%;
-  z-index: 3;
+  z-index: 47; /* over the lists and Now now mode, under the toasts */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3425,7 +3425,7 @@ body.is-shake .wrap { animation: shake .4s; }
 .is-fresh .xo-line > span, .job.is-done .xo-line > span { animation: xoSwipe .42s .12s cubic-bezier(.6, 0, .2, 1) backwards; }
 @keyframes xoSwipe { from { background-size: 0% .3em; } }
 @keyframes xoTick { 0% { transform: scale(.2) rotate(-40deg); } 60% { transform: scale(1.4) rotate(8deg); } 100% { transform: none; } }
-/* the same list on the board: everything finished today, whichever list it was on */
+/* the same list on the board, under Now, Not now and Lock up */
 .xo-day { margin-top: 0; padding: 6px 16px 18px; scroll-margin-top: 8px; }
 /* "3 done" next to the job count: always in view, and it jumps down to the crossed-off list */
 .xo-jump {
@@ -3467,6 +3467,7 @@ body.is-shake .wrap { animation: shake .4s; }
 .nn-x-tick { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: var(--shade); }
 .nn-x-tick svg { width: 18px; height: 18px; }
 .nn-x-text { min-width: 0; }
+.is-heart { color: #ff5c99 !important; } /* an LC item: no cash, a heart */
 .nn-x-pay { color: var(--cash); font: 900 21px/1 var(--font-display); white-space: nowrap; }
 .nn-x.is-fresh { animation: nnXIn .45s var(--snap); }
 .nn-x.is-fresh .xo-line > span { animation-delay: .3s; }
@@ -3633,7 +3634,7 @@ body.is-shake .wrap { animation: shake .4s; }
 .nn-big {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 56; /* over everything but the heist overlay and the confetti */
   display: grid;
   place-items: center;
   padding: 16px;
@@ -3943,7 +3944,8 @@ body.is-shake .wrap { animation: shake .4s; }
         </div>
       </div>
 
-      <!-- Crossed off today: every job finished today, on Now and Lock up. Starts again after midnight. -->
+      <!-- Crossed off today: every to-do finished today, on every list. Every 5 squash into a stack, and
+           two stacks make a ten, the same as in Now now mode. Starts again after midnight. -->
       <section class="nn-doneday xo-day" id="xo-day" aria-labelledby="xo-day-head" hidden>
         <h3 class="nn-doneday-head" id="xo-day-head"><span>Crossed off today</span><span class="nn-doneday-tot" id="xo-day-tot"></span></h3>
         <ul class="nn-xlist" id="xo-list"></ul>
@@ -4008,31 +4010,11 @@ body.is-shake .wrap { animation: shake .4s; }
             <p id="nn-empty-text"></p>
           </div>
           <button class="nn-pick" id="nn-pick" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"/></svg>Pick my next job</button>
-          <!-- Crossed off today: finished jobs stay, crossed out. Every 5 squash into a stack; the
-               next 5 join that stack to make a ten (a big deal), which opens to show all ten. -->
+          <!-- Crossed off today: the same list as on the board -->
           <section class="nn-doneday" id="nn-doneday" aria-labelledby="nn-doneday-head" hidden>
             <h3 class="nn-doneday-head" id="nn-doneday-head"><span>Crossed off today</span><span class="nn-doneday-tot" id="nn-doneday-tot"></span></h3>
             <ul class="nn-xlist" id="nn-xlist"></ul>
           </section>
-        </div>
-        <div class="nn-splash" id="nn-splash" aria-hidden="true">
-          <span class="nn-splash-kicker" id="nn-splash-kicker"></span>
-          <span class="nn-splash-stamp" id="nn-splash-stamp"></span>
-          <span class="nn-splash-sub" id="nn-splash-sub"></span>
-        </div>
-        <!-- Ten crossed off: the second stack joins the first. Tap (or Esc) to continue. -->
-        <div class="nn-big" id="nn-big" hidden aria-hidden="true">
-          <div class="nn-big-rays"></div>
-          <div class="nn-big-lights"><i></i><i></i></div>
-          <div class="nn-big-flash"></div>
-          <div class="nn-big-inner">
-            <div class="nn-big-kicker" id="nn-big-kicker"></div>
-            <div class="nn-big-stamp"><span class="l1">Ten</span><span class="l2">Down!!!</span></div>
-            <ol class="nn-big-pips" id="nn-big-pips"></ol>
-            <div class="nn-big-pay" id="nn-big-pay">+$0</div>
-            <div class="nn-big-meta" id="nn-big-meta"></div>
-          </div>
-          <div class="nn-big-hint">Tap to continue</div>
         </div>
       </section>
       </div>
@@ -4469,6 +4451,26 @@ body.is-shake .wrap { animation: shake .4s; }
   <span id="promo-next"></span>
 </div>
 
+<!-- After every to-do, on any list: the "Mission passed" stamp -->
+<div class="nn-splash" id="nn-splash" aria-hidden="true">
+  <span class="nn-splash-kicker" id="nn-splash-kicker"></span>
+  <span class="nn-splash-stamp" id="nn-splash-stamp"></span>
+  <span class="nn-splash-sub" id="nn-splash-sub"></span>
+</div>
+<!-- Ten crossed off: the second stack joins the first. Tap (or Esc) to continue. -->
+<div class="nn-big" id="nn-big" hidden aria-hidden="true">
+  <div class="nn-big-rays"></div>
+  <div class="nn-big-lights"><i></i><i></i></div>
+  <div class="nn-big-flash"></div>
+  <div class="nn-big-inner">
+    <div class="nn-big-kicker" id="nn-big-kicker"></div>
+    <div class="nn-big-stamp"><span class="l1">Ten</span><span class="l2">Down!!!</span></div>
+    <ol class="nn-big-pips" id="nn-big-pips"></ol>
+    <div class="nn-big-pay" id="nn-big-pay">+$0</div>
+    <div class="nn-big-meta" id="nn-big-meta"></div>
+  </div>
+  <div class="nn-big-hint">Tap to continue</div>
+</div>
 <div class="overlay" id="gta-overlay" hidden aria-hidden="true">
   <div class="ov-flash"></div>
   <div class="ov-inner">
@@ -5640,6 +5642,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('span', { class: 'job-meta' }, iconEl(ICON.moon), h('span', { class: 'job-age' }, `Lands ${landLabel(m.startsAt)}`), planChip(m))),
       h('span', { class: 'pay' }, money(calculateReward(0))),
       h('div', { class: 'job-tray', id: `tray-${key}`, hidden: !open },
+        h('button', { class: 'tray-btn tray-btn--plan', type: 'button', 'data-act': 'done' }, iconEl(ICON.check), 'Already done'),
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Do it now'),
         h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Do it now now'),
         planBtn(m),
@@ -5710,7 +5713,7 @@ body.is-shake .wrap { animation: shake .4s; }
       TAB_EL[tab].tabIndex = on ? 0 : -1;
     });
 
-    renderCrossedOff();
+    renderCrossed();
 
     // ezycal (the calendar), the Hood, notes, LC and wins: no jobs, so nothing below applies. The
     // calendar and Hood frames load the first time they're opened and stay, so coming back is instant.
@@ -6073,14 +6076,16 @@ body.is-shake .wrap { animation: shake .4s; }
     if (pickedId === m.id) pickedId = null;
     const heistDone = visibleCompletedMissions.length >= HEIST_SIZE;
     if (heistDone) heistsScored++;
-    crossOff(m.text, reward);
+    const tally = crossOff({ text: m.text, pay: reward });
     rememberDone(m, kind, reward);
-    return { reward, heistDone };
+    return { reward, heistDone, tally };
   }
 
+  const middleOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   let cardsLeaving = 0;
   function completeMission(id, btn) {
-    const { kind, index } = locate(id);
+    let { kind, index } = locate(id);
+    if (index < 0) { kind = 'tomorrow'; index = tomorrowMissions.findIndex((m) => m.id === id); }
     if (index < 0) return;
     const card = btn.closest('.job, .nn-card');
     const doneCls = card.classList.contains('nn-card') ? 'is-won' : 'is-done';
@@ -6089,21 +6094,22 @@ body.is-shake .wrap { animation: shake .4s; }
     const wasWanted = heatOf(m) > 0;
     const prevCash = totalCash;
     const prevRank = rankIndex(prevCash);
-    const { reward, heistDone } = bankJob(kind, m);
+    const { reward, heistDone, tally } = bankJob(kind, m);
     if (planner) planner.setDone(m.cal, true);
-    // Now now keeps it, to show crossed out. The tenth crossed off in Now now mode gets a party of
-    // its own, and a heist or promotion on the same job joins it. That heist is paid out right
-    // here, so a job finished while the party is on its way starts the next one.
-    const nn = kind === 'nownow' ? bumpNowNowDone(m, reward) : null;
-    const party = !!(nn && nn.ten && nnOpen);
+    // It stays, crossed out. The tenth crossed off today gets a party of its own, and a heist or
+    // promotion on the same job joins it. That heist is paid out right here, so a job finished while
+    // the party is on its way starts the next one.
+    const party = tally.ten;
+    nnHold = !reduceMotion() && (tally.stacked || tally.ten);
     if (party && heistDone) visibleCompletedMissions = [];
     saveData();
 
     sfx.coin();
     haptic(25);
-    floatText(btn, `+${money(reward)}`);
-    const r = btn.getBoundingClientRect();
-    confetti.burst(14, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    const circle = card.querySelector('.job-done, .nn-done');
+    floatText(circle, `+${money(reward)}`);
+    const at = middleOf(circle);
+    confetti.burst(14, at);
     animateCash(prevCash, totalCash);
 
     const newRank = rankIndex(totalCash);
@@ -6115,15 +6121,21 @@ body.is-shake .wrap { animation: shake .4s; }
       else if (heistDone) setTimeout(() => triggerGTAAnimation(promoted), 380);
       else if (promoted != null) showPromo(promoted);
       else toast(`${wasWanted ? 'Lost the cops' : pick(HYPE)} · Heist ${visibleCompletedMissions.length}/${HEIST_SIZE}`, { amount: `+${money(reward)}` });
-      if (nn && nn.stacked) nnCondense();
+      if (tally.stacked) nnCondense();
       if (wasWanted) sfx.sirenDown();
     };
-    if (doneCls === 'is-won') nnCelebrate(btn, !!(nn && nn.stacked), party);
-    if (reduceMotion()) { finish(); return; }
-    card.classList.add(doneCls);
     const words = card.querySelector('.job-text');
+    // on the board the line swipes through the words first, then the stamp lands
+    const color = words ? nnColor(tally.count - 1) : getComputedStyle(card).getPropertyValue('--c').trim();
+    const shout = () => celebrate(at, color, `+${money(reward)}`, tally);
+    if (reduceMotion()) { shout(); finish(); return; }
+    if (!words) shout(); else setTimeout(shout, 480);
+    card.classList.add(doneCls);
     if (!words) { setTimeout(() => collapseThen(card, finish), 430); return; }
-    words.replaceChildren(crossed(m.text, 'var(--palm)'));
+    openTray = null;
+    card.querySelector('.job-tray').hidden = true;
+    card.style.setProperty('--c', color);
+    words.replaceChildren(crossed(m.text, color));
     sfx.swipe();
     // Ticking off a few in a row: each card gets its moment, and the last one redraws the board.
     cardsLeaving++;
@@ -6434,8 +6446,7 @@ body.is-shake .wrap { animation: shake .4s; }
     totalWinsCount = Math.max(0, totalWinsCount - 1);
     const banked = visibleCompletedMissions.lastIndexOf(d.job.text);
     if (banked >= 0) visibleCompletedMissions.splice(banked, 1);
-    uncross(d.job.text);
-    if (d.kind === 'nownow') unbumpNowNowDone(d.job.text);
+    uncross((j) => !j.lc && j.text === d.job.text);
   }
   // A planned job was finished, moved or dropped on another device. That device sees to the event,
   // unless it hadn't heard about the plan yet. So a minute later, if the event's still open and no
@@ -6528,8 +6539,7 @@ body.is-shake .wrap { animation: shake .4s; }
       }));
     }
     ['now', 'nownow', 'tomorrow'].forEach((kind) => jobsIn(kind).filter((m) => planner.isDone(m.cal)).forEach((m) => {
-      const { reward, heistDone } = bankJob(kind, m);
-      if (kind === 'nownow') { bumpNowNowDone(m, reward); nnHold = false; }
+      const { heistDone } = bankJob(kind, m);
       if (heistDone) { heist = true; visibleCompletedMissions = []; }
       done.push(m.text);
     }));
@@ -6565,6 +6575,7 @@ body.is-shake .wrap { animation: shake .4s; }
       x.doneAt = ev.updatedAt;
       x.updatedAt = Date.now();
       lcMoved = true;
+      crossLC(x);
       (x.done ? done : back).push(x.text);
     });
     // Renamed in Ezycal. A job's words can't be changed here, so the event's are the newest; an LC
@@ -6783,94 +6794,69 @@ body.is-shake .wrap { animation: shake .4s; }
   let nnJustAdded = null;
   let nnNewDot = false;
   const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-  // Today's tally: how many, the cash, and the jobs themselves (what it was, what it paid), so they
-  // stay on screen crossed out. It starts again each day, like the Now now list.
-  let nnDone = store.get('mp_nownow_done', null);
-  const nnIsToday = () => !!nnDone && nnDone.day === dayKey(now());
-  const nnDoneToday = () => (nnIsToday() && Number.isFinite(nnDone.n) ? nnDone.n : 0);
-  const nnCashToday = () => (nnDoneToday() && Number.isFinite(nnDone.cash) ? nnDone.cash : 0);
-  const nnDoneJobs = () => (nnIsToday() && Array.isArray(nnDone.jobs) ? nnDone.jobs : [])
-    .filter((j) => j && typeof j.text === 'string' && Number.isFinite(j.pay));
-  const NN_STACK = 5;  // crossed-off jobs squash into a stack of five...
-  const NN_TEN = 10;   // ...and the next five join that stack to make a ten
-  const payOf = (list) => list.reduce((sum, j) => sum + j.pay, 0);
-  let nnHold = false;        // the newest five stay loose for a moment, so the fifth is seen crossed off before they squash
-  let nnFresh = -1;          // the job just crossed off: its line draws through it
-  let nnFreshGroup = null;   // 'stack' | 'ten': the group that just formed lands with a bump
-  let nnSettleTimer = 0;
-  const nnTensOpen = new Set(); // which tens are opened up to show their jobs
-  // Crossing off a job. Says whether it made a stack (5th) or a ten (10th), for the screen to act on.
-  function bumpNowNowDone(m, reward) {
-    let jobs = nnDoneJobs().concat({ text: m.text, pay: reward });
-    if (jobs.length > 30 * NN_TEN) jobs = jobs.slice(NN_TEN); // a cap nobody should hit: the oldest ten go
-    nnDone = { day: dayKey(now()), n: nnDoneToday() + 1, cash: nnCashToday() + reward, jobs };
-    store.set('mp_nownow_done', nnDone);
-    nnNewDot = true;
-    const count = jobs.length;
-    const res = { count, stacked: count % NN_TEN === NN_STACK, ten: count % NN_TEN === 0 };
-    clearTimeout(nnSettleTimer);
-    nnFresh = count - 1;
-    nnHold = nnOpen && !reduceMotion() && (res.stacked || res.ten);
-    return res;
-  }
 
-  // Un-ticked in Ezycal: it wasn't done after all, so it comes off today's tally.
-  function unbumpNowNowDone(text) {
-    const jobs = nnDoneJobs().slice();
-    const i = jobs.map((j) => j.text).lastIndexOf(text);
-    if (i < 0) return;
-    const [j] = jobs.splice(i, 1);
-    nnDone = { day: nnDone.day, n: Math.max(0, nnDoneToday() - 1), cash: Math.max(0, nnCashToday() - j.pay), jobs };
-    store.set('mp_nownow_done', nnDone);
-  }
-  // ── Crossed off today, on the board: every job finished today, whichever list (or app) it was
-  // ticked off in. Like the Now now tally it's for today, and stays on this device.
+  // ── Crossed off today: every to-do finished today, whichever list (or app) it was ticked off in ──
+  // One tally for the lot, so they all count towards the same stack of five and the same ten. It
+  // starts again each day, and stays on this device. An LC item has no cash: { text, pay: 0, lc: its id }.
+  const NN_STACK = 5;  // crossed-off to-dos squash into a stack of five...
+  const NN_TEN = 10;   // ...and the next five join that stack to make a ten
+  const xoDayEl = $('xo-day');
+  const xoListEl = $('xo-list');
   let crossedOff = store.get('mp_crossed_off', null);
-  let crossedFrom = Infinity; // jobs from here on are new to the screen: their line draws through them
-  const crossedToday = () => (crossedOff && crossedOff.day === dayKey(now()) && Array.isArray(crossedOff.jobs) ? crossedOff.jobs : [])
+  const crossedIn = (t) => (t && t.day === dayKey(now()) && Array.isArray(t.jobs) ? t.jobs : [])
     .filter((j) => j && typeof j.text === 'string' && Number.isFinite(j.pay));
+  const crossedToday = () => crossedIn(crossedOff);
   function saveCrossed(jobs) {
     crossedOff = { day: dayKey(now()), jobs };
     store.set('mp_crossed_off', crossedOff);
   }
-  function crossOff(text, pay) {
-    const jobs = crossedToday().concat({ text, pay }).slice(-300);
-    crossedFrom = Math.min(crossedFrom, jobs.length - 1);
-    saveCrossed(jobs);
+  // Now now used to keep its own tally: anything only it knew about today moves over, once.
+  if (store.get('mp_nownow_done', null)) {
+    const known = crossedToday().map((j) => j.text);
+    const only = crossedIn(store.get('mp_nownow_done', null)).filter((j) => {
+      const i = known.indexOf(j.text);
+      if (i >= 0) known.splice(i, 1);
+      return i < 0;
+    });
+    if (only.length) saveCrossed(only.concat(crossedToday()));
+    store.set('mp_nownow_done', null);
   }
-  // Un-ticked in Ezycal: not done after all.
-  function uncross(text) {
+  const payOf = (list) => list.reduce((sum, j) => sum + j.pay, 0);
+  const payEl = (tag, cls, pay) => h(tag, { class: [cls, pay ? '' : 'is-heart'].join(' ').trim() || null }, pay ? `+${money(pay)}` : '♥');
+  let crossedFrom = Infinity; // to-dos from here on are new to the screen: their line draws through them
+  let nnHold = false;        // the newest five stay loose for a moment, so the fifth is seen crossed off before they squash
+  let nnFreshGroup = null;   // 'stack' | 'ten': the group that just formed lands with a bump
+  let nnSettleTimer = 0;
+  const nnTensOpen = new Set(); // which tens are opened up to show their jobs
+  // Crossing one off. Says whether it made a stack (5th) or a ten (10th), for the screen to act on.
+  function crossOff(j) {
+    let jobs = crossedToday().concat(j);
+    if (jobs.length > 30 * NN_TEN) jobs = jobs.slice(NN_TEN); // a cap nobody should hit: the oldest ten go
+    saveCrossed(jobs);
+    const count = jobs.length;
+    crossedFrom = Math.min(crossedFrom, count - 1);
+    nnNewDot = nnOpen;
+    nnHold = false;
+    clearTimeout(nnSettleTimer);
+    return { count, stacked: count % NN_TEN === NN_STACK, ten: count % NN_TEN === 0 };
+  }
+  // Not done after all (un-ticked in LC or Ezycal): the newest one that fits comes off.
+  function uncross(fits) {
     const jobs = crossedToday();
-    const i = jobs.map((j) => j.text).lastIndexOf(text);
+    const i = jobs.map(fits).lastIndexOf(true);
     if (i >= 0) saveCrossed(jobs.filter((_, k) => k !== i));
   }
-  function renderCrossedOff() {
-    const jobs = crossedToday();
-    $('xo-day').hidden = !jobs.length || !(currentTab === 'active' || currentTab === 'jail');
-    const jump = $('xo-jump');
-    jump.hidden = $('xo-day').hidden;
-    if (jump.hidden) return;
-    jump.replaceChildren(iconEl(ICON.check), `${jobs.length} done`);
-    jump.setAttribute('aria-label', `${jobs.length} crossed off today. Show them.`);
-    jump.classList.toggle('is-bump', crossedFrom < jobs.length);
-    const tot = $('xo-day-tot');
-    tot.textContent = `${jobs.length} · ${money(payOf(jobs))}`;
-    tot.classList.toggle('is-bump', crossedFrom < jobs.length);
-    $('xo-list').replaceChildren(...jobs.map((j, k) => nnXEl(j, k, k >= crossedFrom)).reverse());
-    crossedFrom = Infinity;
+  // An LC item was ticked or un-ticked.
+  function crossLC(x) {
+    uncross((j) => j.lc === x.id);
+    return x.done ? crossOff({ text: x.text, pay: 0, lc: x.id }) : null;
   }
-  // fetched early, so the first job crossed off is already in marker
-  if (document.fonts && document.fonts.load) document.fonts.load('18px "Permanent Marker"').catch(() => {});
-  $('xo-jump').addEventListener('click', () => {
-    $('xo-day').scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
-    haptic(8);
-  });
 
   function nnXEl(j, k, fresh) {
     const li = h('li', { class: fresh ? 'nn-x is-fresh' : 'nn-x' },
       h('span', { class: 'nn-x-tick', icon: ICON.check }),
       h('span', { class: 'nn-x-text' }, h('span', { class: 'sr-only' }, 'Done: '), crossed(j.text, nnColor(k))),
-      h('span', { class: 'nn-x-pay' }, `+${money(j.pay)}`));
+      payEl('span', 'nn-x-pay', j.pay));
     li.style.setProperty('--c', nnColor(k));
     return li;
   }
@@ -6880,7 +6866,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('p', { class: 'nn-stack-top' },
           h('b', { class: 'nn-stack-n', 'aria-hidden': 'true' }, String(group.length)),
           h('span', { class: 'nn-stack-label' }, h('span', { class: 'sr-only' }, `${group.length} `), 'crossed off · stacked'),
-          h('span', { class: 'nn-stack-pay' }, `+${money(payOf(group))}`)),
+          payEl('span', 'nn-stack-pay', payOf(group))),
         h('ul', { class: 'nn-stack-jobs' }, group.map((j, i) => {
           const li = h('li', null, h('span', { class: 'sr-only' }, 'Done: '), crossed(j.text, nnColor(from + i)));
           li.style.setProperty('--c', nnColor(from + i));
@@ -6900,24 +6886,30 @@ body.is-shake .wrap { animation: shake .4s; }
         h('span', { class: 'nn-haul-main' },
           h('span', { class: 'nn-haul-kicker' }, `Haul #${t + 1} · two stacks`),
           h('span', { class: 'nn-haul-title' }, 'Ten down')),
-        h('span', { class: 'nn-haul-pay' }, `+${money(payOf(group))}`),
+        payEl('span', 'nn-haul-pay', payOf(group)),
         h('span', { class: 'nn-haul-pips', 'aria-hidden': 'true' }, group.map(pip)),
         h('span', { class: 'nn-haul-more' }, open ? 'Hide them' : `See all ${group.length}`, iconEl(ICON.chevron))),
       h('ol', { class: 'nn-haul-jobs', id: `nn-ten-${t}`, hidden: !open }, group.map((j, i) => {
         const li = h('li', null,
           h('span', { class: 'nn-haul-text' }, h('span', { class: 'sr-only' }, 'Done: '), crossed(j.text, nnColor(from + i))),
-          h('b', null, `+${money(j.pay)}`));
+          payEl('b', '', j.pay));
         li.style.setProperty('--c', nnColor(from + i));
         return li;
       })));
   }
-  // Crossed off today, newest first: the loose ones, then the stack of five, then the tens.
-  function renderNowNowDone() {
-    if (!nnOpen) return;
-    const jobs = nnDoneJobs();
+  // Where it shows: in Now now mode, or on the board under the job list that's open. LC keeps its
+  // finished items on its own list, crossed off, so it isn't repeated there.
+  const crossedList = () => (nnOpen ? nnXListEl : isMissionTab(currentTab) && currentTab !== 'sahara' ? xoListEl : null);
+  // Newest first: the loose ones, then the stack of five, then the tens.
+  function renderCrossed() {
+    const jobs = crossedToday();
     const n = jobs.length;
-    $('nn-doneday').hidden = n === 0;
-    $('nn-doneday-tot').textContent = n ? `${n} · ${money(payOf(jobs))}` : '';
+    const list = crossedList();
+    $('nn-doneday').hidden = !n || list !== nnXListEl;
+    const jump = $('xo-jump');
+    xoDayEl.hidden = jump.hidden = !n || list !== xoListEl;
+    [nnXListEl, xoListEl].forEach((el) => { if (el !== list) el.replaceChildren(); });
+    if (!list) return;
     // while a stack or a ten is forming, the newest five are still loose
     const settled = nnHold && n >= NN_STACK && n % NN_STACK === 0 ? n - NN_STACK : n;
     const tens = Math.floor(settled / NN_TEN);
@@ -6925,17 +6917,29 @@ body.is-shake .wrap { animation: shake .4s; }
     const stack = settled - loose >= NN_STACK ? loose : -1;
     if (stack >= 0) loose += NN_STACK;
     const items = [];
-    for (let k = n - 1; k >= loose; k--) items.push(nnXEl(jobs[k], k, k === nnFresh));
+    for (let k = n - 1; k >= loose; k--) items.push(nnXEl(jobs[k], k, k >= crossedFrom));
     if (stack >= 0) items.push(nnStackEl(jobs.slice(stack, stack + NN_STACK), stack));
     for (let t = tens - 1; t >= 0; t--) items.push(nnTenEl(jobs.slice(t * NN_TEN, (t + 1) * NN_TEN), t, t === tens - 1));
-    nnXListEl.replaceChildren(...items);
-    nnFresh = -1;
+    list.replaceChildren(...items);
+    const pay = payOf(jobs);
+    [$('nn-doneday-tot'), $('xo-day-tot'), jump].forEach((el) => el.classList.toggle('is-bump', crossedFrom < n));
+    [$('nn-doneday-tot'), $('xo-day-tot')].forEach((el) => { el.textContent = pay ? `${n} · ${money(pay)}` : String(n); });
+    jump.replaceChildren(iconEl(ICON.check), `${n} done`);
+    jump.setAttribute('aria-label', `${n} crossed off today. Show them.`);
+    crossedFrom = Infinity;
     nnFreshGroup = null;
   }
+  // fetched early, so the first job crossed off is already in marker
+  if (document.fonts && document.fonts.load) document.fonts.load('18px "Permanent Marker"').catch(() => {});
+  $('xo-jump').addEventListener('click', () => {
+    xoDayEl.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    haptic(8);
+  });
   // The loose crossed-off jobs fly together: up into one pile (a new stack), or down into the stack.
   function nnSquash(intoStack) {
-    const loose = [...nnXListEl.querySelectorAll('.nn-x')];
-    const target = intoStack ? nnXListEl.querySelector('.nn-stack') : loose[0];
+    const list = crossedList();
+    const loose = list ? [...list.querySelectorAll('.nn-x')] : [];
+    const target = intoStack ? list && list.querySelector('.nn-stack') : loose[0];
     if (!loose.length || !target) return;
     const y = target.getBoundingClientRect().top;
     loose.forEach((el, i) => {
@@ -6951,13 +6955,13 @@ body.is-shake .wrap { animation: shake .4s; }
   function nnCondense() {
     if (!nnHold) return;
     const step = () => {
-      if (!nnOpen) { nnHold = false; return; }
+      if (!crossedList()) { nnHold = false; return; }
       if (!overlay.hidden || !boss.hidden) { nnSettleTimer = setTimeout(step, 300); return; }
       nnSquash(false);
       nnSettleTimer = setTimeout(() => {
         nnHold = false;
         nnFreshGroup = 'stack';
-        renderNowNowDone();
+        renderCrossed();
         sfx.lock();
         haptic(15);
       }, 520);
@@ -6978,8 +6982,7 @@ body.is-shake .wrap { animation: shake .4s; }
     const go = () => {
       nnPartyTimer = 0;
       nnHold = false;
-      if (!nnOpen) { nnPartyElsewhere(); return; }
-      renderNowNowDone();
+      renderCrossed();
       nnBigShow();
     };
     if (!nnHold) { go(); return; } // reduced motion: straight to it
@@ -6988,14 +6991,6 @@ body.is-shake .wrap { animation: shake .4s; }
       nnPartyTimer = setTimeout(go, 560);
     }, 750);
   }
-  // Now now closed before the party started: the heist or promotion shows the board's way instead.
-  function nnPartyElsewhere() {
-    const extra = nnParty;
-    nnParty = null;
-    if (!extra) return;
-    if (extra.heist) setTimeout(() => triggerGTAAnimation(extra.promoted), 380);
-    else if (extra.promoted != null) showPromo(extra.promoted);
-  }
   function nnBigShake() {
     if (reduceMotion()) return;
     nnBigEl.classList.remove('is-shaking');
@@ -7003,9 +6998,8 @@ body.is-shake .wrap { animation: shake .4s; }
     nnBigEl.classList.add('is-shaking');
   }
   function nnBigShow() {
-    const jobs = nnDoneJobs();
-    const tens = Math.floor(jobs.length / NN_TEN);
-    if (!tens) { nnPartyElsewhere(); return; }
+    const jobs = crossedToday();
+    const tens = Math.max(1, Math.floor(jobs.length / NN_TEN));
     const from = (tens - 1) * NN_TEN;
     const group = jobs.slice(from, from + NN_TEN);
     const pay = payOf(group);
@@ -7017,7 +7011,7 @@ body.is-shake .wrap { animation: shake .4s; }
       li.style.setProperty('--i', String(i));
       return li;
     }));
-    $('nn-big-pay').textContent = `+${money(0)}`;
+    $('nn-big-pay').textContent = pay ? `+${money(0)}` : 'All heart';
     const meta = [h('span', null, `${tens * NN_TEN} crossed off today`)];
     if (extra.heist) meta.push(h('span', { class: 'is-heist' }, `Heist scored too · ${HEIST_SIZE} wins banked`));
     if (extra.promoted != null) meta.push(h('span', { class: 'is-promo' }, `Promoted: ${RANKS[extra.promoted].name}`));
@@ -7027,12 +7021,12 @@ body.is-shake .wrap { animation: shake .4s; }
     nnBigEl.setAttribute('aria-hidden', 'false');
     void nnBigEl.offsetWidth;
     nnBigEl.classList.add('is-on');
-    $('announcer').textContent = `Ten down! ${tens * NN_TEN} Now now jobs crossed off today, plus ${money(pay)}.${extra.heist ? ' Heist scored too.' : ''}`;
+    $('announcer').textContent = `Ten down! ${tens * NN_TEN} crossed off today${pay ? `, plus ${money(pay)}` : ''}.${extra.heist ? ' Heist scored too.' : ''}`;
     sfx.boom();
     haptic([70, 40, 70, 40, 200]);
     nnBigLater(450, () => { sfx.boom(); nnBigShake(); haptic(50); });
     nnBigLater(800, () => { sfx.boom(); nnBigShake(); haptic(70); playHeistJingle(); });
-    nnBigLater(1200, () => { countUp($('nn-big-pay'), 0, pay, 1000, (v) => `+${money(v)}`); confetti.burst(150); });
+    nnBigLater(1200, () => { if (pay) countUp($('nn-big-pay'), 0, pay, 1000, (v) => `+${money(v)}`); confetti.burst(150); });
     const colors = ['#ffd166', '#ff3d7f', '#2ee6c8', '#ff9b3d', '#f7f2ff', '#3d7bff'];
     for (let i = 0; i < 9; i++) {
       nnBigLater(1300 + i * 360, () => {
@@ -7053,24 +7047,21 @@ body.is-shake .wrap { animation: shake .4s; }
     const extra = nnParty;
     nnParty = null; // its heist was paid out when the tenth job was finished
     if (extra && extra.promoted != null) setTimeout(() => showPromo(extra.promoted), 450);
-    if (!nnOpen) return;
     // the ten lands in the list
     nnFreshGroup = 'ten';
-    renderNowNowDone();
+    renderCrossed();
+    if (!nnOpen) return;
     const ten = nnXListEl.querySelector('.nn-haul.is-new');
     if (ten) ten.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
     $('nn-hype').textContent = 'Ten down. Tap it any time to see all ten.';
   }
   nnBigEl.addEventListener('click', () => nnBigHide());
-  // Leaving Now now mid-squash or mid-party: the list settles now, and a heist or promotion that
-  // was waiting on the party still gets shown.
+  // Leaving mid-squash or mid-party: the list settles now. A party still on its way shows anyway.
   function nnSettleNow() {
     clearTimeout(nnSettleTimer);
     nnHold = false;
-    nnFresh = -1;
     nnFreshGroup = null;
-    if (nnPartyTimer) { clearTimeout(nnPartyTimer); nnPartyTimer = 0; nnPartyElsewhere(); }
-    if (!nnBigEl.hidden) nnBigHide(true);
+    nnBigHide(true);
   }
 
   function nnCardEl(m, i) {
@@ -7102,10 +7093,10 @@ body.is-shake .wrap { animation: shake .4s; }
     nnListEl.replaceChildren(...jobs.map((m, i) => nnCardEl(m, i)));
     nnJustAdded = null;
 
-    const done = nnDoneToday();
+    const done = crossedToday().length;
     $('nn-score').hidden = done === 0; // it only shows up to celebrate, never to say "0"
     $('nn-done').textContent = String(done);
-    $('nn-done-label').replaceChildren(`job${done === 1 ? '' : 's'} pulled today · `, h('em', null, `${money(nnCashToday())} banked`));
+    $('nn-done-label').replaceChildren(`job${done === 1 ? '' : 's'} pulled today · `, h('em', null, `${money(payOf(crossedToday()))} banked`));
     const shown = Math.min(done, 10);
     $('nn-dots').replaceChildren(...Array.from({ length: shown }, (_, i) =>
       h('li', { class: nnNewDot && i === shown - 1 ? 'is-new' : null, icon: ICON.cash })));
@@ -7123,23 +7114,21 @@ body.is-shake .wrap { animation: shake .4s; }
       ? `You pulled ${done} job${done === 1 ? '' : 's'} today. That's respect, whatever else happens.`
       : "Add the one job that's on your mind. Just one.";
     $('nn-pick').hidden = jobs.length < 2;
-    renderNowNowDone();
+    renderCrossed();
   }
 
-  // The big moment: a splash word, a firework in the card's colour, and a kind line. The fifth
-  // crossed off says so; the tenth leaves the splash out, because the whole screen is coming.
-  function nnCelebrate(btn, stacked, ten) {
-    const card = btn.closest('.nn-card');
-    const color = getComputedStyle(card).getPropertyValue('--c').trim();
-    const r = btn.getBoundingClientRect();
-    confetti.firework(r.left + r.width / 2, r.top + r.height / 2, plainColor(color) || '#ff9b3d');
-    confetti.burst(nowNowMissions.length ? 24 : 70);
+  // The big moment, on every list: a splash word, a firework in the to-do's colour, and (in Now now
+  // mode) a kind line. The fifth crossed off says so; the tenth leaves the splash out, because the
+  // whole screen is coming.
+  function celebrate(at, color, sub, { stacked, ten }) {
+    confetti.firework(at.x, at.y, plainColor(color) || '#ff9b3d');
+    confetti.burst(nnOpen && !nowNowMissions.length ? 70 : 24);
     if (!ten) {
       const splash = $('nn-splash');
       const [kicker, stamp] = stacked ? ['Five down', 'Stacked'] : pick(NN_WINS);
       $('nn-splash-kicker').textContent = kicker;
       $('nn-splash-stamp').textContent = stamp;
-      $('nn-splash-sub').textContent = card.querySelector('.nn-pay').textContent;
+      $('nn-splash-sub').textContent = sub;
       splash.classList.remove('is-on');
       void splash.offsetWidth;
       splash.classList.add('is-on');
@@ -7238,20 +7227,21 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'plan') openPlanSheet(nowNowMissions.find((m) => m.id === id));
   });
   // A ten opens up to show all ten jobs (and closes again).
-  nnXListEl.addEventListener('click', (e) => {
+  [nnXListEl, xoListEl].forEach((list) => list.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-ten]');
     if (!btn) return;
     const t = Number(btn.dataset.ten);
     if (nnTensOpen.has(t)) nnTensOpen.delete(t); else nnTensOpen.add(t);
-    renderNowNowDone();
+    renderCrossed();
     sfx.tick();
-    const again = nnXListEl.querySelector(`button[data-ten="${t}"]`);
+    const again = list.querySelector(`button[data-ten="${t}"]`);
     if (again) again.focus({ preventScroll: true });
-  });
+  }));
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !nnOpen || !overlay.hidden || !boss.hidden || document.querySelector('dialog[open]')) return;
+    const partying = !nnBigEl.hidden;
+    if (e.key !== 'Escape' || !(nnOpen || partying) || !overlay.hidden || !boss.hidden || document.querySelector('dialog[open]')) return;
     e.stopImmediatePropagation(); // Esc closes Now now only, not the Missions window under it
-    if (!nnBigEl.hidden) { nnBigHide(); return; } // the ten's party first
+    if (partying) { nnBigHide(); return; } // the ten's party first
     closeNowNowMode();
   });
   window.addEventListener('popstate', () => {
@@ -7626,6 +7616,7 @@ body.is-shake .wrap { animation: shake .4s; }
     totalCash += BIG_PAY;
     totalWinsCount++;
     trophies.unshift({ text: b.text, at: now(), pay: BIG_PAY });
+    crossOff({ text: b.text, pay: BIG_PAY });
     trophies = trophies.slice(0, 100);
     markGone(b.id);
     bigScore = null;
@@ -7740,7 +7731,8 @@ body.is-shake .wrap { animation: shake .4s; }
     if (act === 'shot') { const m = swAllJobs().find((x) => x.id === id); if (m) swOpenFromJob(m.text); return; }
     if (act === 'plan') { openPlanSheet(swAllJobs().find((x) => x.id === id)); return; }
     if (card.classList.contains('job--tomorrow')) {
-      if (act === 'today') moveToToday(id);
+      if (act === 'done') completeMission(id, btn);
+      else if (act === 'today') moveToToday(id);
       else if (act === 'nownow') tomorrowToNowNow(id);
       else if (act === 'note') jobToNote(id);
       else if (act === 'sahara') jobToSahara(id);
@@ -7824,8 +7816,6 @@ body.is-shake .wrap { animation: shake .4s; }
     gone = [];
     tomorrowMissions = [];
     nowNowMissions = [];
-    nnDone = null; // today's Now now tally and its crossed-off jobs go too
-    store.set('mp_nownow_done', null);
     saveCrossed([]);
     store.set('mp_planned_done', []);
     store.set('mp_plan_loose', []);
@@ -9474,7 +9464,16 @@ body.is-shake .wrap { animation: shake .4s; }
       }
       saveSahara();
       renderSahara(x.done ? x.id : null);
-      if (x.done) { sfx.coin(); haptic([12, 30, 12]); toast(`${pick(SAHARA_CHEERS)} ♥`); } else sfx.tick();
+      const tally = crossLC(x);
+      if (!tally) { sfx.tick(); return; }
+      sfx.coin();
+      sfx.swipe();
+      haptic([12, 30, 12]);
+      toast(`${pick(SAHARA_CHEERS)} ♥`);
+      const heart = shList.querySelector(`[data-id="${x.id}"] .sh-tick`);
+      const at = heart ? middleOf(heart) : { x: innerWidth / 2, y: innerHeight / 2 };
+      setTimeout(() => celebrate(at, shSec(x.sec).color, '♥', tally), reduceMotion() ? 0 : 480);
+      if (tally.ten) setTimeout(() => nnCombine({}), reduceMotion() ? 0 : 1100);
     } else if (act === 'plan') {
       openPlanSheet(x);
     } else if (act === 'open') {
@@ -12884,7 +12883,7 @@ body.is-shake .wrap { animation: shake .4s; }
     function exit(fromHistory){
       if (!open) return;
       const nnWasOpen = nnOpen;
-      if (nnWasOpen) closeNowNowMode(true);
+      if (nnWasOpen) closeNowNowMode(true); else nnSettleNow();
       const panel = open; open = null;
       show(panel, false);
       if (panel === notesPanelEl && notesQuery) clearNotesSearch(); // a search only lasts while Notes is open
