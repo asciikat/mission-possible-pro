@@ -2122,7 +2122,8 @@ body.is-shake .wrap { animation: shake .4s; }
 #top-tabs #tab-shots { border-left-color: var(--sw); }
 #top-tabs #tab-shots .tab-label svg { color: var(--sw); }
 #top-tabs #tab-shots .count { background: var(--sw); }
-@media (max-width: 719px) { #top-tabs #tab-shots { grid-column: 1 / -1; } }
+/* two columns on a phone: the first and last buttons go full width so the rows stay even */
+@media (max-width: 719px) { #top-tabs #tab-missions, #top-tabs #tab-shots { grid-column: 1 / -1; } }
 .sw-h { margin: 0 0 8px; font: 900 clamp(34px, 9vw, 48px)/.9 var(--font-display); text-transform: uppercase; }
 .sw-lead { margin: 0 0 16px; color: var(--smog); font-size: 17px; }
 .sw-range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
@@ -2396,8 +2397,8 @@ body.is-shake .wrap { animation: shake .4s; }
 /* ───────────────────────── sahara ───────────────────────── */
 /* Sahara: the to-do split into sections (Plans, Fun, Friends, To-do, Lessons, Dreams, Self care),
    dressed like the Sahara app: night purple, dotted ground, chunky borders, pixel hearts. */
-#top-tabs #tab-sahara { border-left-color: #ff5c99; }
-.tab-label .px { width: 24px; height: 22px; color: #ff5c99; }
+#tab-sahara .px { flex: none; width: 20px; height: 18px; color: #ff5c99; }
+#tab-sahara[aria-selected="true"]::after { background: #ff5c99; }
 .px { display: block; shape-rendering: crispEdges; }
 #sahara-panel {
   --sh-bg: #170d29;
@@ -2411,15 +2412,16 @@ body.is-shake .wrap { animation: shake .4s; }
   --sh-pixel: "Press Start 2P", ui-monospace, monospace;
   --sec: var(--sh-pink);
 }
-#sahara-panel.is-full .frame-body {
+.is-full > #sahara-panel {
   background-color: var(--sh-bg);
   background-image: radial-gradient(var(--sh-dots) 1.5px, transparent 2px);
   background-size: 18px 18px;
   color: var(--sh-text);
 }
-#sahara-panel .frame-body > * { max-width: 560px; }
+.is-full > #sahara-panel > * { max-width: 560px; }
 .sh-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.sh-logo { margin: 0; font: 400 22px/1.2 var(--sh-pixel); letter-spacing: 2px; color: var(--sh-pink); text-shadow: 3px 3px 0 var(--sh-shadow); }
+.sh-logo .px { width: 24px; height: 21px; filter: drop-shadow(3px 3px 0 var(--sh-shadow)); }
+.sh-logo { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 22px/1.2 var(--sh-pixel); letter-spacing: 2px; color: var(--sh-pink); text-shadow: 3px 3px 0 var(--sh-shadow); }
 .sh-tag { margin: 0; font: 400 9px/1.6 var(--sh-pixel); color: var(--sh-muted); text-align: right; }
 /* the chips wrap and stretch, so every row is full whatever the screen width */
 .sh-secs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -2494,7 +2496,7 @@ body.is-shake .wrap { animation: shake .4s; }
 
 /* Sahara calendar: the real Ezycal in a frame, and the read-only "Coming up" strip */
 .sh-cal { margin-top: 2px; border: 3px solid var(--sh-border); box-shadow: 4px 4px 0 var(--sh-shadow); background: var(--sh-bg); }
-.sh-cal iframe, #sahara-panel.is-full .sh-cal iframe { display: block; flex: none; width: 100%; height: max(560px, calc(100dvh - 330px)) !important; border: 0; background: var(--sh-bg); color-scheme: dark; }
+.sh-cal iframe, #sahara-panel .sh-cal iframe { display: block; flex: none; width: 100%; height: max(560px, calc(100dvh - 330px)) !important; border: 0; background: var(--sh-bg); color-scheme: dark; }
 .sh-soon {
   display: block;
   width: 100%;
@@ -3872,7 +3874,6 @@ body.is-shake .wrap { animation: shake .4s; }
           <button class="tab" id="tab-calendar" type="button" aria-controls="calendar-panel">Ezycal</button>
           <button class="tab" id="tab-hood" type="button" aria-controls="hood-panel">Hood</button>
           <button class="tab" id="tab-notes" type="button" aria-controls="notes-panel">Notes</button>
-          <button class="tab" id="tab-sahara" type="button" aria-controls="sahara-panel"><span class="tab-label"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>Sahara</span> <span class="count" id="count-sahara">0</span></button>
           <button class="tab" id="tab-wins" type="button" aria-controls="wins-panel"><span class="tab-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v3M8 20h8M9.5 17h5"/></svg>Wins</span> <span class="count" id="count-wins">0</span></button>
           <button class="tab" id="tab-shelf" type="button" aria-controls="shelf-panel"><span class="tab-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M9 4v16M5 4h4M5 20h4M12.5 6.5l3-1 4.5 13.5-3 1zM3 20h18"/></svg>Shelf</span> <span class="count" id="count-shelf">0</span></button>
           <button class="tab" id="tab-hours" type="button" aria-controls="hours-panel"><span class="tab-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></svg>Hours</span> <span class="count" id="count-hours">0h</span></button>
@@ -3887,13 +3888,14 @@ body.is-shake .wrap { animation: shake .4s; }
         <div class="tabs subtabs" id="mission-tabs" role="tablist" aria-label="Job lists">
           <button class="tab" id="tab-active" role="tab" type="button" aria-selected="true" aria-controls="active-list">Now <span class="count" id="count-active">0</span></button>
           <button class="tab" id="tab-nownow" role="tab" type="button" aria-selected="false" aria-controls="nownow-list" tabindex="-1" hidden>Now now <span class="count" id="count-nownow">0</span></button>
+          <button class="tab" id="tab-sahara" role="tab" type="button" aria-selected="false" aria-controls="sahara-panel" aria-label="LC" tabindex="-1"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>LC <span class="count" id="count-sahara">0</span></button>
           <button class="tab" id="tab-tomorrow" role="tab" type="button" aria-selected="false" aria-controls="tomorrow-list" tabindex="-1">Not now <span class="count" id="count-tomorrow">0</span></button>
           <button class="tab" id="tab-jail" role="tab" type="button" aria-selected="false" aria-controls="jail-list" tabindex="-1">Lock up <span class="count" id="count-jail">0</span></button>
         </div>
         <button class="subtab-add" id="add-nownow" type="button" aria-label="Add a Now now list: today only, back on Now at midnight">+ Now now</button>
         <button class="frame-btn" type="button" data-full="missions-panel" aria-label="Close Missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button>
       </div>
-      <div class="frame-body">
+      <div class="frame-body" id="jobs-body">
 
       <form class="composer" id="mission-form" autocomplete="off">
         <label class="sr-only" for="mission-input" id="mission-label">New job for Now</label>
@@ -3949,6 +3951,34 @@ body.is-shake .wrap { animation: shake .4s; }
           <p>Jobs land here after 7 days. Break them out for $50 and lose the heat.</p>
         </div>
       </div>
+      </div>
+
+      <!-- LC (saved as "sahara"): the to-do split into sections, with its own pixel-heart look. Its items
+           are kept apart from the jobs (their own storage), so nothing here touches jobs or cash. -->
+      <div class="frame-body tab-panel" id="sahara-panel" role="tabpanel" aria-labelledby="tab-sahara" hidden>
+        <div class="sh-head">
+          <h2 class="sh-logo"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>LC</h2>
+          <p class="sh-tag" id="sh-tag"></p>
+        </div>
+        <!-- Coming up: the next few events from Ezycal, read-only. Tapping it opens the Calendar. -->
+        <button class="sh-soon" id="sh-soon" type="button" hidden></button>
+        <div class="sh-secs" id="sh-secs" role="tablist" aria-label="LC sections"></div>
+        <h3 class="sh-title" id="sh-title"></h3>
+        <form class="sh-form" id="sh-form" autocomplete="off">
+          <label class="sr-only" for="sh-input" id="sh-label">New item</label>
+          <input type="text" id="sh-input" maxlength="200" enterkeyhint="done">
+          <button type="submit" class="sh-btn">Add</button>
+        </form>
+        <ul class="sh-list" id="sh-list" role="tabpanel"></ul>
+        <div class="sh-empty" id="sh-empty" hidden></div>
+        <button class="sh-small sh-clear" id="sh-clear" type="button" hidden>Clear done</button>
+        <!-- Fitness: log a bike ride, scooter session, hike... and earn points worth money -->
+        <div class="sh-fit" id="sh-fit" hidden></div>
+        <!-- Calendar: the real Ezycal (../calendar/) with its Sahara skin, so it's the same calendar,
+             same events and same sync. It loads the first time the section is opened. -->
+        <div class="sh-cal" id="sh-cal" hidden>
+          <iframe id="sh-cal-frame" title="LC calendar"></iframe>
+        </div>
       </div>
 
       <!-- Now now mode: the Now now list on its own, full screen. Big round buttons, lots of colour,
@@ -4094,37 +4124,6 @@ body.is-shake .wrap { animation: shake .4s; }
             <h3>Nothing quick yet</h3>
             <p>The thing you only need today. A plate number, who to call back, what to grab on the way home.</p>
           </div>
-        </div>
-        </div>
-      </div>
-
-      <!-- Sahara: the to-do split into sections, in the Sahara app's pixel-heart look. Its items are
-           kept apart from the jobs board (their own storage), so nothing here touches jobs or cash. -->
-      <div class="sahara-panel frame-panel" id="sahara-panel" role="region" aria-label="Sahara" data-name="Sahara" hidden>
-        <div class="frame-bar"><span>Sahara</span><button class="frame-btn" type="button" data-full="sahara-panel" aria-label="Close Sahara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button></div>
-        <div class="frame-body tab-panel">
-        <div class="sh-head">
-          <h2 class="sh-logo">SAHARA</h2>
-          <p class="sh-tag" id="sh-tag"></p>
-        </div>
-        <!-- Coming up: the next few events from Ezycal, read-only. Tapping it opens the Calendar. -->
-        <button class="sh-soon" id="sh-soon" type="button" hidden></button>
-        <div class="sh-secs" id="sh-secs" role="tablist" aria-label="Sahara sections"></div>
-        <h3 class="sh-title" id="sh-title"></h3>
-        <form class="sh-form" id="sh-form" autocomplete="off">
-          <label class="sr-only" for="sh-input" id="sh-label">New item</label>
-          <input type="text" id="sh-input" maxlength="200" enterkeyhint="done">
-          <button type="submit" class="sh-btn">Add</button>
-        </form>
-        <ul class="sh-list" id="sh-list" role="tabpanel"></ul>
-        <div class="sh-empty" id="sh-empty" hidden></div>
-        <button class="sh-small sh-clear" id="sh-clear" type="button" hidden>Clear done</button>
-        <!-- Fitness: log a bike ride, scooter session, hike... and earn points worth money -->
-        <div class="sh-fit" id="sh-fit" hidden></div>
-        <!-- Calendar: the real Ezycal (../calendar/) with its Sahara skin, so it's the same calendar,
-             same events and same sync. It loads the first time the section is opened. -->
-        <div class="sh-cal" id="sh-cal" hidden>
-          <iframe id="sh-cal-frame" title="Sahara calendar"></iframe>
         </div>
         </div>
       </div>
@@ -4391,7 +4390,7 @@ body.is-shake .wrap { animation: shake .4s; }
               <button class="sw-act" type="button" data-act="note" style="--c: var(--dusk-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6"/></svg><span><b>Note</b><small>Keeps the text</small></span></button>
               <button class="sw-act" type="button" data-act="shelf" style="--c: var(--sf)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M9 4v16M5 4h4M5 20h4M12.5 6.5l3-1 4.5 13.5-3 1zM3 20h18"/></svg><span><b>Shelf</b><small>Film, TV, book…</small></span></button>
               <button class="sw-act" type="button" data-act="receipt" style="--c: var(--hr)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>Receipt</b><small>Saved in Hours</small></span></button>
-              <button class="sw-act sw-act--wide" type="button" data-act="sahara" style="--c: #ff5c99"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg><span><b>Sahara</b><small>Goes in its To-do</small></span></button>
+              <button class="sw-act sw-act--wide" type="button" data-act="sahara" style="--c: #ff5c99"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg><span><b>LC</b><small>Goes in its To-do</small></span></button>
               <button class="sw-act sw-act--wide" type="button" data-act="keep" aria-label="Save the info: text, links and what it is" style="--c: var(--sw)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7.5h17v12h-17zM2.5 4h19v3.5h-19zM10 11.5h4"/></svg><span><b>Save the info</b><small>Text, links and what it is</small></span></button>
             </div>
             <div class="sw-remind" aria-label="Remind me">
@@ -4690,7 +4689,7 @@ body.is-shake .wrap { animation: shake .4s; }
       <button class="btn" id="swv-share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg>Share</button>
       <button class="btn" id="swv-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Copy text</button>
     </div>
-    <button class="btn" id="swv-sahara" type="button">Put in Sahara</button>
+    <button class="btn" id="swv-sahara" type="button">Put in LC</button>
     <div class="sw-remind" id="swv-remind" aria-label="Remind me">
       <span>Remind me</span>
       <button type="button" data-when="today">Today</button>
@@ -4737,7 +4736,7 @@ body.is-shake .wrap { animation: shake .4s; }
     <div class="modal-actions">
       <button class="btn btn--danger" id="sfe-del" type="button">Delete</button>
       <span>
-        <button class="btn" id="sfe-sahara" type="button">Move to Sahara</button>
+        <button class="btn" id="sfe-sahara" type="button">Move to LC</button>
         <button class="add-btn" type="submit">Done</button>
       </span>
     </div>
@@ -4953,7 +4952,7 @@ body.is-shake .wrap { animation: shake .4s; }
   const tomorrowEmptyEl = $('tomorrow-empty-state');
   const nowNowListEl = $('nownow-list');
   const nowNowEmptyEl = $('nownow-empty-state');
-  const TAB_ORDER = ['active', 'nownow', 'tomorrow', 'jail', 'calendar', 'hood', 'notes', 'sahara', 'wins', 'shelf', 'hours', 'shots'];
+  const TAB_ORDER = ['active', 'nownow', 'sahara', 'tomorrow', 'jail', 'calendar', 'hood', 'notes', 'wins', 'shelf', 'hours', 'shots'];
   const TAB_EL = {
     active: tabActive, nownow: $('tab-nownow'), tomorrow: tabTomorrow, jail: tabJail, calendar: $('tab-calendar'), hood: $('tab-hood'),
     notes: $('tab-notes'), sahara: $('tab-sahara'), wins: $('tab-wins'), shelf: $('tab-shelf'), hours: $('tab-hours'), shots: $('tab-shots'),
@@ -4961,12 +4960,13 @@ body.is-shake .wrap { animation: shake .4s; }
   };
   const TAB_NAME = {
     active: 'Now', nownow: 'Now now', tomorrow: 'Not now', jail: 'Lock up', calendar: 'Ezycal', hood: 'Hood',
-    notes: 'Notes', sahara: 'Sahara', wins: 'Wins', shelf: 'Shelf', hours: 'Hours', shots: 'Screenshots',
+    notes: 'Notes', sahara: 'LC', wins: 'Wins', shelf: 'Shelf', hours: 'Hours', shots: 'Screenshots',
   };
   // Tabs that show their own panel instead of a job list.
-  const PANEL_TABS = { calendar: $('calendar-panel'), hood: $('hood-panel'), notes: $('notes-panel'), sahara: $('sahara-panel'), wins: $('wins-panel'), shelf: $('shelf-panel'), hours: $('hours-panel'), shots: $('shots-panel'), quick: $('quick-panel') };
-  // Now, Now now, Not now and Lock up live inside the Missions tab; the top row is Missions, Ezycal, Hood, Notes, Sahara, Wins.
-  const MISSION_TABS = ['active', 'nownow', 'tomorrow', 'jail'];
+  const PANEL_TABS = { calendar: $('calendar-panel'), hood: $('hood-panel'), notes: $('notes-panel'), wins: $('wins-panel'), shelf: $('shelf-panel'), hours: $('hours-panel'), shots: $('shots-panel'), quick: $('quick-panel') };
+  // Now, Now now, Not now, Lock up and LC live inside the Missions tab; the rest have a button on the home screen.
+  // LC used to be called Sahara and is still saved under that name, so nobody's list is lost.
+  const MISSION_TABS = ['active', 'nownow', 'sahara', 'tomorrow', 'jail'];
   const isMissionTab = (tab) => MISSION_TABS.includes(tab);
   const tabMissions = $('tab-missions');
   const missionsPanel = $('missions-panel');
@@ -5547,7 +5547,7 @@ body.is-shake .wrap { animation: shake .4s; }
           : h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Push to Now now'),
         jail && !nowNow ? null : h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Push to Not now'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
-        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Drop job'),
       ),
@@ -5570,7 +5570,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Do it now'),
         h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Do it now now'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
-        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Drop job'),
       ),
@@ -5636,10 +5636,16 @@ body.is-shake .wrap { animation: shake .4s; }
       TAB_EL[tab].tabIndex = on ? 0 : -1;
     });
 
-    // ezycal (the calendar), the Hood, notes, Sahara and wins: no jobs, so nothing below applies. The
+    // ezycal (the calendar), the Hood, notes, LC and wins: no jobs, so nothing below applies. The
     // calendar and Hood frames load the first time they're opened and stay, so coming back is instant.
     Object.entries(PANEL_TABS).forEach(([tab, panel]) => { panel.hidden = currentTab !== tab; });
-    const onPanel = currentTab in PANEL_TABS;
+    // LC sits in the Missions row but has its own page there instead of a job list.
+    const onLC = currentTab === 'sahara';
+    $('jobs-body').hidden = onLC;
+    shPanel.hidden = !onLC;
+    TAB_EL.sahara.setAttribute('aria-selected', String(onLC));
+    TAB_EL.sahara.tabIndex = onLC ? 0 : -1;
+    const onPanel = onLC || currentTab in PANEL_TABS;
     if (currentTab === 'calendar' && !calendarFrame.getAttribute('src')) calendarFrame.setAttribute('src', CALENDAR_URL);
     if (currentTab === 'hood' && !hoodFrame.getAttribute('src')) hoodFrame.setAttribute('src', HOOD_URL);
     if (currentTab === 'notes') renderNotes();
@@ -6575,7 +6581,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now'),
         h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Tomorrow'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
-        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to LC') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Let it go')) : null);
     li.style.setProperty('--c', nnColor(i));
     return li;
@@ -7259,6 +7265,7 @@ body.is-shake .wrap { animation: shake .4s; }
     renderBoard();
     if (tab === 'nownow' && missionsPanel.classList.contains('is-full')) { openNowNowMode(); return; }
     if (focus) TAB_EL[tab].focus();
+    if (isMissionTab(tab)) TAB_EL[tab].scrollIntoView({ block: 'nearest', inline: 'nearest' }); // the row can scroll on a phone
   }
   // Open an app in its own window: 'missions' (always on Now), a Missions list, or a panel tab.
   function openApp(tab) {
@@ -7275,7 +7282,7 @@ body.is-shake .wrap { animation: shake .4s; }
     sfx.add();
     toast('Now now is on · jobs here go back to Now at midnight', { duration: 3600 });
   });
-  // Arrow keys step through Now, Now now, Not now, Lock up.
+  // Arrow keys step through Now, Now now, LC, Not now, Lock up.
   $('mission-tabs').addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -7552,7 +7559,7 @@ body.is-shake .wrap { animation: shake .4s; }
         if (sum.lined) bits.push(`${sum.lined} lined up`);
         if (sum.removed) bits.push(`${sum.removed} already done elsewhere`);
         if (sum.wins) bits.push(`${sum.wins} win${sum.wins === 1 ? '' : 's'}`);
-        if (sum.sahara) bits.push(`${sum.sahara} Sahara item${sum.sahara === 1 ? '' : 's'}`);
+        if (sum.sahara) bits.push(`${sum.sahara} LC item${sum.sahara === 1 ? '' : 's'}`);
         if (sum.fit) bits.push(`${sum.fit} fitness log${sum.fit === 1 ? '' : 's'}`);
         if (sum.hours) bits.push(`${sum.hours} hours or receipt change${sum.hours === 1 ? '' : 's'}`);
         if (sum.shelf) bits.push(`${sum.shelf} on the shelf`);
@@ -7738,7 +7745,7 @@ body.is-shake .wrap { animation: shake .4s; }
         if (sum.updated) bits.push(`${sum.updated} starred`);
         if (sum.notes) bits.push(`${sum.notes} note${sum.notes === 1 ? '' : 's'}`);
         if (sum.wins) bits.push(`${sum.wins} win${sum.wins === 1 ? '' : 's'}`);
-        if (sum.sahara) bits.push(`${sum.sahara} Sahara item${sum.sahara === 1 ? '' : 's'}`);
+        if (sum.sahara) bits.push(`${sum.sahara} LC item${sum.sahara === 1 ? '' : 's'}`);
         if (sum.fit) bits.push(`${sum.fit} fitness log${sum.fit === 1 ? '' : 's'}`);
         if (sum.hours) bits.push(`${sum.hours} hours or receipt change${sum.hours === 1 ? '' : 's'}`);
         if (sum.shelf) bits.push(`${sum.shelf} on the shelf`);
@@ -7988,7 +7995,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('button', { class: 'note-move note-move--nownow', type: 'button', 'data-to': 'nownow', 'aria-label': 'Make this a job for Now now' }, iconEl(ICON.bolt), 'Now now'),
           isTabOn('active') ? h('button', { class: 'note-move', type: 'button', 'data-to': 'today', 'aria-label': 'Make this a job for Now' }, iconEl(ICON.sunrise), 'Now') : null,
           isTabOn('tomorrow') ? h('button', { class: 'note-move note-move--dusk', type: 'button', 'data-to': 'tomorrow', 'aria-label': 'Line this up for Not now' }, iconEl(ICON.moon), 'Not now') : null,
-          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to Sahara' }, iconEl(ICON.sahara), 'Sahara') : null,
+          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to LC' }, iconEl(ICON.sahara), 'LC') : null,
           h('button', { class: 'note-share', type: 'button', 'aria-label': 'Share note', title: 'Share', icon: ICON.share }),
           h('button', { class: 'note-copy', type: 'button', 'aria-label': 'Copy note', title: 'Copy', icon: ICON.copy }),
           h('button', { class: 'note-del', type: 'button', 'aria-label': 'Delete note', icon: ICON.x }))));
@@ -8393,7 +8400,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('button', { class: 'note-move note-move--nownow', type: 'button', 'data-to': 'nownow', 'aria-label': 'Make this a job for Now now' }, iconEl(ICON.bolt), 'Now now'),
           isTabOn('active') ? h('button', { class: 'note-move', type: 'button', 'data-to': 'today', 'aria-label': 'Make this a job for Now' }, iconEl(ICON.sunrise), 'Now') : null,
           isTabOn('tomorrow') ? h('button', { class: 'note-move note-move--dusk', type: 'button', 'data-to': 'tomorrow', 'aria-label': 'Line this up for Not now' }, iconEl(ICON.moon), 'Not now') : null,
-          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to Sahara' }, iconEl(ICON.sahara), 'Sahara') : null,
+          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to LC' }, iconEl(ICON.sahara), 'LC') : null,
           h('button', { class: 'note-share', type: 'button', 'aria-label': 'Share note', title: 'Share', icon: ICON.share }),
           h('button', { class: 'note-copy', type: 'button', 'aria-label': 'Copy note', title: 'Copy', icon: ICON.copy }),
           h('button', { class: 'note-del', type: 'button', 'aria-label': 'Delete note', icon: ICON.x }))));
@@ -8740,7 +8747,7 @@ body.is-shake .wrap { animation: shake .4s; }
   // Ezycal saving (in its own window, the Ezycal tab or Sahara's Calendar) updates the strip.
   window.addEventListener('storage', (e) => {
     if (e.key !== EZYCAL_KEY && e.key !== null) return;
-    if (!shPanel.hidden && shPanel.classList.contains('is-full')) renderSoon();
+    if (!shPanel.hidden && missionsPanel.classList.contains('is-full')) renderSoon();
   });
 
   function renderSahara(popId) {
@@ -8808,7 +8815,7 @@ body.is-shake .wrap { animation: shake .4s; }
     renderUI();
     sfx.lock();
     haptic(10);
-    toast('Moved to Sahara', { action: 'Undo', duration: 6000, onAction: () => { undo(); renderUI(); } });
+    toast('Moved to LC', { action: 'Undo', duration: 6000, onAction: () => { undo(); renderUI(); } });
   }
   // A job from Now, Now now, Not now or Lock up.
   function jobToSahara(id) {
@@ -8834,7 +8841,7 @@ body.is-shake .wrap { animation: shake .4s; }
   function fitsSahara(n) {
     const text = n.text.trim().replace(/\s+/g, ' ');
     if (!text) { toast('That note is empty'); return false; }
-    if (text.length > 200) { toast('Too long for Sahara (200 letters max). Trim the note first.', { duration: 3600 }); return false; }
+    if (text.length > 200) { toast('Too long for LC (200 letters max). Trim the note first.', { duration: 3600 }); return false; }
     return true;
   }
   function noteToSahara(n) {
@@ -9338,7 +9345,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('span', { class: 'win-body' },
             h('span', { class: 'win-text' }, w.text),
             h('span', { class: 'win-meta' }, h('b', null, `+${plainNum(w.aura)} aura`), ` · ${shortDate(w.id)}`)),
-          isTabOn('sahara') ? h('button', { class: 'win-sahara', type: 'button', 'aria-label': `Move win "${w.text}" to Sahara`, title: 'Move to Sahara', icon: ICON.sahara }) : null,
+          isTabOn('sahara') ? h('button', { class: 'win-sahara', type: 'button', 'aria-label': `Move win "${w.text}" to LC`, title: 'Move to LC', icon: ICON.sahara }) : null,
           h('button', { class: 'win-del', type: 'button', 'aria-label': `Delete win "${w.text}"`, icon: ICON.x })))));
     }).filter(Boolean));
     if (!winInput.value && document.activeElement !== winInput) winInput.placeholder = `e.g. ${pick(WIN_IDEAS)}`;
@@ -11245,7 +11252,7 @@ body.is-shake .wrap { animation: shake .4s; }
     swShown('sw-done');
     const n = swQueue.length - (swStats.later || 0);
     $('sw-done-n').textContent = `${n} gone through`;
-    const rows = [['job', 'Jobs on Now'], ['remind', 'Reminders'], ['note', 'Notes'], ['sahara', 'In Sahara'], ['shelf', 'On the Shelf'], ['receipt', 'Receipts'], ['keep', 'Saved info'], ['clear', 'Nothing to keep'], ['later', 'Left for next time']];
+    const rows = [['job', 'Jobs on Now'], ['remind', 'Reminders'], ['note', 'Notes'], ['sahara', 'In LC'], ['shelf', 'On the Shelf'], ['receipt', 'Receipts'], ['keep', 'Saved info'], ['clear', 'Nothing to keep'], ['later', 'Left for next time']];
     $('sw-sum').replaceChildren(...rows.filter(([k]) => swStats[k]).map(([k, name]) => h('li', null, h('span', null, name), h('b', null, String(swStats[k])))));
     // Which ones can go from the gallery: the dates of the ones gone through, so they're easy to find
     const gone = swQueue.filter((i) => i.act && i.act !== 'later');
@@ -11392,7 +11399,7 @@ body.is-shake .wrap { animation: shake .4s; }
       const st = title || text.split('\n')[0];
       if (!st) { swNeed(); return; }
       const takeBack = addToSahara(st);
-      swDone(it, act, () => { takeBack(); renderBoard(); }, 'Put in Sahara');
+      swDone(it, act, () => { takeBack(); renderBoard(); }, 'Put in LC');
     } else if (act === 'note') {
       const body = text && title && !text.includes(title) ? `${title}\n\n${text}` : (text || title);
       if (!body) { swNeed(); return; }
@@ -11536,7 +11543,7 @@ body.is-shake .wrap { animation: shake .4s; }
   ];
   const SW_CAT_ALIAS = { food: 'health' }; // Food became part of Health
   const swCat = (id) => SW_CATS.find((c) => c.id === (SW_CAT_ALIAS[id] || id)) || SW_CATS[SW_CATS.length - 1];
-  const SW_WENT = { job: 'Made into a job on Now', remind: 'A reminder was set', note: 'Saved as a note too', sahara: 'Put in Sahara too', shelf: 'Put on the Shelf too', receipt: 'Saved as a receipt in Hours too', keep: 'Saved here' };
+  const SW_WENT = { job: 'Made into a job on Now', remind: 'A reminder was set', note: 'Saved as a note too', sahara: 'Put in LC too', shelf: 'Put on the Shelf too', receipt: 'Saved as a receipt in Hours too', keep: 'Saved here' };
   // Topics win over formats: a YouTube video about mixing is Music production, a recipe is Health.
   // Strong words count 2, weaker ones 1; the topic needs 3 to be picked.
   function swTopic(t) {
@@ -12121,7 +12128,7 @@ body.is-shake .wrap { animation: shake .4s; }
     const takeBack = addToSahara(text);
     renderBoard();
     sfx.add();
-    toast('Put in Sahara', { action: 'Undo', duration: 6000, onAction: () => { takeBack(); renderBoard(); } });
+    toast('Put in LC', { action: 'Undo', duration: 6000, onAction: () => { takeBack(); renderBoard(); } });
   });
   $('swv-remind').addEventListener('click', (e) => {
     const b = e.target.closest('[data-when]');
@@ -12314,7 +12321,7 @@ body.is-shake .wrap { animation: shake .4s; }
       fitFrames();
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       if (!fromHistory && history.state && history.state.mpApp) history.go(nnWasOpen && history.state.mpNowNow ? -2 : -1);
-      const tile = { 'missions-panel': tabMissions, 'calendar-panel': TAB_EL.calendar, 'hood-panel': TAB_EL.hood, 'notes-panel': TAB_EL.notes, 'quick-panel': TAB_EL.notes, 'sahara-panel': TAB_EL.sahara, 'wins-panel': TAB_EL.wins, 'shelf-panel': TAB_EL.shelf, 'hours-panel': TAB_EL.hours, 'shots-panel': TAB_EL.shots }[panel.id];
+      const tile = { 'missions-panel': tabMissions, 'calendar-panel': TAB_EL.calendar, 'hood-panel': TAB_EL.hood, 'notes-panel': TAB_EL.notes, 'quick-panel': TAB_EL.notes, 'wins-panel': TAB_EL.wins, 'shelf-panel': TAB_EL.shelf, 'hours-panel': TAB_EL.hours, 'shots-panel': TAB_EL.shots }[panel.id];
       if (tile && !tile.hidden) tile.focus({ preventScroll: true });
     }
     function enter(panel){
