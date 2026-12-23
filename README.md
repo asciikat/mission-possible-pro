@@ -14,9 +14,11 @@ loaded the first time you open the tab).
 The home screen shows eight big buttons: **Missions**, **Ezycal**, **Hood**, **Notes**,
 **Wins**, **Shelf**, **Hours** and **Screenshots**. Tapping one opens that app in its own full-page window (in a browser tab it also
 goes full screen; the installed app already fills the screen, so it skips that and
-Android's "to exit full screen" message), so you only see that app, never the others. **✕
-Close**, Esc, or the phone's back gesture takes you back to the home screen. The
-Hood's own button in its top bar closes its window too.
+Android's "to exit full screen" message), so you only see that app, never the others.
+
+Getting out is easy, and the same everywhere: the big pink **✕ Close**, or a click anywhere around
+the app on a computer, or the **Close** bar along the bottom on a phone. Esc and the phone's back
+gesture work too, and so does The Hood's own button in its top bar.
 
 **Missions** is the to-do board. Its lists only show once you open it:
 
@@ -70,9 +72,10 @@ already on then. The to-do then shows its time, and the button becomes **Change 
   its heart filled in. If Pro was closed, it catches up when you open it.
 - Finish it here and it's crossed out in Ezycal.
 - Un-tick it in Ezycal and it comes back here, and the pay comes back off.
+- Rename it in either app and the other follows (LC items can be renamed here; jobs only in Ezycal).
 
 **Take out** (in the same sheet) removes it from the day. So does dropping the job, deleting the LC
-item or pushing it to Not now. Undo puts it back. Moving it in Ezycal works too: the time shown here
+item, moving the job to Notes or pushing it to Not now. Undo puts it back. Moving it in Ezycal works too: the time shown here
 follows. Once a planned day has gone by, the button offers to add it again.
 
 It loads Ezycal's own `../calendar/link.js`, so if the calendar isn't there the button just isn't shown.

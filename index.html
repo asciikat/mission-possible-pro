@@ -721,7 +721,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   letter-spacing: normal;
   text-transform: none;
 }
-.mission-bar .frame-btn { align-self: center; flex: none; }
+.mission-bar .frame-btn { align-self: center; flex: none; margin-block: 8px; }
 /* the little button that adds the Now now list; gone once the list is on */
 .subtab-add {
   align-self: center;
@@ -787,23 +787,28 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
   text-transform: uppercase;
   color: var(--smog);
 }
-.frame-btn {
+/* the way out: big, pink and in the same corner in every app */
+.frame-btn, .nn-close {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .04);
-  color: var(--ink);
-  font: 800 13px/1 var(--font-hud);
-  letter-spacing: .12em;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--neon);
+  color: var(--shade);
+  font: 800 18px/1 var(--font-hud);
+  letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
 }
-.frame-btn svg { width: 16px; height: 16px; }
-/* The Hood has its own full-screen button in its top bar, so its bar here is hidden */
-#hood-panel .frame-bar { display: none; }
+.frame-btn svg, .nn-close svg { width: 24px; height: 24px; stroke-width: 3.2; }
+.frame-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* phones: a second way out along the bottom, where your thumb is */
+.frame-home { display: none; }
 /* Pro: each app (Missions, Ezycal, Hood, Notes) only shows in its own full-page window */
 .frame-panel:not(.is-full) { display: none !important; }
 .frame-panel.is-full {
@@ -827,6 +832,46 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .frame-panel.is-full .frame-body > * { max-width: 900px; margin-inline: auto; }
 #missions-panel.is-full .frame-body > .empty { margin-inline: max(12px, calc((100% - 900px) / 2)); }
 .frame-panel.is-full iframe { flex: 1; height: auto !important; min-height: 0; }
+@media (max-width: 719px) {
+  .frame-panel.is-full .frame-home {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 60px;
+    border: 0;
+    border-top: 2px solid var(--neon);
+    background: #1c0f22;
+    color: var(--ink);
+    font: 800 19px/1 var(--font-hud);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .frame-home svg { width: 24px; height: 24px; color: var(--neon); }
+  /* not while you're typing: the keyboard needs the room */
+  .frame-panel.is-full:has(input:not([type="checkbox"]):focus, textarea:focus) .frame-home { display: none; }
+  .frame-open:not(.nn-open) .toast-zone { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+/* computers: the app floats over the home screen, and clicking anywhere around it closes it */
+@media (min-width: 980px) {
+  .frame-panel.is-full { padding: 32px max(72px, (100% - 1240px) / 2); background: rgba(5, 4, 10, .82); cursor: pointer; }
+  .frame-panel.is-full > * { cursor: auto; }
+  .frame-panel.is-full > .frame-bar { background: #070912; }
+  .frame-panel.is-full::before {
+    content: "Click out here to close";
+    position: absolute;
+    top: 9px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--smog);
+    font: 700 14px/1 var(--font-hud);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+}
 .frame-open body { overflow: hidden; }
 /* the Hood tab: The Hood (../homies/) in a frame, tall enough to use the map and scroll inside */
 .hood-panel iframe {
@@ -3147,7 +3192,7 @@ body.is-shake .wrap { animation: shake .4s; }
   .tab { gap: 6px; padding: 8px 0 10px; font-size: 22px; }
   .mission-bar { padding: 0 12px; }
   .subtabs .tab { padding: 12px 0 10px; font-size: 24px; }
-  .mission-bar .frame-btn { min-height: 32px; padding: 0 9px; }
+  .mission-bar .frame-btn { display: none; } /* the bar along the bottom closes it; the lists need the row */
   .count { min-width: 20px; padding: 3px 5px; font-size: 12px; }
   .composer { padding: 10px 12px 0; }
   .dock-row { padding: 4px; }
@@ -3181,7 +3226,6 @@ body.is-shake .wrap { animation: shake .4s; }
   .subtabs { gap: 12px; }
   .subtabs .tab { font-size: 19px; }
   #top-tabs .tab { padding: 16px 12px; font-size: 21px; }
-  .mission-bar .frame-btn span { display: none; }
   /* every list in view: a second line instead of scrolling sideways */
   #mission-tabs { flex-wrap: wrap; row-gap: 0; }
   #mission-tabs .tab { padding: 11px 0 9px; }
@@ -3293,22 +3337,6 @@ body.is-shake .wrap { animation: shake .4s; }
   color: transparent;
 }
 .nn-title svg { width: .62em; height: .62em; color: var(--gold); flex: none; }
-.nn-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, .22);
-  background: rgba(5, 4, 10, .5);
-  color: var(--ink);
-  font: 800 14px/1 var(--font-hud);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.nn-close svg { width: 18px; height: 18px; }
 .nn-hype { margin: 0; min-height: 1.3em; font: 700 18px/1.3 var(--font-hud); letter-spacing: .04em; color: var(--smog); }
 /* jobs pulled today: only shows once there's something to show */
 .nn-score {
@@ -3783,7 +3811,7 @@ body.is-shake .wrap { animation: shake .4s; }
 @media (hover: hover) {
   .nn-done:hover { background: var(--c); color: var(--shade); }
   .nn-done:hover svg { opacity: 1; }
-  .nn-close:hover { background: rgba(255, 255, 255, .1); }
+  .nn-close:hover, .frame-btn:hover { background: #ff6a9c; }
   .nn-pick:hover { background: rgba(255, 209, 102, .18); }
   .nn-haul-head:hover .nn-haul-more { color: #fff4c8; }
 }
@@ -5407,6 +5435,8 @@ body.is-shake .wrap { animation: shake .4s; }
     } catch { sfx.jingle(); }
   }
   function haptic(pattern) {
+    // (browsers refuse, and grumble, before the first tap: a job finished in Ezycal can get here first)
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch { /* not supported */ }
   }
 
@@ -6508,6 +6538,21 @@ body.is-shake .wrap { animation: shake .4s; }
     lastBankedCount = visibleCompletedMissions.length;
     if (d.kind === 'nownow') unbumpNowNowDone(d.job.text);
   }
+  // A planned job was finished, moved or dropped on another device. That device sees to the event,
+  // unless it hadn't heard about the plan yet. So a minute later, if the event's still open and no
+  // to-do is behind it, it comes out.
+  function noteLoosePlans(jobs) {
+    const loose = jobs.filter((m) => m.cal).map((m) => ({ cal: m.cal, at: Date.now() }));
+    if (loose.length) store.set('mp_plan_loose', store.get('mp_plan_loose', []).concat(loose).slice(-50));
+  }
+  function clearLoosePlans() {
+    const loose = planner ? store.get('mp_plan_loose', []) : [];
+    const due = loose.filter((l) => Date.now() - l.at > 60 * 1000);
+    if (!due.length) return;
+    store.set('mp_plan_loose', loose.filter((l) => !due.includes(l)));
+    const live = new Set(allTodos().map((x) => x.cal));
+    due.forEach((l) => { if (!live.has(l.cal)) planner.remove(l.cal); });
+  }
   // Make the board agree with Ezycal. Runs when events change there or on another device, and
   // after the board itself syncs.
   function matchPlanner() {
@@ -6517,6 +6562,19 @@ body.is-shake .wrap { animation: shake .4s; }
     const done = [];
     const back = [];
     let heist = false;
+    // Moved to two different lists on two devices before they synced: one event means it's one
+    // to-do, so the latest move stands.
+    const latest = new Map();
+    allTodos().filter((x) => x.cal).forEach((x) => { if (!latest.has(x.cal) || x.id > latest.get(x.cal).id) latest.set(x.cal, x); });
+    const extra = new Set(allTodos().filter((x) => x.cal && latest.get(x.cal) !== x));
+    if (extra.size) {
+      sahara.filter((x) => extra.has(x)).forEach((x) => markSaharaGone(x.id));
+      sahara = sahara.filter((x) => !extra.has(x));
+      ['now', 'nownow', 'tomorrow'].forEach((kind) => jobsIn(kind).filter((m) => extra.has(m)).forEach((m) => {
+        jobsIn(kind).splice(jobsIn(kind).indexOf(m), 1);
+        markGone(m.id);
+      }));
+    }
     ['now', 'nownow', 'tomorrow'].forEach((kind) => jobsIn(kind).filter((m) => planner.isDone(m.cal)).forEach((m) => {
       const { reward, heistDone } = bankJob(kind, m);
       if (kind === 'nownow') { bumpNowNowDone(m, reward); nnHold = false; }
@@ -6547,14 +6605,28 @@ body.is-shake .wrap { animation: shake .4s; }
       lcMoved = true;
       (x.done ? done : back).push(x.text);
     });
+    // Renamed in Ezycal. A job's words can't be changed here, so the event's are the newest; an LC
+    // item's can, so the newer one wins
+    let renamed = false;
+    [...missions, ...nowNowMissions, ...tomorrowMissions].forEach((m) => {
+      const name = planner.newName(m.cal, m.text);
+      if (name) { swJobRenamed(m.text, name); m.text = name; renamed = true; }
+    });
+    sahara.forEach((x) => {
+      const name = planner.newName(x.cal, x.text);
+      if (!name || planner.get(x.cal).updatedAt <= x.updatedAt) return;
+      x.text = name;
+      x.updatedAt = planner.get(x.cal).updatedAt;
+      renamed = lcMoved = true;
+    });
     if (jobsMoved) {
       store.set('mp_planned_done', kept);
       holdSync(); // Undo in Ezycal lasts a few seconds: let it pass before other devices hear
       saveData();
-    }
-    if (lcMoved) saveSahara();
+    } else if (renamed || extra.size) saveData();
+    if (lcMoved || extra.size) saveSahara();
     const sig = planSignature();
-    if (jobsMoved || lcMoved || sig !== planShown) renderUI();
+    if (jobsMoved || lcMoved || renamed || extra.size || sig !== planShown) renderUI();
     planShown = sig;
     if (!done.length && !back.length) return;
     const gained = totalCash - prevCash;
@@ -7082,6 +7154,8 @@ body.is-shake .wrap { animation: shake .4s; }
   }
 
   $('nn-close').addEventListener('click', () => closeNowNowMode());
+  // on a computer, a click on the empty street beside the list closes it too
+  nnEl.addEventListener('click', (e) => { if (e.target === nnEl && window.matchMedia('(min-width: 980px)').matches) closeNowNowMode(); });
   $('nn-pick').addEventListener('click', nnPick);
   $('nn-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -7718,6 +7792,7 @@ body.is-shake .wrap { animation: shake .4s; }
     nnDone = null; // today's Now now tally and its crossed-off jobs go too
     store.set('mp_nownow_done', null);
     store.set('mp_planned_done', []);
+    store.set('mp_plan_loose', []);
     nnTensOpen.clear();
     openTray = null;
     pickedId = null;
@@ -7845,6 +7920,7 @@ body.is-shake .wrap { animation: shake .4s; }
     const sum = { added: 0, removed: 0, lined: 0 };
 
     const before = missions.length + tomorrowMissions.length + nowNowMissions.length;
+    noteLoosePlans([...missions, ...nowNowMissions, ...tomorrowMissions].filter((m) => goneSet.has(m.id)));
     missions = missions.filter((m) => !goneSet.has(m.id));
     tomorrowMissions = tomorrowMissions.filter((m) => !goneSet.has(m.id));
     nowNowMissions = nowNowMissions.filter((m) => !goneSet.has(m.id));
@@ -8066,6 +8142,7 @@ body.is-shake .wrap { animation: shake .4s; }
     let user = null;
     let unsub = null;
     let ready = false;
+    let failed = false;
     let applying = false;
     let timer = 0;
     const setStatus = (text) => { statusEl.textContent = text; };
@@ -8167,6 +8244,8 @@ body.is-shake .wrap { animation: shake .4s; }
       setStatus('Saving…');
     }
     async function push() {
+      clearTimeout(timer);
+      timer = 0;
       if (!ready) return;
       try {
         await docRef.set({ data: payload(), device: deviceId, updatedAt: Date.now() });
@@ -8203,6 +8282,7 @@ body.is-shake .wrap { animation: shake .4s; }
       } catch (e) {
         clearTimeout(slow);
         ready = false;
+        failed = !!user;
         const code = (e && e.code) || 'unknown';
         setStatus(code === 'unavailable'
           ? "Can't reach the database · check your connection or ad blocker, then reload"
@@ -8211,6 +8291,7 @@ body.is-shake .wrap { animation: shake .4s; }
     }
     function stop() {
       ready = false;
+      failed = false;
       clearTimeout(timer);
       if (unsub) unsub();
       unsub = null;
@@ -8255,6 +8336,14 @@ body.is-shake .wrap { animation: shake .4s; }
         if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') auth.signInWithRedirect(provider);
         else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') toast("Sign-in didn't finish");
       }
+    });
+
+    // A phone stops the page soon after you leave it: send what's waiting right away (unless it's
+    // only waiting for an Undo to pass).
+    document.addEventListener('visibilitychange', () => { if (document.hidden && timer && Date.now() >= syncHoldUntil) push(); });
+    // Opened with no signal: start syncing once there is one.
+    window.addEventListener('online', () => {
+      if (!auth) { if (!btn.disabled) init(); } else if (failed) { failed = false; start(); }
     });
 
     onSaved = () => schedule();
@@ -8303,12 +8392,13 @@ body.is-shake .wrap { animation: shake .4s; }
 
   // Jobs age by the hour, so refresh when something would actually change.
   let ageSignature = '';
-  const signature = () => missions.concat(nowNowMissions).map((m) => calculateDaysOld(m.createdAt)).join(',') + '|' + tomorrowMissions.length + '|' + skyPhase();
+  const signature = () => missions.concat(nowNowMissions).map((m) => calculateDaysOld(m.createdAt)).join(',') + '|' + tomorrowMissions.length + '|' + skyPhase() + '|' + planSignature();
   function refreshIfAged() {
     const landed = landTomorrowJobs();
     const swept = sweepQuick();
     const timedOut = landNowNowJobs();
     if (timedOut) saveData();
+    clearLoosePlans();
     const sig = signature();
     if (sig !== ageSignature || landed || timedOut || swept) { ageSignature = sig; renderUI(); }
     announceLanded(landed, true);
@@ -8567,6 +8657,7 @@ body.is-shake .wrap { animation: shake .4s; }
       : fromNowNow >= 0 ? nowNowMissions.splice(fromNowNow, 1)[0]
       : tomorrowMissions.splice(fromTomorrow, 1)[0];
     markGone(id);
+    const replan = unplan(job); // a note can't be ticked off, so it leaves the day planner
     if (pickedId === id) pickedId = null;
     openTray = null;
     const note = { id: uniqueId(), text: job.text, updatedAt: Date.now() };
@@ -8581,6 +8672,7 @@ body.is-shake .wrap { animation: shake .4s; }
       action: 'Undo',
       duration: 6000,
       onAction: () => {
+        replan();
         notes = notes.filter((n) => n !== note);
         markNoteGone(note.id);
         if (fromToday >= 0) missions.splice(Math.min(fromToday, missions.length), 0, job);
@@ -9393,6 +9485,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (!x || !text) return;
     x.text = text;
     x.updatedAt = Date.now();
+    if (planner) planner.rename(x.cal, text);
     saveSahara();
     e.target.closest('.sh-item').querySelector('.sh-text').textContent = text;
   });
@@ -12534,6 +12627,10 @@ body.is-shake .wrap { animation: shake .4s; }
     const rec = swShotFor(text);
     if (rec && !rec.done) swSetDone(rec, true);
   }
+  // Renamed in Ezycal: it's still the same screenshot's job.
+  function swJobRenamed(from, to) {
+    try { swItems.filter((r) => r.jobText === from).forEach((r) => { r.jobText = to; swLib.put(r).catch(() => {}); }); } catch { /* screenshots aren't loaded yet */ }
+  }
   function swOpenFromJob(text) {
     const rec = swShotFor(text);
     if (!rec) { toast("That screenshot isn't on this phone"); return; }
@@ -12729,6 +12826,25 @@ body.is-shake .wrap { animation: shake .4s; }
       btn.innerHTML = CLOSE_ICON + '<span>Close</span>';
       btn.setAttribute('aria-label', `Close ${panel.dataset.name}`);
     }
+    document.querySelectorAll('.frame-panel').forEach((panel) => {
+      const home = h('button', { class: 'frame-home', type: 'button', icon: CLOSE_ICON }, 'Close');
+      home.setAttribute('aria-label', `Close ${panel.dataset.name}`);
+      home.addEventListener('click', () => exit());
+      panel.append(home);
+      // on a computer, the space around the app (a drag that only ends out there doesn't count)
+      let down = null;
+      panel.addEventListener('pointerdown', (e) => { down = e.target; });
+      panel.addEventListener('click', (e) => { if (e.target === panel && down === panel) exit(); });
+    });
+    // Esc works from inside Ezycal too, once it has nothing of its own open
+    calendarFrame.addEventListener('load', () => {
+      try {
+        const w = calendarFrame.contentWindow;
+        let busy = false;
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape') busy = !!w.document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(w.document.activeElement.tagName); }, true);
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !busy && !e.defaultPrevented && open) exit(); });
+      } catch { /* not ours to listen to */ }
+    });
     function exit(fromHistory){
       if (!open) return;
       const nnWasOpen = nnOpen;
@@ -12761,7 +12877,8 @@ body.is-shake .wrap { animation: shake .4s; }
       const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
       if (!installed && root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen({navigationUI: 'hide'}).catch(() => {});
       if (!(history.state && history.state.mpApp)) history.pushState({ mpApp: 1 }, '');
-      panel.querySelector('[data-full]').focus({ preventScroll: true });
+      const out = [...panel.querySelectorAll('[data-full], .frame-home')].find((b) => b.offsetParent);
+      if (out) out.focus({ preventScroll: true });
     }
     document.querySelectorAll('[data-full]').forEach((btn) => btn.addEventListener('click', () => exit()));
     // the system's own back gesture or Esc leaves real full screen or the window: follow it
