@@ -16,9 +16,16 @@ The home screen shows eight big buttons: **Missions**, **Ezycal**, **Hood**, **N
 goes full screen; the installed app already fills the screen, so it skips that and
 Android's "to exit full screen" message), so you only see that app, never the others.
 
-Getting out is easy, and the same everywhere: the big pink **✕ Close**, or a click anywhere around
-the app on a computer, or the **Close** bar along the bottom on a phone. Esc and the phone's back
-gesture work too, and so does The Hood's own button in its top bar.
+Getting out is easy, and the same everywhere: **tap any empty bit of the screen**, in the app or
+around it. The big pink **✕ Close**, the **Close** bar along the bottom on a phone, Esc and the
+phone's back gesture work too, and so does The Hood's own button in its top bar. A tap on something
+you can use (a button, a box, a card), a near miss, a drag or a scroll never closes anything, and
+with the keyboard up or something half typed the first tap only leaves the box. The same tap closes
+Now now mode, and shrinks a raccoon timer into its corner (it keeps running).
+
+The home screen has no scoreboard on it. Every 5 wins still score a heist: the message after each
+job says how far along you are (**Heist 3/5**), and the lifetime totals are still saved, synced and
+in backups.
 
 **Missions** is the to-do board. Its lists only show once you open it:
 
@@ -33,8 +40,8 @@ gesture work too, and so does The Hood's own button in its top bar.
   or to Notes, and a note has a **Now now** button too. Opening Now now goes into **Now now
   mode**: the list on its own, full screen, for a day that's too much. Big round buttons, bright
   colours, a splash and a firework for every job done, a "done today" count that only ever goes
-  up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes, Move to LC and Let it go. ✕, Esc or the back gesture goes
-  back to the board. Hide the list again with the gear; hiding never deletes what's in it.
+  up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes, Move to LC and Let it go. ✕, Esc, the back
+  gesture or a tap on an empty bit of the screen goes back to the board. Hide the list again with the gear; hiding never deletes what's in it.
 
   **Crossed off today**: a finished job doesn't vanish. It stays under the list, crossed out, with
   what it paid, so you can see what you've done. Newest is at the top. When five are crossed off,
