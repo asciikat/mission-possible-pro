@@ -53,6 +53,19 @@ are on Now. Inside the window you can switch lists, add jobs and finish them;
 toasts, Undo and the heist celebration show on top. Pressing **/** or **n** on a
 keyboard opens Missions and jumps to the job box.
 
+### Today's Ezycal events are on Now
+
+Anything on today in Ezycal is a job on **Now**, with a calendar icon and its time. Add it in Ezycal
+and it's here straight away; if Pro was closed, it's here when you open it.
+
+- Tick it in either app and it's done in both. It pays like any other job.
+- Rename it, move it to another day or delete it in Ezycal, and the job follows.
+- **Drop** it here and it only leaves this list. The event stays in Ezycal.
+- Not done by midnight? It leaves Now (it never goes to Lock up) and stays un-ticked in Ezycal.
+- Push it to Not now, move it to LC or change its time here, and it becomes an ordinary job that stays
+  until it's done.
+- Events that run over several days, like a holiday, stay in the calendar.
+
 ### Add to day planner
 
 Every to-do has an **Add to day planner** button: tap a job on **Now**, **Now now**, **Not now** or
@@ -87,7 +100,7 @@ same board (jobs, cash, notes) and, once you sign in, the same synced board.
 They install as separate apps, and Pro keeps its offline copy under its own name
 (`mppro-*`) so none of them clear each other's. The
 **gear** at the top right switches any tab on or off; hiding a tab never deletes
-what's in it. The **pay rates & rules** and the **rank ladder** are in there too. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
+what's in it. The **rank ladder** is in there too. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
 Score** is the slim gold bar under the banner; tap it to plan it, add prep steps or
 cash it in.
 
@@ -509,7 +522,12 @@ call off a big score) wait about 6 seconds before syncing so Undo still works.
 The Hood (`homies/{uid}`) and Ezycal (`calendar/{uid}`) sync through the same Firebase project and the same
 Google sign-in. Sign in once with **Sign in to sync** on the board and both tabs pick it up; each also has
 its own sign-in when opened on its own. Nothing to configure beyond the two rules above.
-To-dos in the day planner sync both ways through the board, even when Ezycal isn't open.
+Ezycal's events and the to-do list sync both ways through the board, even when Ezycal isn't open. If the
+calendar can't sync, the board says why, under its own sync line.
+
+### Always the newest version
+Left open for days, Pro checks for a newer version when you come back to it. On the home screen it loads
+it; with something open it shows **New version ready** and an **Update** button.
 
 Optional: drop your own jingle next to `index.html` as
 `Mission_passed_jingl_#2-1783759697834.mp3`; otherwise a built-in fanfare plays.
