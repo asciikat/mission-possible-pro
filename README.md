@@ -54,8 +54,15 @@ keyboard opens Missions and jumps to the job box.
 ### Add to day planner
 
 Every to-do has an **Add to day planner** button: tap a job on **Now**, **Now now**, **Not now** or
-**Lock up**, or an item in **LC**. It goes into Ezycal for 30 minutes at the next free time today,
-and the to-do shows when (like **10:15am**). A Not now job goes on the day it lands.
+**Lock up**, or an item in **LC**. It asks when, with everything picked already, so the quick way is
+just **Add**:
+
+- **Which day?** Today, Tomorrow or any day. A Not now job starts on the day it lands.
+- **What time?** The next free time (it shows which), a time you pick, or any time that day.
+- **How long?** 15 or 30 minutes, 1 or 2 hours.
+
+A line at the bottom says it back, like **Today, 10:15am to 10:45am**, and tells you if something is
+already on then. The to-do then shows its time, and the button becomes **Change planner time**.
 
 **Done in one is done in the other:**
 
@@ -64,9 +71,9 @@ and the to-do shows when (like **10:15am**). A Not now job goes on the day it la
 - Finish it here and it's crossed out in Ezycal.
 - Un-tick it in Ezycal and it comes back here, and the pay comes back off.
 
-**Take out of planner** (same place) removes it from the day. So does dropping the job, deleting the
-LC item or pushing it to Not now. Undo puts it back. To change the time, move it in Ezycal. Once a
-planned day has gone by, the button offers to add it again.
+**Take out** (in the same sheet) removes it from the day. So does dropping the job, deleting the LC
+item or pushing it to Not now. Undo puts it back. Moving it in Ezycal works too: the time shown here
+follows. Once a planned day has gone by, the button offers to add it again.
 
 It loads Ezycal's own `../calendar/link.js`, so if the calendar isn't there the button just isn't shown.
 
@@ -77,7 +84,7 @@ same board (jobs, cash, notes) and, once you sign in, the same synced board.
 They install as separate apps, and Pro keeps its offline copy under its own name
 (`mppro-*`) so none of them clear each other's. The
 **gear** at the top right switches any tab on or off; hiding a tab never deletes
-what's in it. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
+what's in it. The **pay rates & rules** and the **rank ladder** are in there too. The **raccoon icon** next to it opens raccoon mode (see below). **The Big
 Score** is the slim gold bar under the banner; tap it to plan it, add prep steps or
 cash it in.
 

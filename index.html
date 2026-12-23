@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=Press+Start+2P&display=swap">
 <style>
 /* Layout: a sticky game HUD over a night-city postcard; below it the job board,
-   with the heist tracker + pay rates in a side rail on desktop that folds under
+   with the heist tracker in a side rail on desktop that folds under
    the board on phones. One dark world on purpose: it's a game, not a settings page. */
 :root {
   color-scheme: dark;
@@ -307,7 +307,6 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .board { order: 1; }
 .big { scroll-margin-top: 76px; }
 .heist { order: 2; }
-.intel { order: 3; }
 
 .panel {
   position: relative;
@@ -1175,7 +1174,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .sweep { transform-origin: 24px 24px; animation: sweep 4s linear infinite; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 
-/* ───────────────────────── intel ───────────────────────── */
+/* ───────────────────────── pay rates and ranks (in the gear settings) ───────────────────────── */
 .rates { margin: 12px 0 0; }
 .rates > div {
   display: flex;
@@ -1190,8 +1189,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .rates .rate--gold dt { color: var(--gold); }
 .rates .rate--gold dd { color: var(--gold); }
 .rates .rate--jail dt { color: #ff8a96; }
-.intel-note { margin: 12px 0 0; font-size: 15px; color: var(--smog); }
-.intel h3 { margin: 22px 0 10px; }
+.modal .intel-note { margin: 12px 0 4px; font-size: 15px; }
 .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .ladder li {
   display: flex;
@@ -1578,6 +1576,54 @@ body.is-shake .wrap { animation: shake .4s; }
 .modal .eyebrow { color: #ff6b7a; }
 .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
+/* ───────────────────────── day planner: when? ───────────────────────── */
+.modal--plan { width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding-bottom: 0; border-color: rgba(46, 230, 200, .45); }
+.modal--plan .eyebrow { color: var(--palm); }
+.modal--plan .plan-job { color: var(--ink); font: 600 17px/1.25 var(--font-body); overflow-wrap: anywhere; }
+.plan-label { display: block; margin: 16px 0 8px; color: var(--smog); font: 700 13px/1 var(--font-hud); letter-spacing: .14em; text-transform: uppercase; }
+.plan-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.plan-opts--4 { grid-template-columns: repeat(4, 1fr); }
+.plan-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .04);
+  color: var(--ink);
+  font: 800 16px/1.05 var(--font-hud);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.plan-opt small { font: 700 12px/1 var(--font-hud); letter-spacing: .06em; color: var(--smog); }
+.plan-opt[aria-pressed="true"] { border-color: var(--palm); background: rgba(46, 230, 200, .16); color: var(--palm); }
+.plan-opt[aria-pressed="true"] small { color: inherit; }
+.plan-opt:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink); }
+.plan-field {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: var(--asphalt-hi);
+  color: var(--ink);
+  color-scheme: dark;
+  font: 700 18px/1 var(--font-hud);
+}
+.plan-hours { margin-top: 8px; }
+/* what you're about to do, and the buttons, stay in view however long the choices get */
+.plan-foot { position: sticky; bottom: 0; margin: 18px -22px 0; padding: 14px 22px 18px; background: var(--asphalt); border-top: 1px solid var(--line); }
+.modal--plan .plan-say { color: var(--palm); font: 800 20px/1.2 var(--font-hud); letter-spacing: .04em; }
+.modal--plan .plan-clash { margin-top: 4px; color: var(--gold); font: 600 15px/1.3 var(--font-body); }
+.plan-foot .modal-actions { flex-wrap: nowrap; margin-top: 12px; }
+.plan-foot .btn, .plan-foot .add-btn { min-height: 52px; }
+.plan-foot .btn { padding: 0 12px; }
+.plan-foot .add-btn { flex: 1 1 0; justify-content: center; padding: 0 10px; white-space: nowrap; }
+
 /* ───────────────────────── tab settings (gear) ───────────────────────── */
 .modal--tabs { border-color: rgba(255, 255, 255, .2); }
 .modal--tabs .eyebrow { color: var(--smog); }
@@ -1739,6 +1785,24 @@ body.is-shake .wrap { animation: shake .4s; }
 .note-age { color: var(--gold); }
 #quick-bar { flex-wrap: wrap; }
 /* settings: what happens to quick notes left over from a past day */
+.settings-more { margin-top: 12px; border-top: 1px solid var(--line); }
+.settings-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 2px;
+  cursor: pointer;
+  list-style: none;
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.settings-more > summary::-webkit-details-marker { display: none; }
+.settings-more > summary::after { content: "+"; color: var(--dim); font-size: 26px; }
+.settings-more[open] > summary::after { content: "\2212"; }
+.settings-more > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.settings-more .ladder { margin-top: 12px; }
 .quick-setting { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .quick-setting h3 { margin: 0 0 6px; font: 800 22px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
 .quick-setting p { margin: 0 0 10px; font-size: 15px; }
@@ -3861,22 +3925,6 @@ body.is-shake .wrap { animation: shake .4s; }
           <span><b id="big-total">0</b> big scores</span>
         </p>
       </section>
-
-      <section class="panel intel" aria-labelledby="intel-title">
-        <p class="eyebrow">The rules</p>
-        <h2 class="panel-title" id="intel-title">Pay rates</h2>
-        <dl class="rates">
-          <div><dt>Same day</dt><dd>$50</dd></div>
-          <div><dt>Day 1–4</dt><dd>$40</dd></div>
-          <div class="rate--gold"><dt>Day 5–6 · last call</dt><dd>$100</dd></div>
-          <div class="rate--jail"><dt>Day 7+ · lock up</dt><dd>$50</dd></div>
-          <div class="rate--gold"><dt>Big score prep step</dt><dd>$25</dd></div>
-          <div class="rate--gold"><dt>The big score</dt><dd>$500</dd></div>
-        </dl>
-        <p class="intel-note">At day 14 the Five-0 come knocking. Every 5 wins scores a heist. Tap a job's stars to raise its wanted level and jump it up the list; stars cool off at 7 AM. Jobs on Not now land on Now at 7 AM and start fresh. The big score never ages.</p>
-        <h3 class="eyebrow">Rank ladder</h3>
-        <ol class="ladder" id="ladder"></ol>
-      </section>
     </div>
 
     <section class="panel board" aria-label="Jobs">
@@ -4676,6 +4724,22 @@ body.is-shake .wrap { animation: shake .4s; }
         <option value="7">Move them into Notes after a week</option>
       </select>
     </div>
+    <details class="settings-more">
+      <summary>Pay rates &amp; rules</summary>
+      <dl class="rates">
+        <div><dt>Same day</dt><dd>$50</dd></div>
+        <div><dt>Day 1–4</dt><dd>$40</dd></div>
+        <div class="rate--gold"><dt>Day 5–6 · last call</dt><dd>$100</dd></div>
+        <div class="rate--jail"><dt>Day 7+ · lock up</dt><dd>$50</dd></div>
+        <div class="rate--gold"><dt>Big score prep step</dt><dd>$25</dd></div>
+        <div class="rate--gold"><dt>The big score</dt><dd>$500</dd></div>
+      </dl>
+      <p class="intel-note">At day 14 the Five-0 come knocking. Every 5 wins scores a heist. Tap a job's stars to raise its wanted level and jump it up the list; stars cool off at 7 AM. Jobs on Not now land on Now at 7 AM and start fresh. The big score never ages.</p>
+    </details>
+    <details class="settings-more">
+      <summary>Rank ladder</summary>
+      <ol class="ladder" id="ladder"></ol>
+    </details>
     <div class="modal-actions">
       <button class="btn" id="tabs-all" type="button">All on</button>
       <button class="btn" value="close" type="submit" autofocus>Done</button>
@@ -4796,6 +4860,44 @@ body.is-shake .wrap { animation: shake .4s; }
       <span>
         <button class="add-btn" id="hrr-save" type="submit">Done</button>
       </span>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal--plan" id="plan-sheet" aria-labelledby="plan-title" aria-describedby="plan-job">
+  <form method="dialog" id="plan-form" novalidate>
+    <p class="eyebrow">Day planner</p>
+    <h2 id="plan-title">When?</h2>
+    <p class="plan-job" id="plan-job"></p>
+    <span class="plan-label" id="plan-day-label">Which day?</span>
+    <div class="plan-opts" role="group" aria-labelledby="plan-day-label">
+      <button class="plan-opt" type="button" data-day="today">Today</button>
+      <button class="plan-opt" type="button" data-day="tomorrow">Tomorrow</button>
+      <button class="plan-opt" type="button" data-day="pick">Pick a day</button>
+    </div>
+    <input class="plan-field" type="date" id="plan-date" aria-label="Pick a day" hidden>
+    <span class="plan-label" id="plan-time-label">What time?</span>
+    <div class="plan-opts" role="group" aria-labelledby="plan-time-label">
+      <button class="plan-opt" type="button" data-when="next">Next free <small id="plan-next"></small></button>
+      <button class="plan-opt" type="button" data-when="pick">Pick a time</button>
+      <button class="plan-opt" type="button" data-when="none">Any time</button>
+    </div>
+    <div id="plan-times" hidden>
+      <div class="plan-opts plan-opts--4 plan-hours" id="plan-hours" role="group" aria-labelledby="plan-time-label"></div>
+      <input class="plan-field" type="time" id="plan-time" step="300" aria-label="Exact time">
+    </div>
+    <div id="plan-long">
+      <span class="plan-label" id="plan-long-label">How long?</span>
+      <div class="plan-opts plan-opts--4" id="plan-lengths" role="group" aria-labelledby="plan-long-label"></div>
+    </div>
+    <div class="plan-foot">
+      <p class="plan-say" id="plan-say" aria-live="polite"></p>
+      <p class="plan-clash" id="plan-clash" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn--danger" id="plan-out" type="button">Take out</button>
+        <button class="btn" id="plan-cancel" type="button">Cancel</button>
+        <button class="add-btn" id="plan-go" type="submit">Add</button>
+      </div>
     </div>
   </form>
 </dialog>
@@ -6246,25 +6348,20 @@ body.is-shake .wrap { animation: shake .4s; }
   }
   function planBtn(x, cls = 'tray-btn tray-btn--plan', svg = ICON.plan) {
     if (!planner) return null;
-    const on = !!plannedWhen(x);
-    return h('button', { class: cls, type: 'button', 'data-act': on ? 'unplan' : 'plan' }, iconEl(svg), on ? 'Take out of planner' : 'Add to day planner');
+    return h('button', { class: cls, type: 'button', 'data-act': 'plan' }, iconEl(svg), plannedWhen(x) ? 'Change planner time' : 'Add to day planner');
   }
   const savePlanned = (x) => {
     if (sahara.includes(x)) { x.updatedAt = Date.now(); saveSahara(); } else { x.calAt = Date.now(); saveData(); }
   };
-  function addToPlanner(x) {
-    if (!planner || !x) return;
-    // a Not now job goes on the day it lands; everything else goes on today
-    const p = planner.plan(x.text, x.cal, x.startsAt ? window.EasyCore.toISO(new Date(x.startsAt)) : null);
+  function addToPlanner(x, where) {
+    const moved = !!plannedWhen(x);
+    const p = planner.plan(x.text, x.cal, where);
     x.cal = p.id;
-    openTray = null;
-    nnTray = null;
-    shOpen = null;
     savePlanned(x);
     renderUI();
     sfx.add();
     haptic(12);
-    toast(`In the day planner · ${planner.when(p.id)}`, { action: 'Undo', duration: 5000, onAction: () => { p.undo(); renderUI(); } });
+    toast(`${moved ? 'Moved to' : 'In the day planner ·'} ${planner.when(p.id)}`, { action: 'Undo', duration: 5000, onAction: () => { p.undo(); renderUI(); } });
   }
   // Out of the planner, if it's in there and not done. Returns how to put it back.
   function unplan(x) {
@@ -6276,13 +6373,122 @@ body.is-shake .wrap { animation: shake .4s; }
     return !!ev && ev.date < window.EasyCore.toISO(new Date(t));
   };
   function takeOutOfPlanner(x) {
-    if (!x) return;
     const replan = unplan(x);
-    openTray = null;
     renderUI();
     sfx.drop();
     toast('Out of the day planner', { action: 'Undo', duration: 5000, onAction: () => { replan(); renderUI(); } });
   }
+
+  // The sheet that asks when. Everything is picked already (today, next free time, 30 minutes),
+  // so the quick way is one tap on Add.
+  const planSheet = $('plan-sheet');
+  const PLAN_LENGTHS = [15, 30, 60, 120];
+  let planPick = null; // { x: the to-do, mode: today|tomorrow|pick, date, when: next|pick|none, time, length }
+  const planToday = () => window.EasyCore.toISO(new Date());
+  const planTomorrow = () => window.EasyCore.addDays(planToday(), 1);
+  const planDayMode = (iso) => (iso <= planToday() ? 'today' : iso === planTomorrow() ? 'tomorrow' : 'pick');
+  const planWhere = (p) => ({
+    day: p.mode === 'today' ? planToday() : p.mode === 'tomorrow' ? planTomorrow() : p.date,
+    time: p.when === 'none' ? null : p.when === 'pick' ? p.time : undefined,
+    length: p.length,
+  });
+  const planClock = (time) => window.EasyCore.fmtTime(window.EasyCore.timeToMin(time));
+  function openPlanSheet(x) {
+    if (!planner || !x) return;
+    const ev = plannedWhen(x) ? planner.get(x.cal) : null;
+    // a Not now job starts on the day it lands. Late at night, with no room left, start on tomorrow
+    let day = x.startsAt ? window.EasyCore.toISO(new Date(x.startsAt)) : planToday();
+    if (!ev && day === planToday() && planner.place(x.cal, {}).durationMin < 30) day = planTomorrow();
+    if (ev) day = ev.date;
+    planPick = {
+      x, mode: planDayMode(day), date: day > planToday() ? day : planTomorrow(),
+      when: ev ? (ev.time ? 'pick' : 'none') : 'next', time: (ev && ev.time) || null,
+      length: (ev && ev.durationMin) || 30,
+    };
+    openTray = null;
+    nnTray = null;
+    shOpen = null;
+    renderUI();
+    $('plan-job').textContent = x.text;
+    $('plan-out').hidden = !ev;
+    $('plan-go').textContent = ev ? 'Move it' : 'Add';
+    $('plan-lengths').replaceChildren(...[...new Set([...PLAN_LENGTHS, planPick.length])].sort((m, n) => m - n)
+      .map((n) => h('button', { class: 'plan-opt', type: 'button', 'data-length': String(n) }, n < 60 ? `${n} min` : n % 60 ? window.EasyCore.fmtDuration(n) : `${n / 60} hour${n > 60 ? 's' : ''}`)));
+    renderPlanSheet();
+    if (typeof planSheet.showModal === 'function') planSheet.showModal(); else planSheet.setAttribute('open', '');
+    planSheet.scrollTop = 0;
+    $('plan-go').focus({ preventScroll: true });
+  }
+  function renderPlanSheet() {
+    const p = planPick;
+    if (!p) return;
+    const press = (key, on) => planSheet.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === on)));
+    const where = planWhere(p);
+    press('day', p.mode);
+    press('when', p.when);
+    press('length', String(p.length));
+    $('plan-date').hidden = p.mode !== 'pick';
+    $('plan-date').min = planToday();
+    if ($('plan-date').value !== p.date) $('plan-date').value = p.date;
+    const next = planner.place(p.x.cal, { ...where, time: undefined });
+    $('plan-next').textContent = planClock(next.time);
+    $('plan-times').hidden = p.when !== 'pick';
+    $('plan-long').hidden = p.when === 'none';
+    if (p.when === 'pick') {
+      // twelve hours to tap, from the next one today or from 7am; the box takes any exact time
+      const from = p.mode === 'today' ? Math.min(12, Math.max(7, new Date().getHours() + 1)) : 7;
+      if ($('plan-hours').dataset.from !== String(from)) {
+        $('plan-hours').dataset.from = String(from);
+        $('plan-hours').replaceChildren(...Array.from({ length: 12 }, (_, i) => `${String(from + i).padStart(2, '0')}:00`)
+          .map((t) => h('button', { class: 'plan-opt', type: 'button', 'data-time': t }, planClock(t))));
+      }
+      press('time', p.time);
+      if ($('plan-time').value !== p.time) $('plan-time').value = p.time;
+    }
+    const at = planner.place(p.x.cal, where);
+    const day = window.EasyCore.fmtDay(at.date, planToday());
+    $('plan-say').textContent = at.time
+      ? `${day}, ${planClock(at.time)} to ${window.EasyCore.fmtTime(window.EasyCore.timeToMin(at.time) + at.durationMin)}`
+      : `${day}, any time`;
+    $('plan-clash').hidden = !at.clash.length;
+    $('plan-clash').textContent = at.clash.length ? `Already on then: ${at.clash.join(', ')}` : '';
+  }
+  const closePlanSheet = () => { if (planSheet.open) { if (typeof planSheet.close === 'function') planSheet.close(); else planSheet.removeAttribute('open'); } };
+  planSheet.addEventListener('close', () => { planPick = null; });
+  planSheet.addEventListener('click', (e) => {
+    if (e.target === planSheet) { // the dark part around it
+      const r = planSheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePlanSheet();
+      return;
+    }
+    const b = e.target.closest('.plan-opt');
+    const p = planPick;
+    if (!b || !p) return;
+    const { day, when, time, length } = b.dataset;
+    if (day) p.mode = day;
+    else if (when) {
+      if (when === 'pick' && !p.time) p.time = planner.place(p.x.cal, { ...planWhere(p), time: undefined }).time;
+      p.when = when;
+    } else if (time) p.time = time;
+    else if (length) p.length = Number(length);
+    renderPlanSheet();
+    haptic(8);
+  });
+  $('plan-date').addEventListener('input', (e) => { if (planPick && e.target.value) { planPick.date = e.target.value; renderPlanSheet(); } });
+  $('plan-time').addEventListener('input', (e) => { if (planPick && e.target.value) { planPick.time = e.target.value; renderPlanSheet(); } });
+  $('plan-cancel').addEventListener('click', closePlanSheet);
+  $('plan-out').addEventListener('click', () => {
+    const { x } = planPick;
+    closePlanSheet();
+    takeOutOfPlanner(x);
+  });
+  $('plan-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = planPick;
+    closePlanSheet();
+    // finished or dropped on another device while this was open: nothing left to plan
+    if (p && allTodos().includes(p.x)) addToPlanner(p.x, planWhere(p));
+  });
   // Finished jobs that were in the planner, kept on this device so un-ticking one in Ezycal can
   // bring it back.
   function rememberDone(m, kind, reward) {
@@ -6914,8 +7120,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'drop') dropMission(id, btn);
     else if (act === 'note') jobToNote(id);
     else if (act === 'sahara') jobToSahara(id);
-    else if (act === 'plan') addToPlanner(nowNowMissions.find((m) => m.id === id));
-    else if (act === 'unplan') takeOutOfPlanner(nowNowMissions.find((m) => m.id === id));
+    else if (act === 'plan') openPlanSheet(nowNowMissions.find((m) => m.id === id));
   });
   // A ten opens up to show all ten jobs (and closes again).
   nnXListEl.addEventListener('click', (e) => {
@@ -7419,8 +7624,7 @@ body.is-shake .wrap { animation: shake .4s; }
     const act = btn.dataset.act;
     if (act === 'toggle') { toggleTray(card); return; }
     if (act === 'shot') { const m = swAllJobs().find((x) => x.id === id); if (m) swOpenFromJob(m.text); return; }
-    if (act === 'plan') { addToPlanner(swAllJobs().find((x) => x.id === id)); return; }
-    if (act === 'unplan') { takeOutOfPlanner(swAllJobs().find((x) => x.id === id)); return; }
+    if (act === 'plan') { openPlanSheet(swAllJobs().find((x) => x.id === id)); return; }
     if (card.classList.contains('job--tomorrow')) {
       if (act === 'today') moveToToday(id);
       else if (act === 'nownow') tomorrowToNowNow(id);
@@ -9142,9 +9346,7 @@ body.is-shake .wrap { animation: shake .4s; }
       renderSahara(x.done ? x.id : null);
       if (x.done) { sfx.coin(); haptic([12, 30, 12]); toast(`${pick(SAHARA_CHEERS)} ♥`); } else sfx.tick();
     } else if (act === 'plan') {
-      addToPlanner(x);
-    } else if (act === 'unplan') {
-      takeOutOfPlanner(x);
+      openPlanSheet(x);
     } else if (act === 'open') {
       shOpen = shOpen === x.id ? null : x.id;
       renderSahara();
