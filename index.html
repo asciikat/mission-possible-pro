@@ -1018,6 +1018,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 .tray-btn--dusk { border-color: rgba(154, 107, 255, .5); color: var(--dusk-ink); }
 .tray-btn--flare { border-color: rgba(255, 155, 61, .55); color: var(--flare); }
 .tray-btn--note { border-color: rgba(255, 209, 102, .5); color: var(--gold); }
+.tray-btn--sahara { border-color: rgba(255, 92, 153, .55); color: #ff7fb0; }
 .tray-btn--danger { border-color: rgba(255, 51, 73, .45); color: #ff6b7a; }
 .job.is-open { border-color: rgba(255, 255, 255, .26); }
 /* wanted level 3+: the cops are on it; 5: full lights */
@@ -1653,7 +1654,7 @@ body.is-shake .wrap { animation: shake .4s; }
 .note:focus-within { border-color: rgba(255, 209, 102, .55); border-left-color: var(--gold); }
 .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 10px 6px; }
 .note-foot time { font: 600 12px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
-.note-actions { display: flex; align-items: center; gap: 6px; }
+.note-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
 .note-move {
   display: inline-flex;
   align-items: center;
@@ -1670,6 +1671,7 @@ body.is-shake .wrap { animation: shake .4s; }
 }
 .note-move svg { width: 15px; height: 15px; }
 .note-move--nownow { border-color: var(--flare); background: rgba(255, 155, 61, .18); }
+.note-move--sahara { border-color: rgba(255, 92, 153, .55); background: rgba(255, 92, 153, .06); color: #ff7fb0; }
 .note-move--dusk { border-color: rgba(154, 107, 255, .5); background: rgba(154, 107, 255, .06); color: var(--dusk-ink); }
 .notes-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 /* search: a keyword shows only the notes that have it; Copy all then copies just those */
@@ -1812,6 +1814,8 @@ body.is-shake .wrap { animation: shake .4s; }
 .win-meta { display: block; margin-top: 2px; font: 600 12px/1.2 var(--font-hud); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
 .win-meta b { color: var(--gold); font-weight: 800; }
 .win-del { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; background: none; color: var(--dim); cursor: pointer; }
+.win-sahara { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; background: none; color: #ff7fb0; cursor: pointer; }
+.win-sahara svg { width: 16px; height: 14px; }
 .win-del svg { width: 16px; height: 16px; }
 .win.is-new { animation: winIn 1.2s var(--glide); }
 @keyframes winIn { from { background: color-mix(in srgb, var(--sec) 35%, transparent); } }
@@ -4387,6 +4391,7 @@ body.is-shake .wrap { animation: shake .4s; }
               <button class="sw-act" type="button" data-act="note" style="--c: var(--dusk-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6"/></svg><span><b>Note</b><small>Keeps the text</small></span></button>
               <button class="sw-act" type="button" data-act="shelf" style="--c: var(--sf)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M9 4v16M5 4h4M5 20h4M12.5 6.5l3-1 4.5 13.5-3 1zM3 20h18"/></svg><span><b>Shelf</b><small>Film, TV, book…</small></span></button>
               <button class="sw-act" type="button" data-act="receipt" style="--c: var(--hr)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>Receipt</b><small>Saved in Hours</small></span></button>
+              <button class="sw-act sw-act--wide" type="button" data-act="sahara" style="--c: #ff5c99"><svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg><span><b>Sahara</b><small>Goes in its To-do</small></span></button>
               <button class="sw-act sw-act--wide" type="button" data-act="keep" aria-label="Save the info: text, links and what it is" style="--c: var(--sw)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7.5h17v12h-17zM2.5 4h19v3.5h-19zM10 11.5h4"/></svg><span><b>Save the info</b><small>Text, links and what it is</small></span></button>
             </div>
             <div class="sw-remind" aria-label="Remind me">
@@ -4685,6 +4690,7 @@ body.is-shake .wrap { animation: shake .4s; }
       <button class="btn" id="swv-share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg>Share</button>
       <button class="btn" id="swv-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Copy text</button>
     </div>
+    <button class="btn" id="swv-sahara" type="button">Put in Sahara</button>
     <div class="sw-remind" id="swv-remind" aria-label="Remind me">
       <span>Remind me</span>
       <button type="button" data-when="today">Today</button>
@@ -4731,6 +4737,7 @@ body.is-shake .wrap { animation: shake .4s; }
     <div class="modal-actions">
       <button class="btn btn--danger" id="sfe-del" type="button">Delete</button>
       <span>
+        <button class="btn" id="sfe-sahara" type="button">Move to Sahara</button>
         <button class="add-btn" type="submit">Done</button>
       </span>
     </div>
@@ -4988,6 +4995,7 @@ body.is-shake .wrap { animation: shake .4s; }
   const nukeDialog = $('nuke-dialog');
 
   const ICON = {
+    sahara: '<svg class="px" viewBox="0 0 9 8" aria-hidden="true"><path fill="currentColor" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6l-1 6.5 3.5 3.5v1h-11v-1L10 10z"/><path d="M12 14.5V21"/></svg>',
@@ -5539,6 +5547,7 @@ body.is-shake .wrap { animation: shake .4s; }
           : h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Push to Now now'),
         jail && !nowNow ? null : h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Push to Not now'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Drop job'),
       ),
@@ -5561,6 +5570,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Do it now'),
         h('button', { class: 'tray-btn tray-btn--flare', type: 'button', 'data-act': 'nownow' }, iconEl(ICON.bolt), 'Do it now now'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
         swShotFor(m.text) ? h('button', { class: 'tray-btn', type: 'button', 'data-act': 'shot' }, iconEl(ICON.phone), 'See the screenshot') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Drop job'),
       ),
@@ -6565,6 +6575,7 @@ body.is-shake .wrap { animation: shake .4s; }
         h('button', { class: 'tray-btn', type: 'button', 'data-act': 'today' }, iconEl(ICON.sunrise), 'Back to Now'),
         h('button', { class: 'tray-btn tray-btn--dusk', type: 'button', 'data-act': 'tomorrow' }, iconEl(ICON.moon), 'Tomorrow'),
         isTabOn('notes') ? h('button', { class: 'tray-btn tray-btn--note', type: 'button', 'data-act': 'note' }, iconEl(ICON.note), 'Move to notes') : null,
+        isTabOn('sahara') ? h('button', { class: 'tray-btn tray-btn--sahara', type: 'button', 'data-act': 'sahara' }, iconEl(ICON.sahara), 'Move to Sahara') : null,
         h('button', { class: 'tray-btn tray-btn--danger', type: 'button', 'data-act': 'drop' }, iconEl(ICON.x), 'Let it go')) : null);
     li.style.setProperty('--c', nnColor(i));
     return li;
@@ -6709,6 +6720,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'tomorrow') pushToTomorrow(id, card);
     else if (act === 'drop') dropMission(id, btn);
     else if (act === 'note') jobToNote(id);
+    else if (act === 'sahara') jobToSahara(id);
   });
   // A ten opens up to show all ten jobs (and closes again).
   nnXListEl.addEventListener('click', (e) => {
@@ -7216,6 +7228,7 @@ body.is-shake .wrap { animation: shake .4s; }
       if (act === 'today') moveToToday(id);
       else if (act === 'nownow') tomorrowToNowNow(id);
       else if (act === 'note') jobToNote(id);
+      else if (act === 'sahara') jobToSahara(id);
       else if (act === 'drop') dropTomorrow(id, card);
       return;
     }
@@ -7226,6 +7239,7 @@ body.is-shake .wrap { animation: shake .4s; }
     else if (act === 'nownow') pushToNowNow(id, card);
     else if (act === 'today') nowNowToToday(id, card);
     else if (act === 'note') jobToNote(id);
+    else if (act === 'sahara') jobToSahara(id);
     else if (act === 'heat') raiseHeat(id, btn);
     else if (act === 'cool') coolDown(id, card);
   }
@@ -7974,6 +7988,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('button', { class: 'note-move note-move--nownow', type: 'button', 'data-to': 'nownow', 'aria-label': 'Make this a job for Now now' }, iconEl(ICON.bolt), 'Now now'),
           isTabOn('active') ? h('button', { class: 'note-move', type: 'button', 'data-to': 'today', 'aria-label': 'Make this a job for Now' }, iconEl(ICON.sunrise), 'Now') : null,
           isTabOn('tomorrow') ? h('button', { class: 'note-move note-move--dusk', type: 'button', 'data-to': 'tomorrow', 'aria-label': 'Line this up for Not now' }, iconEl(ICON.moon), 'Not now') : null,
+          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to Sahara' }, iconEl(ICON.sahara), 'Sahara') : null,
           h('button', { class: 'note-share', type: 'button', 'aria-label': 'Share note', title: 'Share', icon: ICON.share }),
           h('button', { class: 'note-copy', type: 'button', 'aria-label': 'Copy note', title: 'Copy', icon: ICON.copy }),
           h('button', { class: 'note-del', type: 'button', 'aria-label': 'Delete note', icon: ICON.x }))));
@@ -8269,7 +8284,8 @@ body.is-shake .wrap { animation: shake .4s; }
     const move = e.target.closest('.note-move');
     if (move) {
       const [, n] = noteOf(move);
-      if (n) noteToJob(n, move.dataset.to);
+      if (n && move.dataset.to === 'sahara') noteToSahara(n);
+      else if (n) noteToJob(n, move.dataset.to);
       return;
     }
     const btn = e.target.closest('.note-del');
@@ -8377,6 +8393,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('button', { class: 'note-move note-move--nownow', type: 'button', 'data-to': 'nownow', 'aria-label': 'Make this a job for Now now' }, iconEl(ICON.bolt), 'Now now'),
           isTabOn('active') ? h('button', { class: 'note-move', type: 'button', 'data-to': 'today', 'aria-label': 'Make this a job for Now' }, iconEl(ICON.sunrise), 'Now') : null,
           isTabOn('tomorrow') ? h('button', { class: 'note-move note-move--dusk', type: 'button', 'data-to': 'tomorrow', 'aria-label': 'Line this up for Not now' }, iconEl(ICON.moon), 'Not now') : null,
+          isTabOn('sahara') ? h('button', { class: 'note-move note-move--sahara', type: 'button', 'data-to': 'sahara', 'aria-label': 'Move this to Sahara' }, iconEl(ICON.sahara), 'Sahara') : null,
           h('button', { class: 'note-share', type: 'button', 'aria-label': 'Share note', title: 'Share', icon: ICON.share }),
           h('button', { class: 'note-copy', type: 'button', 'aria-label': 'Copy note', title: 'Copy', icon: ICON.copy }),
           h('button', { class: 'note-del', type: 'button', 'aria-label': 'Delete note', icon: ICON.x }))));
@@ -8556,7 +8573,9 @@ body.is-shake .wrap { animation: shake .4s; }
     if (move) {
       const [, n] = quickOf(move);
       if (!n) return;
-      if (move.dataset.to === 'notes') quickToNotes([n]); else quickToJob(n, move.dataset.to);
+      if (move.dataset.to === 'notes') quickToNotes([n]);
+      else if (move.dataset.to === 'sahara') quickToSahara(n);
+      else quickToJob(n, move.dataset.to);
       return;
     }
     const del = e.target.closest('.note-del');
@@ -8771,6 +8790,97 @@ body.is-shake .wrap { animation: shake .4s; }
       if (edit) edit.focus({ preventScroll: true });
     }
   }
+  // ── Moving things into Sahara from the other tabs ──
+  // They land in To-do; tap one there to move it to another section. Returns how to take it back out.
+  function addToSahara(text) {
+    let id = Date.now();
+    while (sahara.some((x) => x.id === id) || saharaGone.includes(id)) id++;
+    sahara.push({ id, sec: 'todo', text: text.trim().replace(/\s+/g, ' ').slice(0, 200), done: false, updatedAt: Date.now() });
+    holdSync();
+    saveSahara();
+    return () => {
+      sahara = sahara.filter((x) => x.id !== id);
+      markSaharaGone(id);
+      saveSahara();
+    };
+  }
+  function movedToSahara(undo) {
+    renderUI();
+    sfx.lock();
+    haptic(10);
+    toast('Moved to Sahara', { action: 'Undo', duration: 6000, onAction: () => { undo(); renderUI(); } });
+  }
+  // A job from Now, Now now, Not now or Lock up.
+  function jobToSahara(id) {
+    const lists = [missions, nowNowMissions, tomorrowMissions];
+    const which = lists.findIndex((l) => l.some((m) => m.id === id));
+    if (which < 0) return;
+    const at = lists[which].findIndex((m) => m.id === id);
+    const [job] = lists[which].splice(at, 1);
+    markGone(id);
+    if (pickedId === id) pickedId = null;
+    openTray = null;
+    const takeBack = addToSahara(job.text);
+    saveData();
+    movedToSahara(() => {
+      takeBack();
+      const list = [missions, nowNowMissions, tomorrowMissions][which]; // a sync may have replaced it
+      list.splice(Math.min(at, list.length), 0, job);
+      unmarkGone(id);
+      saveData();
+    });
+  }
+  // Notes can be long; a Sahara item is one line, so a long note stays put rather than losing its end.
+  function fitsSahara(n) {
+    const text = n.text.trim().replace(/\s+/g, ' ');
+    if (!text) { toast('That note is empty'); return false; }
+    if (text.length > 200) { toast('Too long for Sahara (200 letters max). Trim the note first.', { duration: 3600 }); return false; }
+    return true;
+  }
+  function noteToSahara(n) {
+    if (!fitsSahara(n)) return;
+    notes = notes.filter((x) => x !== n);
+    markNoteGone(n.id);
+    const takeBack = addToSahara(n.text);
+    saveNotes();
+    movedToSahara(() => {
+      takeBack();
+      notesGone = notesGone.filter((g) => g !== n.id);
+      n.updatedAt = Date.now();
+      notes.push(n);
+      saveNotes();
+    });
+  }
+  function quickToSahara(n) {
+    if (!fitsSahara(n)) return;
+    quickNotes = quickNotes.filter((x) => x !== n);
+    const takeBack = addToSahara(n.text);
+    saveQuick();
+    movedToSahara(() => { takeBack(); quickNotes.push(n); saveQuick(); });
+  }
+  function winToSahara(w) {
+    wins = wins.filter((x) => x !== w);
+    if (!winsGone.includes(w.id)) winsGone = winsGone.concat(w.id).slice(-500);
+    const takeBack = addToSahara(w.text);
+    saveWins();
+    movedToSahara(() => {
+      takeBack();
+      winsGone = winsGone.filter((g) => g !== w.id);
+      wins.push(w);
+      saveWins();
+    });
+  }
+  function shelfToSahara(x) {
+    sfRemove(x);
+    const takeBack = addToSahara(x.title);
+    movedToSahara(() => {
+      takeBack();
+      shelfGone = shelfGone.filter((g) => g !== x.id);
+      shelf.push(x);
+      saveShelf();
+    });
+  }
+
   function shSetSection(id) {
     shCurrent = shSec(id).id;
     shOpen = null;
@@ -9228,6 +9338,7 @@ body.is-shake .wrap { animation: shake .4s; }
           h('span', { class: 'win-body' },
             h('span', { class: 'win-text' }, w.text),
             h('span', { class: 'win-meta' }, h('b', null, `+${plainNum(w.aura)} aura`), ` · ${shortDate(w.id)}`)),
+          isTabOn('sahara') ? h('button', { class: 'win-sahara', type: 'button', 'aria-label': `Move win "${w.text}" to Sahara`, title: 'Move to Sahara', icon: ICON.sahara }) : null,
           h('button', { class: 'win-del', type: 'button', 'aria-label': `Delete win "${w.text}"`, icon: ICON.x })))));
     }).filter(Boolean));
     if (!winInput.value && document.activeElement !== winInput) winInput.placeholder = `e.g. ${pick(WIN_IDEAS)}`;
@@ -9262,6 +9373,12 @@ body.is-shake .wrap { animation: shake .4s; }
   });
   $('wins-relive').addEventListener('click', () => { if (wins.length) spotlightWin(pick(wins), false); });
   winSecsEl.addEventListener('click', (e) => {
+    const toSh = e.target.closest('.win-sahara');
+    if (toSh) {
+      const win = wins.find((x) => x.id === Number(toSh.closest('.win').dataset.id));
+      if (win) winToSahara(win);
+      return;
+    }
     const btn = e.target.closest('.win-del');
     if (!btn) return;
     const id = Number(btn.closest('.win').dataset.id);
@@ -10386,6 +10503,7 @@ body.is-shake .wrap { animation: shake .4s; }
     $('sfe-note').value = x.note;
     $('sfe-from').value = x.from;
     $('sfe-title').value = x.title;
+    $('sfe-sahara').hidden = !isTabOn('sahara');
     $('sfe-type').replaceChildren(...SF_TYPES.map((t) => h('option', { value: t.id }, t.name)));
     $('sfe-type').value = x.type;
     sfEdit.querySelector('.sf-more').open = false;
@@ -10430,6 +10548,11 @@ body.is-shake .wrap { animation: shake .4s; }
     x.updatedAt = Date.now();
     saveShelf();
     renderShelf(x.id);
+  });
+  $('sfe-sahara').addEventListener('click', () => {
+    const x = sfDraft && shelf.find((i) => i.id === sfDraft.id);
+    sfCloseSheet();
+    if (x) shelfToSahara(x);
   });
   $('sfe-del').addEventListener('click', () => {
     const x = sfDraft && shelf.find((i) => i.id === sfDraft.id);
@@ -11097,6 +11220,7 @@ body.is-shake .wrap { animation: shake .4s; }
     swBusy = false;
     swPanel.querySelectorAll('.sw-act, .sw-clear').forEach((b) => { b.disabled = false; });
     swPanel.querySelector('.sw-act[data-act="receipt"]').disabled = !it.file;
+    swPanel.querySelector('.sw-act[data-act="sahara"]').hidden = !isTabOn('sahara');
     swFill(it);
     $('count-shots').textContent = String(swLeft());
     const body = swPanel.querySelector('.frame-body');
@@ -11121,7 +11245,7 @@ body.is-shake .wrap { animation: shake .4s; }
     swShown('sw-done');
     const n = swQueue.length - (swStats.later || 0);
     $('sw-done-n').textContent = `${n} gone through`;
-    const rows = [['job', 'Jobs on Now'], ['remind', 'Reminders'], ['note', 'Notes'], ['shelf', 'On the Shelf'], ['receipt', 'Receipts'], ['keep', 'Saved info'], ['clear', 'Nothing to keep'], ['later', 'Left for next time']];
+    const rows = [['job', 'Jobs on Now'], ['remind', 'Reminders'], ['note', 'Notes'], ['sahara', 'In Sahara'], ['shelf', 'On the Shelf'], ['receipt', 'Receipts'], ['keep', 'Saved info'], ['clear', 'Nothing to keep'], ['later', 'Left for next time']];
     $('sw-sum').replaceChildren(...rows.filter(([k]) => swStats[k]).map(([k, name]) => h('li', null, h('span', null, name), h('b', null, String(swStats[k])))));
     // Which ones can go from the gallery: the dates of the ones gone through, so they're easy to find
     const gone = swQueue.filter((i) => i.act && i.act !== 'later');
@@ -11162,8 +11286,8 @@ body.is-shake .wrap { animation: shake .4s; }
   });
 
   // Every choice moves on and can be undone.
-  const SW_FILED = ['job', 'remind', 'note', 'shelf', 'receipt', 'keep'];
-  const SW_ACT_CAT = { job: 'todo', remind: 'todo', receipt: 'money', shelf: 'watch' };
+  const SW_FILED = ['job', 'remind', 'note', 'sahara', 'shelf', 'receipt', 'keep'];
+  const SW_ACT_CAT = { job: 'todo', remind: 'todo', sahara: 'todo', receipt: 'money', shelf: 'watch' };
   function swDone(it, act, undo, msg) {
     // a shared one leaves the inbox once it's dealt with (Undo puts it back)
     if (it.inboxId && act !== 'later') {
@@ -11264,6 +11388,11 @@ body.is-shake .wrap { animation: shake .4s; }
       const job = swMakeJob(jt, act === 'job' ? 'today' : btn.dataset.when);
       it.jobText = jt;
       swDone(it, act, job.undo, job.label);
+    } else if (act === 'sahara') {
+      const st = title || text.split('\n')[0];
+      if (!st) { swNeed(); return; }
+      const takeBack = addToSahara(st);
+      swDone(it, act, () => { takeBack(); renderBoard(); }, 'Put in Sahara');
     } else if (act === 'note') {
       const body = text && title && !text.includes(title) ? `${title}\n\n${text}` : (text || title);
       if (!body) { swNeed(); return; }
@@ -11407,7 +11536,7 @@ body.is-shake .wrap { animation: shake .4s; }
   ];
   const SW_CAT_ALIAS = { food: 'health' }; // Food became part of Health
   const swCat = (id) => SW_CATS.find((c) => c.id === (SW_CAT_ALIAS[id] || id)) || SW_CATS[SW_CATS.length - 1];
-  const SW_WENT = { job: 'Made into a job on Now', remind: 'A reminder was set', note: 'Saved as a note too', shelf: 'Put on the Shelf too', receipt: 'Saved as a receipt in Hours too', keep: 'Saved here' };
+  const SW_WENT = { job: 'Made into a job on Now', remind: 'A reminder was set', note: 'Saved as a note too', sahara: 'Put in Sahara too', shelf: 'Put on the Shelf too', receipt: 'Saved as a receipt in Hours too', keep: 'Saved here' };
   // Topics win over formats: a YouTube video about mixing is Music production, a recipe is Health.
   // Strong words count 2, weaker ones 1; the topic needs 3 to be picked.
   function swTopic(t) {
@@ -11613,6 +11742,7 @@ body.is-shake .wrap { animation: shake .4s; }
     $('swv-text').value = rec.text;
     $('swv-all').open = true;
     $('swv-copy').disabled = !rec.text;
+    $('swv-sahara').hidden = !isTabOn('sahara');
     swPaintDoneBtn(!!rec.done);
     $('swv-links').replaceChildren(...swLinkEls(Array.isArray(rec.links) ? rec.links : [], rec.about || '', rec.aboutFrom));
     if (typeof swView.showModal === 'function') swView.showModal();
@@ -11984,6 +12114,15 @@ body.is-shake .wrap { animation: shake .4s; }
     openApp('shots');
     swOpen(rec.id);
   }
+  // The saved screenshot stays in the library; its title goes into Sahara.
+  $('swv-sahara').addEventListener('click', () => {
+    const text = $('swv-title').value.trim() || $('swv-text').value.trim().split('\n')[0];
+    if (!text) { toast('Type a title first'); $('swv-title').focus(); return; }
+    const takeBack = addToSahara(text);
+    renderBoard();
+    sfx.add();
+    toast('Put in Sahara', { action: 'Undo', duration: 6000, onAction: () => { takeBack(); renderBoard(); } });
+  });
   $('swv-remind').addEventListener('click', (e) => {
     const b = e.target.closest('[data-when]');
     const rec = b && swItems.find((r) => r.id === swViewId);

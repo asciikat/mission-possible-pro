@@ -30,7 +30,7 @@ Hood's own button in its top bar closes its window too.
   or to Notes, and a note has a **Now now** button too. Opening Now now goes into **Now now
   mode**: the list on its own, full screen, for a day that's too much. Big round buttons, bright
   colours, a splash and a firework for every job done, a "done today" count that only ever goes
-  up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes and Let it go. ✕, Esc or the back gesture goes
+  up (it never shows what's left), and **Pick my next job**. It keeps the board's street look: hard edges, a sunset and police lights, and a "Mission passed" stamp for every job. A job's options there are Back to Now, Tomorrow, Move to notes, Move to Sahara and Let it go. ✕, Esc or the back gesture goes
   back to the board. Hide the list again with the gear; hiding never deletes what's in it.
 
   **Crossed off today**: a finished job doesn't vanish. It stays under the list, crossed out, with
@@ -77,7 +77,7 @@ everything else are untouched.
 
 Notes and jobs trade places: each note has **Now** and **Not now** buttons that turn it
 into a job (jobs are one line, 140 letters max), and a job's menu (tap its text) has
-**Move to notes**. Every move has Undo.
+**Move to notes** and **Move to Sahara**. Every move has Undo.
 
 **Quick notes** are notes for today only. The small, quiet **Quick notes** link at the top of Notes
 opens them in their own full page. They work like regular notes (pin, **Now**, **Not now**, share, copy,
@@ -100,6 +100,16 @@ font, pixel hearts). The sections are **Plans**, **Fun**, **Friends**, **To-do**
 - Tap the heart to tick an item off (it fills in and drops to the bottom); tap again to undo.
 - Tap an item's text to edit it, **Move to** another section, or **Delete** it (with Undo).
 - **Clear done** removes the ticked items in that section (with Undo).
+
+Things can be moved here from the other tabs. They land in **To-do** (tap one to move it to another
+section), and every move has Undo:
+
+- **Jobs** (Now, Now now, Not now, Lock up): tap the job's text, then **Move to Sahara**. It leaves
+  the board, so it stops ageing and no longer pays.
+- **Notes** and **Quick notes**: the pink **Sahara** button (200 letters max).
+- **Wins**: the pink heart on the win. **Shelf**: open an item, then **Move to Sahara**.
+- **Screenshots**: the **Sahara** choice when going through them; the info is kept under Saved info too.
+  A saved one has a **Put in Sahara** button.
 
 **Fitness** is the one section that isn't a list: it's a points system for getting active.
 
