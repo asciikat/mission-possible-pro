@@ -1840,7 +1840,7 @@ body.is-shake .wrap { animation: shake .4s; }
 /* ───────────────────────── body & head ───────────────────────── */
 /* Body & Head: why do I hurt, why do I feel flat? Lime for the body, lavender for the head, orange
    for whatever is probably behind it. The same card on the home screen is the reminder. */
-:root { --bh: #d3f24b; --bh-head: #c2a8ff; }
+:root { --bh: #d3f24b; --bh-head: #c2a8ff; --st: #7cc7ff; }
 #top-tabs #tab-body { border-left-color: var(--bh); }
 #top-tabs #tab-body .tab-label svg { color: var(--bh); }
 #top-tabs #tab-body .count { padding: 5px 8px; background: var(--c, var(--bh)); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -1848,7 +1848,7 @@ body.is-shake .wrap { animation: shake .4s; }
 .bh-nudge-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 52px; padding: 4px; border: 0; background: none; text-align: left; cursor: pointer; }
 .bh-nudge-open svg { flex: none; width: 34px; height: 34px; color: var(--c); }
 .bh-nudge-text { min-width: 0; }
-.bh-nudge-text b { display: block; font: 900 25px/1 var(--font-display); text-transform: uppercase; }
+.bh-nudge-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 900 25px/1 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
 .bh-nudge-text span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font: 600 15px/1.25 var(--font-body); color: var(--smog); overflow-wrap: anywhere; }
 .bh-btn {
   display: inline-flex;
@@ -1963,6 +1963,70 @@ button.bh-why { cursor: pointer; }
   .bh-feel { font-size: 27px; }
   .bh-day-mark { font-size: 19px; }
 }
+/* I'm stressed: blue. What's still open, a battery check, and the smallest way to close it. */
+.bh-feel--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; min-height: 84px; }
+.st-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.st-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 0; border: 1px solid var(--line); border-left: 4px solid var(--st); background: var(--asphalt-hi); }
+.st-item.is-set { border-left-color: var(--line); }
+.st-item-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 48px; padding: 2px 0 2px 12px; border: 0; background: none; text-align: left; cursor: pointer; }
+.st-item-open svg { flex: none; width: 26px; height: 26px; color: var(--st); }
+.st-item.is-set svg { color: var(--smog); }
+.st-item-open > span { min-width: 0; }
+.st-item b { display: block; font: 700 18px/1.2 var(--font-body); overflow-wrap: anywhere; }
+.st-item small { display: block; margin-top: 2px; font: 600 15px/1.3 var(--font-body); color: var(--smog); }
+.st-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.st-two .bh-btn--ghost { margin: 0; padding: 0 8px; font-size: 15px; letter-spacing: .05em; }
+.st-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.st-pick { display: grid; justify-items: center; align-content: center; min-height: 104px; padding: 8px 4px 10px; border: 1px solid var(--line); background: var(--asphalt-hi); color: var(--smog); font: 700 14px/1.15 var(--font-hud); letter-spacing: .03em; text-align: center; cursor: pointer; }
+.st-pick svg { width: 42px; height: 42px; margin: -3px 0 -4px; }
+.st-pick b { font: 900 23px/1 var(--font-display); letter-spacing: 0; text-transform: uppercase; color: var(--ink); }
+.st-pick span { margin-top: 4px; }
+.st-pick--word { min-height: 60px; }
+.st-pick[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: var(--shade); }
+.st-pick[aria-pressed="true"] b { color: var(--shade); }
+.st-say { display: block; width: 100%; margin: 12px 0; padding: 13px 14px; border: 0; border-radius: 14px 14px 14px 3px; background: #2b2440; color: var(--ink); font: 600 18px/1.35 var(--font-body); text-align: left; overflow-wrap: anywhere; }
+textarea.st-say { min-height: 108px; border: 1px solid var(--c); resize: vertical; }
+textarea.st-say:focus { outline: none; box-shadow: 0 0 0 1px var(--c); }
+a.bh-btn { text-decoration: none; }
+.st-gap { margin-top: 14px; }
+.st-self { margin: 14px 0 0; padding: 12px 14px 4px; border: 1px solid var(--line); border-left: 5px solid var(--bh-head); background: var(--asphalt-hi); }
+.st-self b { font: 800 14px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--bh-head); }
+.st-self p { margin: 7px 0 0; font: 700 18px/1.4 var(--font-body); white-space: pre-line; overflow-wrap: anywhere; }
+.st-self .st-links { margin-top: 2px; }
+.st-self .bh-link { color: var(--smog); }
+.st-self .bh-link:only-child { margin-left: auto; }
+.st-note { color: var(--ink); font-size: 17px; white-space: pre-line; }
+.bh-form textarea { display: block; width: 100%; min-height: 120px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--asphalt); color: var(--ink); font: 600 17px/1.4 var(--font-body); resize: vertical; }
+.bh-form textarea:focus { outline: none; border-color: var(--c); }
+.bh-form textarea::placeholder { color: var(--dim); }
+.st-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; margin-top: 10px; }
+.st-hint { margin: 10px 0 0; font: 600 15px/1.35 var(--font-body); color: var(--smog); }
+.st-plan { margin-top: 10px; padding: 13px 14px 8px; border: 1px solid var(--line); border-left: 5px solid var(--c); background: var(--asphalt-hi); }
+.st-plan h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: 900 27px/1 var(--font-display); text-transform: uppercase; }
+.st-plan h3 svg { flex: none; width: 34px; height: 34px; color: var(--c); }
+.st-plan .st-say { margin: 10px 0 0; }
+.st-plan .st-links { margin-top: 4px; }
+.st-quick { display: flex; gap: 8px; }
+.st-quick input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--asphalt-hi); color: var(--ink); font: 600 17px/1.2 var(--font-body); }
+.st-quick input:focus { outline: none; border-color: var(--st); }
+.st-quick input::placeholder { color: var(--smog); }
+.st-quick.is-shake { animation: nudge .35s; }
+.st-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 9px 12px; border: 1px solid var(--line); background: var(--asphalt-hi); font: 700 17px/1.2 var(--font-body); text-align: left; }
+.st-row + .st-row { border-top: 0; }
+button.st-row { cursor: pointer; }
+.st-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.st-row strong { font: 900 25px/1 var(--font-display); color: var(--st); }
+.st-tag { flex: none; padding: 6px 8px; border: 1px solid var(--c); color: var(--c); font: 800 14px/1 var(--font-hud); letter-spacing: .05em; text-transform: uppercase; font-style: normal; }
+.st-tag.is-full { background: var(--c); color: var(--shade); }
+.st-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.st-kinds label { position: relative; }
+.st-kinds legend { margin-bottom: 5px; padding: 0; font: 700 13px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--smog); }
+.bh-form .st-kinds input { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0; }
+.bh-form .st-kinds span { display: flex; align-items: center; margin: 0; cursor: pointer; color: var(--smog); font: 700 14px/1 var(--font-hud); letter-spacing: .06em; }
+.st-kinds input:checked + span { border-color: var(--c); background: var(--c); color: var(--shade); font-weight: 800; }
+.st-kinds input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bh-form select { display: block; width: 100%; min-height: 48px; }
+.bh-form [hidden] { display: none; }
 
 /* ───────────────────────── hours ───────────────────────── */
 /* Hours: clock in and out, add hours by hand, and keep photos of receipts. Blue, like a timecard. */
@@ -3931,6 +3995,8 @@ button.bh-why { cursor: pointer; }
 
   <!-- Body & Head's reminder: only here when something's due -->
   <section class="bh-nudge" id="bh-nudge" aria-label="Reminder" hidden></section>
+  <!-- ...and what's on your mind, until it's sorted or set for later -->
+  <section class="bh-nudge" id="st-mind" style="--c: var(--st)" aria-label="On my mind" hidden></section>
 
   <section class="big" id="big" aria-labelledby="big-title">
       <div class="big-inner">
@@ -7986,7 +8052,8 @@ button.bh-why { cursor: pointer; }
     'mp_notes', 'mp_notes_gone', 'mp_wins', 'mp_wins_gone', 'mp_sahara', 'mp_sahara_gone', 'mp_fit', 'mp_fit_gone', 'mp_fit_cfg',
     'mp_hours', 'mp_hours_gone', 'mp_rcpts', 'mp_rcpts_gone', 'mp_hours_cfg',
     'mp_shelf', 'mp_shelf_gone',
-    'mp_body', 'mp_body_why', 'mp_body_why_gone', 'mp_body_cfg'];
+    'mp_body', 'mp_body_why', 'mp_body_why_gone', 'mp_body_cfg',
+    'mp_mind', 'mp_mind_gone', 'mp_mind_cfg', 'mp_self', 'mp_self_gone'];
 
   // Notes: combined by id; a deleted note stays deleted; the newest edit of a note wins.
   function mergeNotes(d, sum) {
@@ -8076,6 +8143,16 @@ button.bh-why { cursor: pointer; }
     bhWhys = bhWhys.filter((x) => !goneIds.has(x.id));
     bhWhysGone = Array.from(goneIds).slice(-500);
     if (d.mp_body_cfg && Number.isFinite(d.mp_body_cfg.updatedAt) && d.mp_body_cfg.updatedAt > bhCfg.updatedAt) { bhCfg = cleanBhCfg(d.mp_body_cfg); sum.body = (sum.body || 0) + 1; }
+    // what's on your mind, the same way
+    const goneMind = new Set([...stGone, ...list(d.mp_mind_gone).filter(Number.isFinite)]);
+    fold(stItems, list(d.mp_mind).filter((x) => x && !goneMind.has(x.id)), cleanSt);
+    stItems = stTrim(stItems.filter((x) => !goneMind.has(x.id)));
+    stGone = Array.from(goneMind).slice(-500);
+    if (d.mp_mind_cfg && Number.isFinite(d.mp_mind_cfg.updatedAt) && d.mp_mind_cfg.updatedAt > stCfg.updatedAt) { stCfg = cleanStCfg(d.mp_mind_cfg); sum.body = (sum.body || 0) + 1; }
+    const goneSelf = new Set([...selfGone, ...list(d.mp_self_gone).filter(Number.isFinite)]);
+    fold(selfNotes, list(d.mp_self).filter((x) => x && !goneSelf.has(x.id)), cleanSelf);
+    selfNotes = selfNotes.filter((x) => !goneSelf.has(x.id)).sort((a, b) => a.id - b.id);
+    selfGone = Array.from(goneSelf).slice(-500);
   }
 
   // Sahara: combined by id; a deleted item stays deleted; the newest change to an item wins.
@@ -8360,6 +8437,8 @@ button.bh-why { cursor: pointer; }
       mp_hours: hours, mp_hours_gone: hoursGone, mp_rcpts: rcpts, mp_rcpts_gone: rcptsGone, mp_hours_cfg: hrCfg,
       mp_shelf: shelf, mp_shelf_gone: shelfGone,
       mp_body: bhDays, mp_body_why: bhWhys, mp_body_why_gone: bhWhysGone, mp_body_cfg: bhCfg,
+      mp_mind: stItems, mp_mind_gone: stGone, mp_mind_cfg: stCfg,
+      mp_self: selfNotes, mp_self_gone: selfGone,
     }));
     const load = (src) => new Promise((resolve, reject) => {
       const s = document.createElement('script');
@@ -8415,6 +8494,15 @@ button.bh-why { cursor: pointer; }
       const theirWhysGone = new Set(list(d.mp_body_why_gone));
       if (bhWhysGone.some((g) => !theirWhysGone.has(g))) return true;
       if (bhCfg.updatedAt > ((d.mp_body_cfg && d.mp_body_cfg.updatedAt) || 0)) return true;
+      const theirMind = new Map(list(d.mp_mind).map((x) => [x && x.id, x]));
+      if (stItems.some((x) => !theirMind.has(x.id) || x.updatedAt > (theirMind.get(x.id).updatedAt || 0))) return true;
+      const theirMindGone = new Set(list(d.mp_mind_gone));
+      if (stGone.some((g) => !theirMindGone.has(g))) return true;
+      if (stCfg.updatedAt > ((d.mp_mind_cfg && d.mp_mind_cfg.updatedAt) || 0)) return true;
+      const theirSelf = new Map(list(d.mp_self).map((x) => [x && x.id, x]));
+      if (selfNotes.some((x) => !theirSelf.has(x.id) || x.updatedAt > (theirSelf.get(x.id).updatedAt || 0))) return true;
+      const theirSelfGone = new Set(list(d.mp_self_gone));
+      if (selfGone.some((g) => !theirSelfGone.has(g))) return true;
       const tb = d.gta_big_score;
       if (bigScore && !tb) return true;
       if (bigScore && tb && tb.id === bigScore.id) {
@@ -10889,6 +10977,11 @@ button.bh-why { cursor: pointer; }
     store.set('mp_body_why', bhWhys);
     store.set('mp_body_why_gone', bhWhysGone);
     store.set('mp_body_cfg', bhCfg);
+    store.set('mp_mind', stItems);
+    store.set('mp_mind_gone', stGone);
+    store.set('mp_mind_cfg', stCfg);
+    store.set('mp_self', selfNotes);
+    store.set('mp_self_gone', selfGone);
     if (onSaved) onSaved();
   };
 
@@ -10923,11 +11016,12 @@ button.bh-why { cursor: pointer; }
   function bhHome() {
     const due = bhDue();
     bhLastDue = due;
+    const open = stHome();
     const badge = $('count-body');
-    badge.hidden = !due;
-    badge.textContent = due === 'night' ? 'Tonight' : 'Stretch';
+    badge.hidden = !due && !open;
+    badge.textContent = due === 'night' ? 'Tonight' : due ? 'Stretch' : `${open} to sort`;
     const color = due === 'night' ? 'var(--bh-head)' : 'var(--bh)';
-    badge.style.setProperty('--c', color);
+    badge.style.setProperty('--c', due ? color : 'var(--st)');
     bhNudgeEl.hidden = !due;
     bhNudgeEl.style.setProperty('--c', color);
     if (!due) { bhNudgeEl.replaceChildren(); return; }
@@ -10935,17 +11029,17 @@ button.bh-why { cursor: pointer; }
     const text = night ? bhNightLine() : bhWhy(BH_BODY) || `${BH_STRETCH_MINS} minutes. Your body needs it.`;
     if (bhNudgeEl.dataset.now === due + text && bhNudgeEl.childElementCount) return;
     bhNudgeEl.dataset.now = due + text;
-    const open = h('button', { class: 'bh-nudge-open', type: 'button' },
+    const card = h('button', { class: 'bh-nudge-open', type: 'button' },
       iconEl(night ? ICON.moon : BH_ICON.body),
       h('span', { class: 'bh-nudge-text' }, h('b', null, night ? 'Tonight' : 'Stretch first'), h('span', null, text)));
-    open.addEventListener('click', () => { openApp('body'); bhGo(night ? 'flat' : 'main'); });
+    card.addEventListener('click', () => { openApp('body'); bhGo(night ? 'flat' : 'main'); });
     const go = h('button', { class: 'bh-btn', type: 'button' }, night ? null : iconEl(BH_ICON.play), night ? 'Got it' : 'Start');
     go.addEventListener('click', () => {
       if (!night) { bhStretchNow(); return; }
       bhSet(bhKey(), { night: false });
       bhRefresh();
     });
-    bhNudgeEl.replaceChildren(open, go);
+    bhNudgeEl.replaceChildren(card, go);
   }
   // Something came due while the app was open: say so, whichever app is on screen.
   let bhDayShown = bhKey();
@@ -10953,10 +11047,13 @@ button.bh-why { cursor: pointer; }
     if (document.hidden) return;
     const was = bhLastDue;
     if (bhDayShown !== bhKey()) { bhDayShown = bhKey(); bhPicked = null; bhRefresh(); } else bhHome();
-    if (!bhLastDue || bhLastDue === was) return;
+    const mind = stFresh();
+    const body = bhLastDue && bhLastDue !== was;
+    if (!body && !mind) return;
     sfx.lock();
     haptic([60, 40, 60]);
-    if (bhLastDue === 'night') toast(`Tonight: ${bhNightLine()}`, { duration: 7000 });
+    if (!body) toast(`Reminder: ${stTitle(mind)}`, { action: 'Sort it', duration: 9000, onAction: () => { if (stGet(mind.id)) { openApp('body'); stGo('sort', mind.id); } } });
+    else if (bhLastDue === 'night') toast(`Tonight: ${bhNightLine()}`, { duration: 7000 });
     else toast('Time to stretch', { action: 'Start', duration: 9000, onAction: bhStretchNow });
   }
   setInterval(bhTick, 30 * 1000);
@@ -10976,7 +11073,7 @@ button.bh-why { cursor: pointer; }
   }
 
   // ── The app itself ──
-  let bhView = 'main'; // main | body | flat
+  let bhView = 'main'; // main | body | flat, or one of ST_VIEWS
   let bhPicked = null; // the night being changed under "I feel flat"
   let bhEditing = null; // the reason being written: its id, or 0 for a new one
   function bhGo(view) {
@@ -11034,7 +11131,9 @@ button.bh-why { cursor: pointer; }
       h('h2', { class: 'bh-h' }, "What's up?"),
       h('div', { class: 'bh-feels' },
         h('button', { class: 'bh-feel', type: 'button', style: '--c: var(--bh)', 'data-act': 'go', 'data-v': 'body', 'data-f': 'go-body' }, iconEl(BH_ICON.body), 'My body hurts'),
-        h('button', { class: 'bh-feel', type: 'button', style: '--c: var(--bh-head)', 'data-act': 'go', 'data-v': 'flat', 'data-f': 'go-flat' }, iconEl(BH_ICON.head), 'I feel flat')),
+        h('button', { class: 'bh-feel', type: 'button', style: '--c: var(--bh-head)', 'data-act': 'go', 'data-v': 'flat', 'data-f': 'go-flat' }, iconEl(BH_ICON.head), 'I feel flat'),
+        h('button', { class: 'bh-feel bh-feel--wide', type: 'button', style: '--c: var(--st)', 'data-act': 'go', 'data-v': 'stress', 'data-f': 'go-stress' }, iconEl(ST_ICON.storm), "I'm stressed")),
+      stMain(),
       bhSec('Today', h('small', null, 'One tap each')),
       h('div', null, bhAsk(bhKey(), true)),
       bhSec('My reasons', bhEditing === 0 ? null : h('button', { class: 'bh-link', type: 'button', 'data-act': 'why', 'data-id': '0', 'data-f': 'why-0' }, '+ Add one')),
@@ -11160,12 +11259,18 @@ button.bh-why { cursor: pointer; }
   function renderBody(force) {
     const box = document.activeElement;
     const inside = bhRoot.contains(box);
-    if (!force && inside && box.tagName === 'INPUT') return;
+    if (!force && ((inside && box.matches('input, select')) || bhRoot.querySelector('.bh-form, textarea'))) return;
+    if (['sort', 'handled', 'done'].includes(bhView) && !stGet(stId)) bhView = 'main'; // deleted on another device
+    const form = bhRoot.querySelector('.bh-form');
+    const typed = form && [...form.elements].filter((x) => x.name && x.type !== 'radio').map((x) => [x.name, x.value]);
     const at = inside && box.dataset.f;
     const scroller = bhRoot.closest('.frame-body');
     const y = scroller.scrollTop;
-    bhRoot.replaceChildren(...[bhView === 'body' ? bhBodyView() : bhView === 'flat' ? bhFlatView() : bhMain()].flat());
+    bhRoot.replaceChildren(...[bhView === 'body' ? bhBodyView() : bhView === 'flat' ? bhFlatView() : ST_VIEWS[bhView] ? ST_VIEWS[bhView]() : bhMain()].flat());
     scroller.scrollTop = y;
+    // the same form is still open (another button was tapped, say): keep what's typed
+    const same = bhRoot.querySelector('.bh-form');
+    if (form && same && same.dataset.id === form.dataset.id && same.dataset.st === form.dataset.st) typed.forEach(([name, value]) => { if (same.elements[name]) same.elements[name].value = value; });
     // a redraw replaces the button that was just pressed: keep the keyboard where it was
     const again = at && bhRoot.querySelector(`[data-f="${at}"]`);
     if (again) again.focus({ preventScroll: true });
@@ -11178,9 +11283,10 @@ button.bh-why { cursor: pointer; }
     const logged = week.filter((d) => bhHas(d.id));
     const of = (list, test) => `${list.filter(test).length} of the last ${list.length} logged`;
     const text = [
-      `${kind === 'body' ? 'Body hurts' : 'Feeling flat'} · ${shortDate(Date.now())}`, '',
-      `Stretched today: ${week[0].stretch ? 'yes' : 'no'}`,
-      logged.length ? `Days stretched: ${of(logged, (d) => d.stretch)}` : null,
+      `${{ body: 'Body hurts', flat: 'Feeling flat', stress: 'Stressed' }[kind]} · ${shortDate(Date.now())}`, '',
+      kind === 'stress' ? null : `Stretched today: ${week[0].stretch ? 'yes' : 'no'}`,
+      ...(kind === 'stress' ? stSets().map(([name, n]) => `${name}: ${n} in the last 3 months`) : []),
+      kind !== 'stress' && logged.length ? `Days stretched: ${of(logged, (d) => d.stretch)}` : null,
       logged.some((d) => d.sleep) ? `Bad nights: ${of(logged.filter((d) => d.sleep), (d) => d.sleep === 'bad')}` : null,
       logged.some((d) => d.drink) ? `Nights with drinks: ${of(logged.filter((d) => d.drink), bhDrank)}` : null,
       '', kind === 'body' ? 'Where it hurts: ' : 'How long: ', 'How bad, out of 10: ',
@@ -11198,7 +11304,8 @@ button.bh-why { cursor: pointer; }
     if (!btn) return;
     const { act, day, key, v } = btn.dataset;
     const id = Number(btn.dataset.id);
-    if (act === 'go') { sfx.tick(); bhGo(v); const back = bhRoot.querySelector(v === 'main' ? '[data-f="go-body"]' : '[data-f="back"]'); if (back) back.focus({ preventScroll: true }); return; }
+    if (act === 'go') { sfx.tick(); if (v === 'stress') stStress(); else bhGo(v); const back = bhRoot.querySelector(v === 'main' ? '[data-f="go-body"]' : '[data-f="back"]'); if (back) back.focus({ preventScroll: true }); return; }
+    if (act.startsWith('st-')) { stAct(act, btn.dataset); return; }
     if (act === 'log') {
       const was = bhOf(day)[key];
       const next = key === 'stretch' ? v === 'true' : was === v ? null : v; // tap it again to clear it
@@ -11271,6 +11378,7 @@ button.bh-why { cursor: pointer; }
   bhRoot.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target;
+    if (f.dataset.st) { stSubmit(f); return; }
     const id = Number(f.dataset.id);
     const fixed = id === BH_BODY || id === BH_HEAD;
     const empty = [...f.querySelectorAll('input')].find((x) => !x.value.trim());
@@ -11292,10 +11400,713 @@ button.bh-why { cursor: pointer; }
     bhRefresh();
   });
   bhRoot.addEventListener('change', (e) => {
+    stChange(e.target);
     const { cfg } = e.target.dataset;
     if (!cfg || !HR_TIME.test(e.target.value)) return;
     bhSetCfg({ [cfg]: e.target.value });
     bhHome();
+  });
+
+  // ── I'm stressed: what's still hanging over you, and the smallest way to close it ──
+  // Anything on your mind (a call or text you owe, something you keep putting off) is parked here so
+  // it isn't in your head. Say how much battery you've got and it gives you a step that size. Saying
+  // how much you dreaded it, then how it really was, builds up My stress. It can't see your calls,
+  // and nothing sends itself: a button opens your messages or phone with it ready to go.
+  const ST_KINDS = [['call', 'Ring back'], ['text', 'Text back'], ['job', 'Something else']];
+  const ST_DREAD = [['no', 'No'], ['bit', 'A bit'], ['lot', 'A lot']];
+  const ST_HOW = [['easy', 'Easy'], ['ok', 'OK'], ['hard', 'Hard']];
+  const ST_BATTERY = [['low', 'Low'], ['some', 'Some'], ['good', 'Good']];
+  const ST_ENOUGH = { call: '5 minutes is plenty', text: 'One line is plenty', job: 'Start with 2 minutes' };
+  const ST_KEEP = 300; // finished ones
+  const ST_ANSWER = "Hey! I've only got 2 minutes. What's up?";
+  const ST_DECLINE = "Can't talk right now. I'll ring you tomorrow.";
+  const stBattery = (n) => bhSvg(`<rect x="2.500" y="7" width="16.500" height="10" rx="1.500"/><path d="M21.500 10.500v3"/>${[5.5, 9.6, 13.7].slice(0, n).map((x) => `<rect x="${x}" y="10" width="2" height="4" fill="currentColor" stroke-width="1.200"/>`).join('')}`, 2);
+  const ST_ICON = {
+    storm: bhSvg('<circle cx="12" cy="12" r="9"/><path d="M8 16.200c1-1.400 2.300-1.400 4 0s3 1.400 4 0M7.800 8.300l2.700 1.300M16.200 8.300l-2.700 1.300M9 11.300v.4M15 11.300v.4"/>'),
+    call: bhSvg('<path d="M6 3.500h3.500l1.500 4.500-2.200 1.600a12 12 0 005.600 5.600L16 13l4.500 1.500V18a2.500 2.500 0 01-2.700 2.500C10.500 20 4 13.500 3.500 6.200A2.500 2.500 0 016 3.500z"/>'),
+    text: bhSvg('<path d="M4 5h16v11h-9l-4.500 4v-4H4z"/><path d="M8 9h8M8 12.200h5"/>'),
+    job: bhSvg('<path d="M12 3.500a8.500 8.500 0 108.500 8.500M12 7.500V12l3 2"/><path d="M16.500 4.600l.1.100M19.400 7.500l.1.100"/>'),
+    send: bhSvg('<path d="M20.500 4L3.500 11l6.500 2.500L12.500 20z"/><path d="M20.500 4L10 13.500"/>'),
+    low: stBattery(1), some: stBattery(2), good: stBattery(3),
+  };
+  const stMindEl = $('st-mind');
+  const stIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const stCanPick = 'contacts' in navigator && 'ContactsManager' in window; // Chrome on Android
+
+  function cleanSt(x) {
+    if (!x || !Number.isFinite(x.id)) return null;
+    const kind = ['call', 'text', 'job', 'lots', 'unsure'].includes(x.kind) ? x.kind : null;
+    const what = typeof x.what === 'string' ? x.what.trim().slice(0, 80) : '';
+    const feeling = kind === 'lots' || kind === 'unsure'; // nothing to sort, only counted
+    if (!kind || (!what && !feeling)) return null;
+    return {
+      id: x.id, kind, what,
+      tel: typeof x.tel === 'string' ? x.tel.replace(/[^\d+*#]/g, '').slice(0, 24) : '',
+      day: hrValidDate(x.day) ? x.day : null, // when they rang or texted
+      pile: x.pile === true, // came out of "too much at once", so it isn't counted twice
+      due: bhStamp(x.due), // when to bring it up again; 0 = now
+      texted: bhStamp(x.texted),
+      dread: bhIn(ST_DREAD, x.dread),
+      done: feeling ? x.id : bhStamp(x.done),
+      how: bhIn(ST_HOW, x.how),
+      updatedAt: bhStamp(x.updatedAt),
+    };
+  }
+  const cleanStCfg = (c) => ({
+    ans: c && typeof c.ans === 'string' ? c.ans.trim().slice(0, 200) : '', // '' = the standard words
+    txt: c && typeof c.txt === 'string' ? c.txt.trim().slice(0, 200) : '',
+    updatedAt: c ? bhStamp(c.updatedAt) : 0,
+  });
+  // everything open, and the newest of what's finished
+  const stTrim = (list) => {
+    const kept = new Set(list.filter((x) => x.done).sort((a, b) => b.done - a.done).slice(0, ST_KEEP));
+    return list.filter((x) => !x.done || kept.has(x)).sort((a, b) => a.id - b.id);
+  };
+  let stItems = hrLoad('mp_mind', cleanSt);
+  let stGone = (Array.isArray(store.get('mp_mind_gone', [])) ? store.get('mp_mind_gone', []) : []).filter(Number.isFinite);
+  let stCfg = cleanStCfg(store.get('mp_mind_cfg', null));
+  // Notes to self: your own words, for when you're too stressed to think of them
+  const cleanSelf = (x) => (x && Number.isFinite(x.id) && typeof x.text === 'string' && x.text.trim() ? { id: x.id, text: x.text.trim().slice(0, 500), updatedAt: bhStamp(x.updatedAt) } : null);
+  let selfNotes = hrLoad('mp_self', cleanSelf);
+  let selfGone = (Array.isArray(store.get('mp_self_gone', [])) ? store.get('mp_self_gone', []) : []).filter(Number.isFinite);
+  let selfAt = Math.max(0, toInt(store.get('mp_self_at', 0))); // whose turn it is, on this device
+  const stGet = (id) => stItems.find((x) => x.id === id);
+  function stSet(id, patch) {
+    const have = stGet(id);
+    if (!have) return;
+    Object.assign(have, cleanSt({ ...have, ...patch, updatedAt: Date.now() }));
+    stItems = stTrim(stItems);
+    saveBody();
+  }
+  function stAdd(item) {
+    const id = hrNewId(stItems);
+    const mate = !item.tel && item.what && stItems.filter((x) => x.tel && x.what.toLowerCase() === item.what.trim().toLowerCase()).pop();
+    const x = cleanSt({ ...item, id, tel: item.tel || (mate ? mate.tel : ''), updatedAt: Date.now() });
+    if (!x) return null;
+    stItems = stTrim(stItems.concat(x));
+    saveBody();
+    return x;
+  }
+  // "Too much at once" and "I don't know" are only counted, once a day
+  function stFelt(kind) {
+    if (!stItems.some((x) => x.kind === kind && bhKey(x.id) === bhKey())) stAdd({ kind });
+  }
+
+  const stOwed = (x) => x.kind === 'call' || x.kind === 'text';
+  const stWaiting = (x) => x.due > Date.now();
+  // still open and not set for later: reminders that have come due first, then the oldest
+  const stActive = () => stItems.filter((x) => !x.done && !stWaiting(x)).sort((a, b) => (b.due > 0) - (a.due > 0) || a.due - b.due || a.id - b.id);
+  const stLater = () => stItems.filter((x) => !x.done && stWaiting(x)).sort((a, b) => a.due - b.due);
+  const stCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const stTitle = (x) => (x.kind === 'call' ? `Ring ${x.what} back` : x.kind === 'text' ? `Text ${x.what} back` : x.what);
+  const stPast = (x) => (!stOwed(x) ? x.what : `${x.kind === 'text' || x.texted === x.done ? 'Texted' : 'Rang'} ${x.what}`);
+  const stDaysTo = (ymd) => Math.round((hrDay(ymd) - hrDay(hrYmd(new Date()))) / 864e5);
+  const stDueText = (ms) => {
+    const d = new Date(ms);
+    const n = stDaysTo(hrYmd(d));
+    const name = n === 0 ? 'today' : n === 1 ? 'tomorrow' : d.toLocaleDateString('en-US', n > 1 && n < 7 ? { weekday: 'short' } : { month: 'short', day: 'numeric' });
+    return `${name} ${bhTime(hrHm(d))}`;
+  };
+  const stAgo = (day) => {
+    const n = Math.round((hrDay(bhKey()) - hrDay(day)) / 864e5);
+    return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? hrDay(day).toLocaleDateString('en-US', { weekday: 'long' }) : 'a while ago';
+  };
+  const stSub = (x) => {
+    if (stWaiting(x)) return x.texted ? `Texted. ${x.kind === 'call' ? 'Ring' : 'Reply'} ${stDueText(x.due)}` : `Set for ${stDueText(x.due)}`;
+    if (x.due) return `It's time. ${ST_ENOUGH[x.kind]}`;
+    return stOwed(x) && x.day ? `${x.kind === 'call' ? 'Called' : 'Texted'} ${stAgo(x.day)}` : 'Still open';
+  };
+
+  // ── On the home screen ──
+  // One card, for whatever's first: parked things until they're sorted or set for later, then again
+  // when that time comes.
+  let stRung = null; // reminders already up, so only a new one makes a noise
+  function stHome() {
+    const list = isTabOn('body') ? stActive() : [];
+    const x = list[0];
+    if (!stRung) stRung = list.filter((y) => y.due).map((y) => y.id);
+    stMindEl.hidden = !x;
+    if (!x) { stMindEl.replaceChildren(); stMindEl.dataset.now = ''; return 0; }
+    const text = stSub(x) + (list.length > 1 ? ` · ${list.length - 1} more` : '');
+    const now = [x.id, x.kind, stTitle(x), text].join('|');
+    if (stMindEl.dataset.now !== now) {
+      stMindEl.dataset.now = now;
+      const open = () => { openApp('body'); stGo('sort', x.id); };
+      const card = h('button', { class: 'bh-nudge-open', type: 'button' }, iconEl(ST_ICON[x.kind]),
+        h('span', { class: 'bh-nudge-text' }, h('b', null, stTitle(x)), h('span', null, text)));
+      const go = h('button', { class: 'bh-btn', type: 'button' }, 'Sort it');
+      card.addEventListener('click', open);
+      go.addEventListener('click', open);
+      stMindEl.replaceChildren(card, go);
+    }
+    return list.length;
+  }
+  // a reminder that has come due since the last look
+  function stFresh() {
+    const due = isTabOn('body') ? stActive().filter((x) => x.due) : [];
+    const fresh = due.find((x) => !(stRung || []).includes(x.id));
+    stRung = due.map((x) => x.id);
+    return fresh;
+  }
+
+  // ── The screens ──
+  let stId = null; // the one being sorted, or edited (0 = a new one)
+  let stBat = 'low';
+  let stWords = null; // the text, once you've changed it
+  let stAsk = null; // 'text' or 'ring', after you've gone off to do it
+  let stPlan = { day: '', at: '18:00' }; // when to be reminded; no day = not needed
+  let stNew = {}; // what a new one starts as
+  let stSaid = ''; // what the "done" screen opens with
+  let stOnly = false; // it's the only thing open, so it's probably the reason
+  let selfEdit = null; // the note to self being written: its id, or 0 for a new one
+  let stScript = null; // the line being changed on "When it rings": ans or txt
+  function stGo(view, id = null, more = {}) {
+    stId = id;
+    stBat = 'low';
+    stWords = null;
+    stAsk = null;
+    stNew = more.start || {};
+    stSaid = more.said || '';
+    stOnly = more.only === true;
+    selfEdit = more.edit == null ? null : more.edit;
+    stScript = null;
+    const x = stGet(id);
+    if (view === 'sort' && x) {
+      const d = new Date();
+      if (stWaiting(x)) stPlan = { day: hrYmd(new Date(x.due)), at: hrHm(new Date(x.due)) };
+      else { d.setDate(d.getDate() + (x.kind === 'call' ? 2 : 1)); stPlan = { day: hrYmd(d), at: '18:00' }; }
+    }
+    bhGo(view);
+  }
+  const stPlanMs = () => (stPlan.day ? new Date(`${stPlan.day}T${stPlan.at}`).getTime() || 0 : 0);
+  const stPlanDay = () => {
+    const n = stDaysTo(stPlan.day);
+    return n <= 0 ? (stPlan.at >= '17:00' ? 'tonight' : 'later') : n === 1 ? 'tomorrow' : hrDay(stPlan.day).toLocaleDateString('en-US', { weekday: 'long' });
+  };
+  // what to do with this much battery, and the words for it
+  function stStep(x) {
+    if (x.kind === 'job') {
+      const mins = { low: 2, some: 10, good: 25 }[stBat];
+      return { mins, say: { low: 'Just open it. After 2 minutes you can stop.', some: '10 minutes on it. Stop when the timer goes.', good: 'Do the whole thing now, while you can.' }[stBat] };
+    }
+    const when = stPlan.day ? stPlanDay() : '';
+    if (x.kind === 'text') {
+      if (stBat === 'low') return { by: 'text', say: `Hey ${x.what}, got your message. I'm wiped, ${when ? `I'll reply properly ${when}.` : "but I'm not ignoring you."}` };
+      if (stBat === 'some') return { by: 'text', full: true, say: `Hey ${x.what}, sorry for the slow reply. ` };
+      return { by: 'ring', say: "Hey! Thought I'd ring instead of typing." };
+    }
+    if (stBat === 'low' && x.texted) return { by: 'text', say: `Hey ${x.what}, still wiped, sorry. ${when ? `Ring you ${when} instead?` : "I'll ring when I'm back on form."}` };
+    if (stBat === 'low') return { by: 'text', say: `Hey ${x.what}, sorry I missed you. I was wiped. ${when ? `Ring you ${when}?` : 'Talk soon.'}` };
+    if (stBat === 'some') return { by: 'ring', say: "Hey! I've only got 5 minutes, but I wanted to ring." };
+    return { by: 'ring', say: "Hey! Sorry I missed you. How've you been?" };
+  }
+  const ST_SIZES = { call: ['One text', '5 min call', 'Ring now'], text: ['One line', 'A real reply', 'Ring them'], job: ['2 minutes', '10 minutes', 'All of it'] };
+  const stSms = (x, words) => `sms:${x.tel}${stIOS ? '&' : '?'}body=${encodeURIComponent(words)}`;
+  const stWordsNow = (x) => (stWords == null ? stStep(x).say : stWords);
+
+  const stBtn = (act, text, cls = 'bh-btn bh-btn--big', extra = {}) => h('button', { class: cls, type: 'button', 'data-act': act, 'data-f': act, ...extra }, text);
+  const stLink = (act, text, extra) => stBtn(act, text, 'bh-link', extra);
+  const stGhost = (act, text, extra) => stBtn(act, text, 'bh-btn bh-btn--ghost', extra);
+  const stChips = (act, value, opts, label) => h('div', { class: 'bh-chips', role: 'group', 'aria-label': label },
+    opts.map(([v, name]) => h('button', { class: 'bh-chip', type: 'button', 'aria-pressed': String(value === v), 'data-act': act, 'data-v': v, 'data-f': `${act}-${v}` }, name)));
+  const stPage = (eye, ...kids) => h('div', { style: '--c: var(--st)' }, bhTop(eye), kids.flat(Infinity));
+  const stBig = (...kids) => h('h2', { class: 'bh-big' }, kids.flat(Infinity));
+  const stP = (text) => h('p', { class: 'bh-p' }, text);
+  const stCard = (x) => h('li', { class: `st-item${stWaiting(x) ? ' is-set' : ''}` },
+    h('button', { class: 'st-item-open', type: 'button', 'data-act': 'st-edit', 'data-id': String(x.id), 'data-f': `st-e${x.id}`, 'aria-label': `${stTitle(x)}. ${stSub(x)}. Change it` },
+      iconEl(ST_ICON[x.kind]), h('span', null, h('b', null, stTitle(x)), h('small', null, stSub(x)))),
+    h('button', { class: stWaiting(x) ? 'bh-back' : 'bh-btn', type: 'button', style: '--c: var(--st)', 'data-act': 'st-sort', 'data-id': String(x.id), 'data-f': `st-s${x.id}` }, stWaiting(x) ? 'Open' : 'Sort it'));
+  const stCards = (list) => (list.length ? h('ul', { class: 'st-list' }, list.map(stCard)) : null);
+
+  // on "What's up?"
+  function stMain() {
+    return h('div', { style: '--c: var(--st)' },
+      bhSec('On my mind', stLink('st-new', '+ Add one')),
+      stCards([...stActive(), ...stLater()]) || h('p', { class: 'st-hint', style: 'margin-top: 0' }, "Owe someone a call? Park it here, so it's not in your head."),
+      h('div', { class: 'st-two' }, stGhost('st-rings', 'When it rings'), stGhost('st-learn', 'My stress')),
+      stGhost('st-self', selfNotes.length ? `Notes to self · ${selfNotes.length}` : 'Notes to self'));
+  }
+  // One of your notes, on the "I'm stressed" screens. A different one each time you tap it.
+  function stSelfCard(invite = true) {
+    const n = selfNotes.length;
+    if (!n) return invite ? stLink('st-self-new', '+ Write a note to self') : null;
+    return h('div', { class: 'st-self' },
+      h('b', null, 'Note to self'), h('p', null, selfNotes[selfAt % n].text),
+      h('div', { class: 'st-links' }, n > 1 ? stLink('st-self-next', `Next one · ${selfAt % n + 1} of ${n}`) : null, stLink('st-self', 'Change')));
+  }
+  function stSelfView() {
+    const form = (x) => {
+      const box = h('textarea', { name: 'what', rows: '4', maxlength: '500', placeholder: 'e.g. One thing at a time. It always passes.', 'data-f': 'st-self-text' });
+      box.value = x.text;
+      return h('form', { class: 'bh-form', autocomplete: 'off', 'data-id': String(x.id), 'data-st': 'self' },
+        h('label', null, h('span', null, "When I'm stressed, remember"), box),
+        h('div', { class: 'bh-form-foot' },
+          h('button', { class: 'bh-btn', type: 'submit' }, 'Save'),
+          stBtn('st-self', 'Cancel', 'bh-back'),
+          x.id ? stLink('st-self-del', 'Delete', { 'data-id': String(x.id) }) : null));
+    };
+    return stPage('Notes to self',
+      stBig('Tell yourself ', h('em', null, 'now')),
+      stP("One shows up each time you tap I'm stressed."),
+      h('div', { class: 'st-gap' }),
+      h('ul', { class: 'bh-whys' },
+        selfNotes.map((x) => h('li', null, selfEdit === x.id ? form(x) : h('button', { class: 'bh-why st-note', type: 'button', 'data-act': 'st-self-edit', 'data-id': String(x.id), 'data-f': `st-n${x.id}` }, x.text))),
+        selfEdit === 0 ? h('li', null, form({ id: 0, text: '' })) : null),
+      selfEdit === 0 ? null : stGhost('st-self-new', '+ Add a note'));
+  }
+
+  const stFoot = () => [
+    h('p', { class: 'bh-foot' }, 'Stressed most days? Talk to someone you trust, or your doctor.'),
+    bhDoctor('stress'),
+  ];
+  const stCauses = () => h('ul', { class: 'bh-whys' }, [
+    ['owe', 'I owe someone a call or text', 'You get the words and the smallest step'],
+    ['job', 'Something I keep putting off', 'Start with 2 minutes'],
+    ['lots', 'Too much at once', 'Get it out of your head, then pick one'],
+    ['unsure', "I don't know", "That's fine too"],
+  ].map(([v, name, sub]) => h('li', null, h('button', { class: 'bh-why', type: 'button', 'data-act': 'st-cause', 'data-v': v, 'data-f': `st-c-${v}` }, h('b', null, name), sub))));
+
+  // "I'm stressed": one thing open goes straight to it, more gives you the list, none asks
+  function stStressView() {
+    const open = stActive();
+    if (!open.length) return stCauseView();
+    const calls = open.every((x) => x.kind === 'call');
+    return stPage("I'm stressed · probably this",
+      stBig("It's ", h('em', null, `${open.length} ${calls ? 'call' : 'thing'}${open.length === 1 ? '' : 's'}`), calls ? " you haven't made" : ' still open'),
+      stP('Pick the easiest one. The rest can wait.'),
+      stSelfCard(),
+      h('div', { class: 'st-gap' }, stCards(open)),
+      stLink('st-else', "It's something else"), stFoot());
+  }
+  function stStress() {
+    if (selfNotes.length > 1) { selfAt = (selfAt + 1) % selfNotes.length; store.set('mp_self_at', selfAt); }
+    const open = stActive();
+    if (open.length === 1) stGo('sort', open[0].id, { only: true });
+    else stGo(open.length ? 'stress' : 'cause');
+  }
+  function stCauseView() {
+    const [next] = stLater();
+    const calm = next && !stActive().length;
+    return stPage("I'm stressed",
+      calm ? stBig('Nothing needs you ', h('em', null, 'right now')) : stBig("What's ", h('em', null, 'on your mind?')),
+      calm ? stP(`${stTitle(next)}: that's set for ${stDueText(next.due)}. You can put it down till then.`) : null,
+      stSelfCard(),
+      calm ? bhSec('Something else?') : h('div', { class: 'st-gap' }),
+      stCauses(), stFoot());
+  }
+
+  function stSortView() {
+    const only = stOnly;
+    const x = stGet(stId);
+    const step = stStep(x);
+    const words = stWordsNow(x);
+    const who = stCap(x.what);
+    const eye = only ? "I'm stressed · probably this" : 'On my mind';
+    if (stAsk) {
+      const text = stAsk === 'text';
+      return stPage(eye,
+        text ? stBig('Did you ', h('em', null, 'send it?')) : stBig('How did it ', h('em', null, 'go?')),
+        h('div', { class: 'st-gap' }),
+        stBtn(text ? 'st-sent' : 'st-talked', text ? 'Yes, sent' : 'We talked'),
+        text ? null : stGhost('st-noanswer', 'No answer'),
+        stGhost('st-notyet', 'Not yet'));
+    }
+    let head;
+    const lines = [];
+    if (x.due && !stWaiting(x) && stOwed(x)) {
+      head = ['Time to ', x.kind === 'text' ? 'text ' : 'ring ', h('em', null, x.what)];
+      lines.push(x.kind === 'call' ? '5 minutes is plenty. You can say so up front.' : 'One line is plenty.');
+    } else {
+      if (!only) head = x.kind === 'job' ? [h('em', null, x.what)] : [x.kind === 'call' ? 'Ring ' : 'Text ', h('em', null, x.what), ' back'];
+      else if (x.kind === 'call') head = ["It's ", h('em', null, 'one call'), " you haven't made"];
+      else if (x.kind === 'text') head = ["It's ", h('em', null, 'one text'), " you haven't sent"];
+      else head = ["It's ", h('em', null, 'one thing'), " you've been putting off"];
+      const when = x.day ? ` ${stAgo(x.day)}` : '';
+      if (x.kind === 'call') lines.push(`${who} called${when}. You were probably low battery. That doesn't make you a bad mate.`);
+      else if (x.kind === 'text') lines.push(`${who} texted${when}. Low battery isn't the same as not caring.`);
+      else if (only) lines.push(who);
+      lines.push("It only feels bigger because it's still open.");
+    }
+    const days = [0, 1, 2, 3, 4, 5, 6].map((n) => { const d = new Date(); d.setDate(d.getDate() + n); return [hrYmd(d), n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' })]; });
+    const verb = x.kind === 'job' ? '' : ` to ${x.kind === 'text' ? 'reply' : 'ring'}`;
+    return stPage(eye,
+      stBig(head), lines.map(stP),
+      only ? stSelfCard(false) : null,
+      bhSec('Battery right now?'),
+      h('div', { class: 'st-three', role: 'group', 'aria-label': 'Battery right now' }, ST_BATTERY.map(([v, name], i) => h('button', { class: 'st-pick', type: 'button', 'aria-pressed': String(stBat === v), 'data-act': 'st-bat', 'data-v': v, 'data-f': `st-bat-${v}` },
+        iconEl(ST_ICON[v]), h('b', null, name), h('span', null, ST_SIZES[x.kind][i])))),
+      step.by === 'text' && stWords != null ? stArea('words', words, 'What to send') : h('p', { class: 'st-say' }, words),
+      step.by === 'text' ? h('a', { class: 'bh-btn bh-btn--big', href: stSms(x, words), 'data-act': 'st-text', 'data-f': 'st-text' }, iconEl(ST_ICON.send), step.full ? 'Write the reply' : 'Send the text') : null,
+      step.by === 'ring' && x.tel ? h('a', { class: 'bh-btn bh-btn--big', href: `tel:${x.tel.replace(/#/g, '%23')}`, 'data-act': 'st-ring', 'data-f': 'st-ring' }, iconEl(ST_ICON.call), stBat === 'some' ? 'Ring for 5 min' : 'Ring now') : null,
+      step.by === 'ring' && !x.tel ? [stBtn('st-ring', "I've rung them"), h('p', { class: 'st-hint' }, 'Ring from your phone, then tap that.'), stLink('st-edit', 'Add their number and it dials for you', { 'data-id': String(x.id) })] : null,
+      step.mins ? h('button', { class: 'bh-btn bh-btn--big', type: 'button', 'data-act': 'st-start', 'data-f': 'st-start' }, iconEl(BH_ICON.play), `Start ${step.mins} min`) : null,
+      step.by === 'text' ? h('div', { class: 'st-two' }, stGhost('st-words', stWords == null ? 'Change the words' : 'Put them back'), stGhost('st-share', 'Use another app')) : null,
+      h('div', { class: 'st-gap' },
+        h('div', { class: 'bh-row' }, h('b', null, `Remind me${verb}`),
+          h('div', { class: 'bh-chips' },
+            h('select', { class: 'bh-time', 'aria-label': 'Which day', 'data-plan': 'day', 'data-f': 'st-day' }, [['', 'No need'], ...days].map(([v, name]) => h('option', { value: v, selected: v === stPlan.day }, name))),
+            stPlan.day ? h('input', { class: 'bh-time', type: 'time', value: stPlan.at, 'aria-label': 'What time', 'data-plan': 'at', 'data-f': 'st-at' }) : null)),
+        h('div', { class: 'bh-row' }, h('b', null, 'Dreading it?'), stChips('st-dread', x.dread, ST_DREAD, 'Dreading it?'))),
+      h('div', { class: 'st-links' },
+        stLink('st-later', stPlan.day ? 'Not now, just remind me' : 'Not now'),
+        stLink('st-done', "It's done")),
+      only ? stLink('st-else', "It's something else") : null);
+  }
+  const stArea = (name, value, label) => {
+    const el = h('textarea', { class: 'st-say', rows: '3', maxlength: '400', 'aria-label': label, 'data-st': name, 'data-f': `st-a-${name}` });
+    el.value = value;
+    return el;
+  };
+
+  // Told them, ring later
+  function stHandledView() {
+    const x = stGet(stId);
+    return stPage('On my mind',
+      stBig("That's ", h('em', null, 'handled')),
+      stP(`${stCap(x.what)} knows. ${x.kind === 'text' ? 'Reply' : 'Ring'} ${stDueText(x.due)}.`),
+      stP('You can put it down till then.'),
+      h('div', { class: 'st-gap' }), stBtn('st-main', 'OK'));
+  }
+  const stDreaded = (x) => x.dread === 'bit' || x.dread === 'lot';
+  const stRank = { no: 0, bit: 1, lot: 2, easy: 0, ok: 1, hard: 2 };
+  const stEasier = (x) => stDreaded(x) && !!x.how && stRank[x.how] < stRank[x.dread];
+  function stDoneView() {
+    const x = stGet(stId);
+    const more = stActive().length;
+    let line = '';
+    if (x.how === 'hard') line = 'It was hard, and you did it anyway.';
+    else if (stEasier(x)) line = `You dreaded it, and it was ${x.how === 'easy' ? 'easy' : 'OK'}. Remember that next time.`;
+    else if (x.how) line = 'Good. One less thing.';
+    return stPage('Done',
+      stSaid === 'noanswer' ? stBig('You rang. ', h('em', null, "It's their turn")) : stBig('Done. ', h('em', null, 'Off your mind')),
+      stP(stPast(x)),
+      bhSec('How was it really?'),
+      h('div', { class: 'st-three', role: 'group', 'aria-label': 'How was it really?' }, ST_HOW.map(([v, name]) => h('button', { class: 'st-pick st-pick--word', type: 'button', 'aria-pressed': String(x.how === v), 'data-act': 'st-how', 'data-v': v, 'data-f': `st-how-${v}` }, h('b', null, name)))),
+      h('div', { class: 'bh-row st-gap' }, h('b', null, 'Did you dread it?'), stChips('st-dread', x.dread, ST_DREAD, 'Did you dread it?')),
+      line ? stP(line) : null,
+      h('div', { class: 'st-gap' }), stBtn('st-main', 'Done'),
+      more ? stGhost('st-stress', `${more} more on your mind`) : null,
+      h('div', { class: 'st-links' }, stLink('st-undone', 'Put it back'), stLink('st-del', 'Delete')));
+  }
+
+  function stAddView() {
+    const x = stGet(stId) || { id: 0, kind: 'call', what: '', tel: '', day: bhKey(), ...stNew };
+    const owed = stOwed(x);
+    const days = [0, 1, 2, 3, 4, 5, 6].map((n) => bhBack(n)).map((d) => [d, stCap(stAgo(d))]);
+    const old = x.day && !days.some(([d]) => d === x.day) ? x.day : bhBack(7);
+    const owe = (label, el) => h('label', { hidden: !owed, 'data-owe': '' }, h('span', null, label), el); // calls and texts only
+    return stPage('On my mind',
+      stBig(x.id ? 'Change it' : ['Get it ', h('em', null, 'out of your head')]),
+      h('form', { class: 'bh-form st-gap', autocomplete: 'off', 'data-id': String(x.id), 'data-st': 'item' },
+        h('fieldset', { class: 'st-kinds' }, h('legend', null, 'What is it?'),
+          ST_KINDS.map(([v, name]) => h('label', null, h('input', { type: 'radio', name: 'kind', value: v, checked: x.kind === v, 'data-f': `st-k-${v}` }), h('span', { class: 'bh-chip' }, name)))),
+        h('label', null, h('span', { 'data-who': '' }, owed ? 'Who?' : 'What?'), h('input', { type: 'text', name: 'what', maxlength: '80', value: x.what, placeholder: owed ? 'e.g. Sam' : 'e.g. Book the dentist', 'data-f': 'st-what' })),
+        owe('When?', h('select', { class: 'bh-time', name: 'day', 'data-f': 'st-when' }, [...days, [old, 'A while ago']].map(([v, name]) => h('option', { value: v, selected: v === x.day }, name)))),
+        owe('Their number, if you like', h('input', { type: 'tel', name: 'tel', maxlength: '24', value: x.tel, placeholder: 'So it can text or dial for you', 'data-f': 'st-tel' })),
+        stCanPick ? h('button', { class: 'bh-link', type: 'button', hidden: !owed, 'data-owe': '', 'data-act': 'st-contact' }, 'Pick from my contacts') : null,
+        h('div', { class: 'bh-form-foot' },
+          h('button', { class: 'bh-btn', type: 'submit' }, x.id ? 'Save' : 'Park it'),
+          stBtn('st-main', 'Cancel', 'bh-back'),
+          x.id ? stLink('st-del', 'Delete') : null)));
+  }
+
+  function stLotsView() {
+    const open = stActive();
+    return stPage("I'm stressed · probably this",
+      stBig("It's ", h('em', null, 'too much'), ' at once'),
+      stP("It's not you. It's the pile."),
+      stP('Get it out of your head first, one at a time.'),
+      stSelfCard(false),
+      h('form', { class: 'st-quick st-gap', autocomplete: 'off', 'data-st': 'pile' },
+        h('input', { type: 'text', name: 'what', maxlength: '80', enterkeyhint: 'done', 'aria-label': "What's one of them?", placeholder: "What's one of them?", 'data-f': 'st-pile' }),
+        h('button', { class: 'bh-btn', type: 'submit' }, 'Add')),
+      open.length > 1 ? [bhSec('Now pick one'), h('p', { class: 'st-hint', style: 'margin: 0 0 10px' }, 'The easiest, not the biggest. The rest can wait.')] : h('div', { class: 'st-gap' }),
+      stCards(open), stFoot());
+  }
+
+  function stUnsureView() {
+    const d = bhOf(bhKey());
+    const known = d.sleep && d.drink;
+    const bad = d.sleep === 'bad';
+    const drank = bhDrank(d);
+    const cause = bad && drank ? 'the bad night and the drinks' : bad ? 'the bad night' : drank ? 'the drinks' : '';
+    return stPage(cause ? "I'm stressed · probably this" : "I'm stressed",
+      cause ? stBig('Could be ', h('em', null, cause)) : stBig("You don't need ", h('em', null, 'a reason')),
+      stP(bad ? 'Everything feels bigger on no sleep. It might not be about anything.' : drank ? 'Alcohol can leave you on edge the next day. It passes.' : known ? 'Some days are just like that. It passes.' : 'Two taps might find one.'),
+      stSelfCard(false),
+      known ? null : h('div', { class: 'st-gap' }, bhAsk(d.id)),
+      bhSec('Right now'),
+      h('p', { class: 'st-hint', style: 'margin: 0 0 12px' }, "Breathe in. Then breathe out for longer. That's all."),
+      h('button', { class: 'bh-btn bh-btn--big', type: 'button', 'data-act': 'st-calm', 'data-f': 'st-calm' }, iconEl(BH_ICON.play), '2 slow minutes'),
+      cause ? h('button', { class: 'bh-btn bh-btn--ghost', type: 'button', 'data-act': 'go', 'data-v': 'flat', 'data-f': 'go-flat' }, 'See my nights') : null,
+      stFoot());
+  }
+
+  function stRingsView() {
+    const plan = (key, icon, color, title, words, why) => h('div', { class: 'st-plan', style: `--c: var(${color})` },
+      h('h3', null, iconEl(icon), title),
+      stScript === key ? stArea(key, words, title) : h('p', { class: 'st-say' }, words),
+      h('div', { class: 'st-links' },
+        stLink(stScript === key ? 'st-script-ok' : 'st-script', stScript === key ? 'Save' : 'Change the words', { 'data-v': key, 'data-f': `st-script-${key}` }),
+        key === 'txt' && stScript !== key ? stLink('st-copy', 'Copy it') : null),
+      h('p', { class: 'st-hint', style: 'margin: 0 0 6px' }, why));
+    return stPage('My plan',
+      stBig('When it ', h('em', null, 'rings')),
+      stP("Decided now, so you don't have to think then."),
+      h('div', { class: 'st-gap' }),
+      plan('ans', ST_ICON.some, '--bh', 'Got a bit? Answer', stCfg.ans || ST_ANSWER, "You've said it up front, so you can go after 2."),
+      plan('txt', ST_ICON.low, '--flare', 'Got nothing? Text', stCfg.txt || ST_DECLINE, "Let it ring out. One text and it's handled. Save it in your phone's quick replies and it's one tap when it rings."),
+      bhSec('Missed one?'),
+      h('form', { class: 'st-quick', autocomplete: 'off', 'data-st': 'missed' },
+        h('input', { type: 'text', name: 'what', maxlength: '80', enterkeyhint: 'done', 'aria-label': 'Who rang?', placeholder: 'Who rang?', 'data-f': 'st-missed' }),
+        h('button', { class: 'bh-btn', type: 'submit' }, 'Park it')),
+      h('p', { class: 'st-hint' }, 'Parked calls wait on your home screen, not in your head.'));
+  }
+
+  // What sets it off, over the last three months: [what, how many], most first.
+  const stFelts = () => stItems.filter((x) => !x.pile && x.id > Date.now() - 92 * 864e5);
+  const stSets = () => [['Calls and texts I owe', stOwed], ['Things I put off', (x) => x.kind === 'job'], ['Too much at once', (x) => x.kind === 'lots'], ['Not sure', (x) => x.kind === 'unsure']]
+    .map(([name, is]) => [name, stFelts().filter(is).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  function stLearnView() {
+    const done = stItems.filter((x) => x.done && x.kind !== 'lots' && x.kind !== 'unsure').sort((a, b) => b.done - a.done);
+    const rated = done.filter((x) => stDreaded(x) && x.how).slice(0, 20);
+    const easier = rated.filter(stEasier).length;
+    let head;
+    let line;
+    if (!rated.length) {
+      head = ['Was it as bad ', h('em', null, 'as it felt?')];
+      line = "Sort something, say how it went, and you'll start to see.";
+    } else if (easier * 2 >= rated.length) {
+      head = [h('em', null, `${easier} out of ${rated.length}`), ` ${easier === 1 ? 'was' : 'were'} easier than you thought`];
+      line = "You dread it. Then it's fine. Remember that next time.";
+    } else {
+      head = ['You did ', h('em', null, `${rated.length} thing${rated.length === 1 ? '' : 's'}`), ' you dreaded'];
+      line = "They weren't all easy. You did them anyway.";
+    }
+    const sets = stSets();
+    // does it follow bad nights? Only said once there are enough days to go on.
+    const days = [...new Set(stFelts().map((x) => bhKey(x.id)))].map(bhOf);
+    const most = (list, is) => list.length >= 3 && list.filter(is).length * 2 > list.length;
+    const tips = [
+      most(days.filter((d) => d.sleep), (d) => d.sleep === 'bad') ? ['Most came after a bad night', 'Sort the sleep and this gets easier.'] : null,
+      most(days.filter((d) => d.drink), bhDrank) ? ['Most came the day after drinks', 'It might be the drinks talking.'] : null,
+    ].filter(Boolean);
+    return stPage('My stress', stBig(head), stP(line),
+      done.length ? h('div', { class: 'st-gap' }, done.slice(0, 5).map((x) => h('button', { class: 'st-row', type: 'button', 'data-act': 'st-rate', 'data-id': String(x.id), 'data-f': `st-r${x.id}` },
+        h('span', null, stPast(x)),
+        stDreaded(x) ? h('em', { class: 'st-tag', style: '--c: var(--flare)' }, 'Dreaded') : null,
+        x.how ? h('em', { class: 'st-tag is-full', style: `--c: var(${x.how === 'hard' ? '--flare' : '--bh'})` }, ST_HOW.find(([v]) => v === x.how)[1]) : h('em', { class: 'st-tag', style: '--c: var(--smog)' }, 'How was it?')))) : null,
+      sets.length ? [bhSec('What sets it off'), sets.map(([name, n]) => h('div', { class: 'st-row' }, h('span', null, name), h('strong', null, String(n))))] : null,
+      tips.length ? [bhSec('Worth knowing'), h('div', { class: 'bh-whys' }, tips.map(([a, b]) => h('div', { class: 'bh-why', style: '--c: var(--bh-head)' }, h('b', null, a), b)))] : null,
+      stFoot());
+  }
+  const ST_VIEWS = { stress: stStressView, cause: stCauseView, sort: stSortView, handled: stHandledView, done: stDoneView, add: stAddView, lots: stLotsView, unsure: stUnsureView, rings: stRingsView, learn: stLearnView, self: stSelfView };
+
+  const stFinish = (id, patch = {}, said = '') => {
+    const at = Date.now();
+    stSet(id, { ...patch, done: at, due: 0, ...(patch.texted ? { texted: at } : {}) });
+    sfx.lock();
+    haptic([20, 40, 20]);
+    bhHome();
+    stGo('done', id, { said });
+  };
+  const stFocus = (f) => { const el = bhRoot.querySelector(`[data-f="${f}"]`); if (el) el.focus({ preventScroll: true }); };
+  const stTimer = (mins, what) => {
+    const go = () => startCoon('custom', mins, [], what);
+    if (coon && !coonDone) toast("A timer's already running", { action: 'Start this one', duration: 6000, onAction: go });
+    else go();
+  };
+  // Going off to text or ring leaves the page: ask how it went once you're back.
+  const stAway = (how) => setTimeout(() => {
+    if (!stGet(stId) || bhView !== 'sort') return;
+    stAsk = how;
+    renderBody(true);
+    bhRoot.closest('.frame-body').scrollTop = 0;
+  }, 400);
+  function stAct(act, { v, id: rawId }) {
+    const id = rawId ? Number(rawId) : stId;
+    const x = stGet(id);
+    if (act === 'st-main') { sfx.tick(); stGo('main'); }
+    else if (act === 'st-new') { sfx.tick(); stGo('add', 0); stFocus('st-what'); }
+    else if (act === 'st-edit') { sfx.tick(); stGo('add', id); }
+    else if (act === 'st-sort' && x) { sfx.tick(); stGo('sort', id); stFocus('back'); }
+    else if (act === 'st-rate') { sfx.tick(); stGo('done', id); stFocus('back'); }
+    else if (act === 'st-rings') { sfx.tick(); stGo('rings'); stFocus('back'); }
+    else if (act === 'st-learn') { sfx.tick(); stGo('learn'); stFocus('back'); }
+    else if (act === 'st-self') { sfx.tick(); stGo('self'); stFocus('back'); }
+    else if (act === 'st-self-new' || act === 'st-self-edit') {
+      sfx.tick();
+      stGo('self', null, { edit: act === 'st-self-new' ? 0 : id });
+      const box = bhRoot.querySelector('.bh-form textarea');
+      if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); box.closest('form').scrollIntoView({ block: 'center' }); }
+    } else if (act === 'st-self-next') { selfAt = (selfAt + 1) % selfNotes.length; store.set('mp_self_at', selfAt); sfx.tick(); renderBody(true); }
+    else if (act === 'st-self-del') {
+      const note = selfNotes.find((y) => y.id === id);
+      if (!note) { stGo('self'); return; }
+      selfNotes = selfNotes.filter((y) => y !== note);
+      if (!selfGone.includes(id)) selfGone = selfGone.concat(id).slice(-500);
+      holdSync();
+      saveBody();
+      sfx.drop();
+      stGo('self');
+      toast('Note deleted', { action: 'Undo', duration: 6000, onAction: () => {
+        selfGone = selfGone.filter((g) => g !== id);
+        if (!selfNotes.some((y) => y.id === id)) selfNotes = selfNotes.concat(note).sort((a, b) => a.id - b.id);
+        saveBody();
+        bhRefresh();
+      } });
+    } else if (act === 'st-stress') { sfx.tick(); stStress(); stFocus('back'); }
+    else if (act === 'st-else') { sfx.tick(); stGo('cause'); stFocus('back'); }
+    else if (act === 'st-cause') {
+      sfx.tick();
+      if (v === 'owe' || v === 'job') { stGo('add', 0, { start: { kind: v === 'job' ? 'job' : 'call', then: 'sort' } }); stFocus('st-what'); return; }
+      stFelt(v);
+      stGo(v);
+      stFocus(v === 'lots' ? 'st-pile' : 'back');
+    } else if (act === 'st-bat') { stBat = v; stWords = null; sfx.tick(); haptic(8); renderBody(true); }
+    else if (act === 'st-words') {
+      stWords = stWords == null ? stWordsNow(x) : null;
+      sfx.tick();
+      renderBody(true);
+      const box = bhRoot.querySelector('[data-st="words"]');
+      if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+    } else if (act === 'st-share') { shareText(stWordsNow(x)).then(() => stAway('text')); }
+    else if (act === 'st-text') stAway('text');
+    else if (act === 'st-ring') { if (x.tel) stAway('ring'); else { stAsk = 'ring'; renderBody(true); } }
+    else if (act === 'st-notyet') { stAsk = null; sfx.tick(); renderBody(true); }
+    else if (act === 'st-sent') {
+      const due = stBat === 'low' ? stPlanMs() : 0;
+      if (due <= Date.now()) { stFinish(id, { texted: 1 }); return; }
+      stSet(id, { texted: Date.now(), due });
+      sfx.lock();
+      haptic([20, 40, 20]);
+      bhHome();
+      stGo('handled', id);
+    } else if (act === 'st-talked' || act === 'st-done') stFinish(id);
+    else if (act === 'st-noanswer') stFinish(id, {}, 'noanswer');
+    else if (act === 'st-start') stTimer(stStep(x).mins, '');
+    else if (act === 'st-calm') stTimer(2, 'calm');
+    else if (act === 'st-dread' || act === 'st-how') {
+      const key = act.slice(3);
+      stSet(id, { [key]: x[key] === v ? null : v });
+      sfx.tick();
+      haptic(8);
+      renderBody(true);
+    } else if (act === 'st-later') {
+      const due = stPlanMs();
+      const ahead = due > Date.now();
+      stSet(id, { due: ahead ? due : 0 });
+      sfx.tick();
+      stGo('main');
+      bhHome();
+      toast(ahead ? `OK. It's back ${stDueText(due)}` : "OK. It's still parked here", { duration: 3600 });
+    } else if (act === 'st-undone') { stSet(id, { done: 0, how: null, due: 0 }); sfx.tick(); bhHome(); stGo('sort', id); }
+    else if (act === 'st-del' && x) {
+      stItems = stItems.filter((y) => y !== x);
+      if (!stGone.includes(id)) stGone = stGone.concat(id).slice(-500);
+      holdSync();
+      saveBody();
+      sfx.drop();
+      stGo('main');
+      bhHome();
+      toast('Deleted', { action: 'Undo', duration: 6000, onAction: () => {
+        stGone = stGone.filter((g) => g !== id);
+        if (!stGet(id)) stItems = stTrim(stItems.concat(x));
+        saveBody();
+        bhRefresh();
+      } });
+    } else if (act === 'st-script') {
+      stScript = v;
+      sfx.tick();
+      renderBody(true);
+      const box = bhRoot.querySelector(`[data-st="${v}"]`);
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    } else if (act === 'st-script-ok') {
+      const words = bhRoot.querySelector(`[data-st="${v}"]`).value.trim();
+      stCfg = cleanStCfg({ ...stCfg, [v]: words === (v === 'ans' ? ST_ANSWER : ST_DECLINE) ? '' : words, updatedAt: Date.now() });
+      stScript = null;
+      saveBody();
+      sfx.add();
+      renderBody(true);
+    } else if (act === 'st-copy') copyText(stCfg.txt || ST_DECLINE).then((ok) => { haptic(12); toast(ok ? 'Copied' : "Couldn't copy · try again"); });
+    else if (act === 'st-contact') {
+      navigator.contacts.select(['name', 'tel']).then(([c]) => {
+        const f = bhRoot.querySelector('form[data-st="item"]');
+        if (!c || !f) return;
+        if (!f.elements.what.value.trim() && c.name && c.name[0]) f.elements.what.value = c.name[0].trim().split(/\s+/)[0].slice(0, 80);
+        if (c.tel && c.tel[0]) f.elements.tel.value = c.tel[0];
+      }).catch(() => toast("Couldn't open your contacts"));
+    }
+  }
+  function stSubmit(f) {
+    const box = f.elements.what;
+    const what = box.value.trim();
+    if (!what) {
+      f.classList.remove('is-shake');
+      void f.offsetWidth;
+      f.classList.add('is-shake');
+      box.focus();
+      return;
+    }
+    sfx.add();
+    haptic(12);
+    if (f.dataset.st === 'self') {
+      const at = Number(f.dataset.id);
+      const note = cleanSelf({ id: at || hrNewId(selfNotes), text: what, updatedAt: Date.now() });
+      selfNotes = selfNotes.filter((y) => y.id !== note.id).concat(note).sort((a, b) => a.id - b.id);
+      saveBody();
+      stGo('self');
+      return;
+    }
+    if (f.dataset.st !== 'item') {
+      const missed = f.dataset.st === 'missed';
+      const x = stAdd(missed ? { kind: 'call', what, day: bhKey() } : { kind: 'job', what, pile: true });
+      box.value = '';
+      bhRefresh();
+      if (missed) toast("Parked. It's out of your head", { action: 'Sort it', duration: 5000, onAction: () => { if (stGet(x.id)) { openApp('body'); stGo('sort', x.id); } } });
+      else stFocus('st-pile');
+      return;
+    }
+    const kind = f.elements.kind.value;
+    const owed = kind !== 'job';
+    const item = { kind, what, tel: owed ? f.elements.tel.value : '', day: owed ? f.elements.day.value : null };
+    const id = Number(f.dataset.id);
+    const { then } = stNew;
+    if (id) stSet(id, item);
+    const x = id ? stGet(id) : stAdd(item);
+    bhHome();
+    if (then === 'sort') { stGo('sort', x.id); stFocus('back'); return; }
+    stGo('main');
+    toast(id ? 'Saved' : "Parked. It's out of your head", id ? {} : { action: 'Sort it', duration: 5000, onAction: () => { if (stGet(x.id)) { openApp('body'); stGo('sort', x.id); } } });
+  }
+  function stChange(el) {
+    if (el.name === 'kind') {
+      const f = el.form;
+      const owed = el.value !== 'job';
+      f.querySelectorAll('[data-owe]').forEach((l) => { l.hidden = !owed; });
+      f.querySelector('[data-who]').textContent = owed ? 'Who?' : 'What?';
+      f.elements.what.placeholder = owed ? 'e.g. Sam' : 'e.g. Book the dentist';
+      return;
+    }
+    const { plan } = el.dataset;
+    const x = stGet(stId);
+    if (!plan || !x || (plan === 'at' && !HR_TIME.test(el.value))) return;
+    stPlan = { ...stPlan, [plan]: el.value };
+    if (stWaiting(x)) { stSet(x.id, { due: stPlanMs() }); bhHome(); } // it was already set: move it
+    if (plan === 'day') renderBody(true); else stWordsShown(x);
+  }
+  // the words are being typed, or the day in them changed: keep the button in step without a redraw
+  function stWordsShown(x) {
+    const say = bhRoot.querySelector('p.st-say');
+    if (say) say.textContent = stWordsNow(x);
+    const send = bhRoot.querySelector('[data-act="st-text"]');
+    if (send) send.setAttribute('href', stSms(x, stWordsNow(x)));
+  }
+  bhRoot.addEventListener('input', (e) => {
+    if (e.target.dataset.st !== 'words' || !stGet(stId)) return;
+    stWords = e.target.value;
+    stWordsShown(stGet(stId));
   });
 
   // ── Shelf: films, TV, books and games to get to, on the go, and finished ──
@@ -13640,8 +14451,11 @@ button.bh-why { cursor: pointer; }
   // ...and the minutes in between get a little warning each.
   const COON_RESTLESS = ['{name} sniffs the air', "{name}'s eyeing your stuff", "{name}'s paws are twitching", "{name}'s at the door"];
   // A stretch started from Body & Head runs on the same timer, minus the raiding.
-  const STRETCH_LINES = ['Slow and easy. No rush.', "Breathe out. Don't force it.", 'Gentle counts.'];
-  const STRETCH_DONE = "That's today's stretch done.";
+  // timers started from Body & Head
+  const COON_BODY = {
+    stretch: { name: 'Stretch', lines: ['Slow and easy. No rush.', "Breathe out. Don't force it.", 'Gentle counts.'], done: "That's today's stretch done." },
+    calm: { name: 'Slow breaths', lines: ['In. Then out for longer.', 'Drop your shoulders.', 'Nothing else to do for 2 minutes.'], done: 'Nice and slow. Well done.' },
+  };
   // The raccoon's face for each trouble level: 0 calm, 1-2 sneaky, 3+ feral.
   const COON_MOODS = { calm: 'icons/raccoon/calm.webp', sneaky: 'icons/raccoon/sneaky.webp', feral: 'icons/raccoon/feral.webp' };
   const moodFor = (level) => (level >= 3 ? 'feral' : level >= 1 ? 'sneaky' : 'calm');
@@ -13701,7 +14515,7 @@ button.bh-why { cursor: pointer; }
       extra: mode === 'quick' && Number.isInteger(c.extra) && c.extra > 0 ? c.extra : 0, // minutes added in 5 min mode
       steps: mode === 'plan' ? steps : [],
       step: mode === 'plan' ? step : 0,
-      what: c.what === 'stretch' ? 'stretch' : '', // started from Body & Head
+      what: Object.hasOwn(COON_BODY, c.what) ? c.what : '', // started from Body & Head
       counted: c.counted === true, // ...and ticked off there
     };
   }
@@ -13809,7 +14623,7 @@ button.bh-why { cursor: pointer; }
     if (coonDone) kicker = plan ? `${name}'s run · done` : "Time's up";
     else if (plan) kicker = coon.steps[coon.step].kind === 'break' ? `${name}'s run · break` : `${name}'s run · raid ${raidCount(coon.steps, coon.step + 1)} of ${raidCount(coon.steps)}`;
     else if (quick) kicker = `${name} · ${COON_QUICK_MINS} min${coon.extra ? ` +${coon.extra}` : ''}`;
-    else kicker = `${coon.what === 'stretch' ? 'Stretch' : name} · ${coon.mins} min`;
+    else kicker = `${coon.what ? COON_BODY[coon.what].name : name} · ${coon.mins} min`;
     $('coon-kicker').textContent = kicker + (paused ? ' · paused' : '');
 
     let sub;
@@ -13921,7 +14735,7 @@ button.bh-why { cursor: pointer; }
     const total = mins * 60 * 1000;
     coon = {
       mode, mins, total, endsAt: Date.now() + total, left: null, shrunk: false,
-      line: pick(what === 'stretch' ? STRETCH_LINES : COON_LINES), doneLine: what === 'stretch' ? STRETCH_DONE : pick(COON_DONE_LINES),
+      line: pick(what ? COON_BODY[what].lines : COON_LINES), doneLine: what ? COON_BODY[what].done : pick(COON_DONE_LINES),
       extra: 0, steps: steps || [], step: 0, what, counted: false,
     };
     coonDone = false;
