@@ -266,7 +266,7 @@ when renaming it). Nuke data doesn't touch Shelf.
 **Body & Head** answers "why do I feel like this?" before you start blaming yourself. It's the lime
 button under Missions.
 
-- **Tap how you feel**: **My body hurts** or **I feel flat**. It says what's probably behind it and
+- **Tap how you feel**: **My body hurts**, **I feel flat** or **I'm stressed**. It says what's probably behind it and
   gives you one thing to do about it.
 - **Three taps a day**: **Stretched today?**, **Slept last night?** and **Drank last night?** That's
   all it goes on. Tap an answer again to clear it.
@@ -275,11 +275,34 @@ button under Missions.
 - **I feel flat** shows the last five nights and counts the bad ones and the ones with drinks (only
   the last three nights can take the blame). **Remind me tonight** puts **No drinks** and **In bed by
   11pm** on the home screen from three hours before bedtime.
+- **I'm stressed** goes to whatever's still open under **On my mind**, or asks what it is (see below).
 - **Got a day wrong?** Tap it in either row to change it. A **?** is a day with nothing logged; it's
   never counted as a miss.
 - **My reasons** are your own words. Tap a card to write why, and it shows up in the answer and in the
   reminder. **+ Add one** makes more ("When I feel... remember..."). Deleting one has Undo.
 - **Save a note for your doctor** puts the last week's numbers in Notes, with space for the rest.
+
+**On my mind** is where a call or text you owe, or anything you keep putting off, waits so it isn't in
+your head.
+
+- **Park it** with **+ Add one**. It sits on the home screen until it's sorted or set for later.
+- **Sort it** asks how much battery you've got and gives you a step that size: one text already
+  written, a 5-minute call, or ring now. For anything else it's a 2, 10 or 25-minute timer.
+- **Send the text** and **Ring now** open your phone's own messages and phone apps with it ready; you
+  still press send. **Use another app** opens the share menu instead. Then it asks how it went.
+- **Remind me** picks a day and time, and the words in the text follow it ("Ring you Wednesday?").
+  Until then it leaves the home screen.
+- **When it rings** is a plan made in advance: what to say if you answer, and what to text if you can't.
+  The words are yours to change. **Missed one?** parks a call by name.
+- **Dreading it?** before and **How was it really?** after build up **My stress**: how often it was
+  easier than you thought, what sets it off (last three months), and whether it follows bad nights.
+- **Notes to self** are lines you write when you're calm. One shows up each time you tap **I'm stressed**,
+  a different one each time. Tap **Next one** for the others.
+- **Too much at once** lets you empty your head into a list and pick one. **I don't know** checks last
+  night's sleep and drinks, and offers two slow minutes.
+
+It can't see your calls or messages, so you type who it was. A phone number is optional; Chrome on
+Android can fill it in from your contacts.
 
 **The reminder** is a card at the top of the home screen: **Stretch first**, from 8am until it's done
 (change the time or switch it off under **Every morning**, or tap **Remind me in an hour**). If it comes
@@ -288,8 +311,9 @@ that use an alarm.
 
 A day runs from 4 AM to 4 AM, so 1 AM still counts as the night before. It only ever says "probably":
 it's a memory aid, not medical advice. It syncs and is in Save/Merge backup like notes (newest change
-to a day wins). Nuke data doesn't touch it. The code is the `Body & Head` blocks of `index.html` and
-the `mp_body*` keys.
+to a day wins). Nuke data doesn't touch it. The code is the `Body & Head` and `I'm stressed`
+blocks of `index.html` and the `mp_body*`, `mp_mind*` and `mp_self*` keys. That includes any names and numbers you
+add: they stay on your device, in your own private board if you sign in, and in backup files you save.
 
 ## Hours
 
