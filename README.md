@@ -2,7 +2,7 @@
 
 Mission Possible as an all-in-one: the to-do board, the **Ezycal** calendar,
 **The Hood** (the GTA-style map of your homies from
-[asciikat/homies](https://github.com/asciikat/homies)), **Notes**, **Wins**, **Shelf**, **Hours** and **Screenshots**,
+[asciikat/homies](https://github.com/asciikat/homies)), **Notes**, **Wins**, **Shelf**, **Hours**, **Screenshots** and **Body & Head**,
 each one tab away. Built on Mission Possible Plus.
 
 Single page: `index.html`. The Ezycal tab shows the separate calendar at
@@ -11,7 +11,7 @@ loaded the first time you open the tab).
 
 ## Apps, each in its own window
 
-The home screen shows eight big buttons: **Missions**, **Ezycal**, **Hood**, **Notes**,
+The home screen shows nine big buttons: **Missions**, **Body & Head**, **Ezycal**, **Hood**, **Notes**,
 **Wins**, **Shelf**, **Hours** and **Screenshots**. Tapping one opens that app in its own full-page window (in a browser tab it also
 goes full screen; the installed app already fills the screen, so it skips that and
 Android's "to exit full screen" message), so you only see that app, never the others.
@@ -260,6 +260,36 @@ are loaded from those sites, so they need a connection; offline, each item shows
 Shelf syncs between devices and is in Save/Merge backup, like notes (newest change wins; a deleted
 item stays deleted). The kinds are the `SF_TYPES` list in `index.html` (keep a kind's `id` the same
 when renaming it). Nuke data doesn't touch Shelf.
+
+## Body & Head
+
+**Body & Head** answers "why do I feel like this?" before you start blaming yourself. It's the lime
+button under Missions.
+
+- **Tap how you feel**: **My body hurts** or **I feel flat**. It says what's probably behind it and
+  gives you one thing to do about it.
+- **Three taps a day**: **Stretched today?**, **Slept last night?** and **Drank last night?** That's
+  all it goes on. Tap an answer again to clear it.
+- **My body hurts** looks at today's stretch, then the last few days, then last night's sleep.
+  **Stretch now** starts a 5-minute timer, and letting it run out ticks the stretch off.
+- **I feel flat** shows the last five nights and counts the bad ones and the ones with drinks (only
+  the last three nights can take the blame). **Remind me tonight** puts **No drinks** and **In bed by
+  11pm** on the home screen from three hours before bedtime.
+- **Got a day wrong?** Tap it in either row to change it. A **?** is a day with nothing logged; it's
+  never counted as a miss.
+- **My reasons** are your own words. Tap a card to write why, and it shows up in the answer and in the
+  reminder. **+ Add one** makes more ("When I feel... remember..."). Deleting one has Undo.
+- **Save a note for your doctor** puts the last week's numbers in Notes, with space for the rest.
+
+**The reminder** is a card at the top of the home screen: **Stretch first**, from 8am until it's done
+(change the time or switch it off under **Every morning**, or tap **Remind me in an hour**). If it comes
+due while the app is open, a message says so. A web app can't buzz the phone while it's closed, so for
+that use an alarm.
+
+A day runs from 4 AM to 4 AM, so 1 AM still counts as the night before. It only ever says "probably":
+it's a memory aid, not medical advice. It syncs and is in Save/Merge backup like notes (newest change
+to a day wins). Nuke data doesn't touch it. The code is the `Body & Head` blocks of `index.html` and
+the `mp_body*` keys.
 
 ## Hours
 

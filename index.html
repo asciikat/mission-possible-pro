@@ -1837,6 +1837,133 @@ body.is-shake .wrap { animation: shake .4s; }
 .empty--wins > svg { color: var(--gold); }
 .empty--wins { margin: 18px 0 0; }
 
+/* ───────────────────────── body & head ───────────────────────── */
+/* Body & Head: why do I hurt, why do I feel flat? Lime for the body, lavender for the head, orange
+   for whatever is probably behind it. The same card on the home screen is the reminder. */
+:root { --bh: #d3f24b; --bh-head: #c2a8ff; }
+#top-tabs #tab-body { border-left-color: var(--bh); }
+#top-tabs #tab-body .tab-label svg { color: var(--bh); }
+#top-tabs #tab-body .count { padding: 5px 8px; background: var(--c, var(--bh)); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.bh-nudge { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-left: 5px solid var(--c); background: var(--asphalt-hi); }
+.bh-nudge-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 52px; padding: 4px; border: 0; background: none; text-align: left; cursor: pointer; }
+.bh-nudge-open svg { flex: none; width: 34px; height: 34px; color: var(--c); }
+.bh-nudge-text { min-width: 0; }
+.bh-nudge-text b { display: block; font: 900 25px/1 var(--font-display); text-transform: uppercase; }
+.bh-nudge-text span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font: 600 15px/1.25 var(--font-body); color: var(--smog); overflow-wrap: anywhere; }
+.bh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--c);
+  color: var(--shade);
+  font: 800 16px/1 var(--font-hud);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .12s, filter .2s;
+}
+.bh-btn svg { width: 18px; height: 18px; }
+.bh-btn:active, .bh-feel:active { transform: translateY(1px) scale(.98); }
+.bh-btn--big { width: 100%; min-height: 64px; font: 900 29px/1 var(--font-display); letter-spacing: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.bh-btn--big svg { width: 24px; height: 24px; }
+.bh-btn--big.is-set { background: none; box-shadow: inset 0 0 0 2px var(--c); color: var(--c); clip-path: none; }
+.bh-btn--ghost { width: 100%; margin-top: 8px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.bh-h { margin: 4px 0 14px; font: 900 46px/.9 var(--font-display); text-transform: uppercase; }
+.bh-feels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bh-feel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 138px;
+  padding: 14px;
+  border: 0;
+  background: var(--c);
+  color: var(--shade);
+  text-align: left;
+  font: 900 31px/.95 var(--font-display);
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  transition: transform .12s, filter .2s;
+}
+.bh-feel svg { width: 40px; height: 40px; }
+/* the corner is cut off, so the outline goes inside */
+.bh-feel:focus-visible, .bh-btn--big:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--shade), inset 0 0 0 5px var(--ink); }
+.bh-sec { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; margin: 14px 0 6px; }
+.bh-sec h3 { margin: 0; font: 900 25px/1 var(--font-display); text-transform: uppercase; }
+.bh-sec small { font: 700 13px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--smog); }
+.bh-link { min-height: 40px; padding: 0 2px; border: 0; background: none; color: var(--c, var(--smog)); font: 700 14px/1.2 var(--font-hud); letter-spacing: .08em; text-align: left; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bh-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); background: var(--asphalt-hi); }
+.bh-row + .bh-row { border-top: 0; }
+.bh-row > b { flex: 1 0 auto; font: 700 17px/1.15 var(--font-body); }
+.bh-chips { display: flex; gap: 6px; }
+.bh-chip { min-height: 42px; padding: 0 11px; border: 1px solid var(--line); background: none; color: var(--smog); font: 700 14px/1 var(--font-hud); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.bh-chip[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: var(--shade); font-weight: 800; }
+.bh-time { min-height: 42px; padding: 0 8px; border: 1px solid var(--line); border-radius: 0; background: var(--asphalt); color: var(--ink); font: 700 16px/1 var(--font-body); }
+.bh-time:focus { outline: none; border-color: var(--c); }
+.bh-whys { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bh-why { display: block; width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--asphalt-hi); color: var(--smog); font: 600 16px/1.35 var(--font-body); text-align: left; overflow-wrap: anywhere; }
+button.bh-why { cursor: pointer; }
+.bh-why b { display: block; color: var(--ink); font-weight: 700; }
+.bh-why i { display: block; margin-top: 4px; font: 700 13px/1.2 var(--font-hud); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.bh-form { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--asphalt-hi); }
+.bh-form label > span { display: block; margin-bottom: 5px; font: 700 13px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; color: var(--smog); }
+.bh-form input { display: block; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--asphalt); color: var(--ink); font: 600 17px/1.2 var(--font-body); }
+.bh-form input:focus { outline: none; border-color: var(--c); }
+.bh-form input::placeholder { color: var(--dim); }
+.bh-form.is-shake { animation: nudge .35s; }
+.bh-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bh-form-foot .bh-link { margin-left: auto; color: var(--smog); }
+/* the answers */
+.bh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.bh-eye { margin: 0; font: 800 15px/1.15 var(--font-hud); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.bh-back { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: none; color: var(--ink); font: 700 14px/1 var(--font-hud); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.bh-big { margin: 0; font: 900 clamp(38px, 12vw, 56px)/.92 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+.bh-big em { font-style: normal; color: var(--c); }
+.bh-p { margin: 12px 0 0; font: 600 18px/1.4 var(--font-body); overflow-wrap: anywhere; }
+.bh-p + .bh-p { margin-top: 6px; color: var(--smog); }
+.bh-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 16px 0; }
+.bh-day { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; min-height: 62px; padding: 9px 0 8px; border: 1px solid var(--line); background: var(--asphalt-hi); color: var(--smog); font: 700 13px/1 var(--font-hud); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.bh-day-mark { display: grid; place-items: center; height: 28px; font: 900 22px/1 var(--font-display); letter-spacing: 0; color: var(--dim); }
+.bh-day-mark svg { width: 22px; height: 22px; }
+.bh-day-cup { display: grid; place-items: center; height: 24px; }
+.bh-day-cup svg { width: 20px; height: 20px; }
+.bh-day.is-ok .bh-day-mark { color: var(--ink); }
+.bh-day.is-ok .bh-day-mark svg { color: var(--c); }
+.bh-day.is-bad { border-color: var(--flare); background: rgba(255, 155, 61, .13); color: var(--flare); }
+.bh-day.is-bad .bh-day-mark { color: var(--flare); }
+.bh-day-cup { color: var(--flare); }
+.bh-day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.bh-fix { margin: 0 0 16px; }
+.bh-todo { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 0; border: 1px solid var(--line); background: var(--asphalt-hi); }
+.bh-todo + .bh-todo { border-top: 0; }
+.bh-tick { display: flex; align-items: center; gap: 12px; flex: 1; min-height: 54px; padding: 0 12px; border: 0; background: none; font: 700 18px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.bh-tick i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 2.5px solid var(--c); border-radius: 50%; color: var(--shade); }
+.bh-tick i svg { width: 18px; height: 18px; opacity: 0; }
+.bh-tick[aria-pressed="true"] i { background: var(--c); }
+.bh-tick[aria-pressed="true"] i svg { opacity: 1; }
+.bh-tick[aria-pressed="true"] span { color: var(--smog); text-decoration: line-through; }
+.bh-foot { margin: 18px 0 0; font: 600 15px/1.4 var(--font-body); color: var(--smog); }
+.bh-keep { margin: 18px 0 0; font: 500 14px/1.4 var(--font-body); color: var(--dim); }
+@media (hover: hover) {
+  .bh-btn:hover, .bh-feel:hover { filter: brightness(1.08); }
+  .bh-day:hover, .bh-chip:hover, .bh-back:hover, button.bh-why:hover { border-color: var(--smog); }
+  .bh-link:hover { color: var(--ink); }
+}
+@media (max-width: 370px) {
+  .bh-row > b { font-size: 16px; }
+  .bh-chip { padding: 0 9px; }
+  .bh-feel { font-size: 27px; }
+  .bh-day-mark { font-size: 19px; }
+}
+
 /* ───────────────────────── hours ───────────────────────── */
 /* Hours: clock in and out, add hours by hand, and keep photos of receipts. Blue, like a timecard. */
 #top-tabs #tab-hours { border-left-color: var(--hr); }
@@ -2138,7 +2265,7 @@ body.is-shake .wrap { animation: shake .4s; }
 #top-tabs #tab-shots .tab-label svg { color: var(--sw); }
 #top-tabs #tab-shots .count { background: var(--sw); }
 /* two columns on a phone: the first and last buttons go full width so the rows stay even */
-@media (max-width: 719px) { #top-tabs #tab-missions, #top-tabs #tab-shots { grid-column: 1 / -1; } }
+@media (max-width: 719px) { #top-tabs #tab-missions, #top-tabs #tab-body, #top-tabs #tab-shots { grid-column: 1 / -1; } }
 .sw-h { margin: 0 0 8px; font: 900 clamp(34px, 9vw, 48px)/.9 var(--font-display); text-transform: uppercase; }
 .sw-lead { margin: 0 0 16px; color: var(--smog); font-size: 17px; }
 .sw-range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
@@ -3802,6 +3929,9 @@ body.is-shake .wrap { animation: shake .4s; }
     <p class="hero-tag">Every job pays. Even the tiny ones. Now with your Hood.</p>
   </section>
 
+  <!-- Body & Head's reminder: only here when something's due -->
+  <section class="bh-nudge" id="bh-nudge" aria-label="Reminder" hidden></section>
+
   <section class="big" id="big" aria-labelledby="big-title">
       <div class="big-inner">
         <button class="big-bar" id="big-toggle" type="button" aria-expanded="false" aria-controls="big-body">
@@ -3862,6 +3992,7 @@ body.is-shake .wrap { animation: shake .4s; }
       <div class="board-head">
         <nav class="tabs" id="top-tabs" aria-label="Apps">
           <button class="tab" id="tab-missions" type="button" aria-controls="missions-panel">Missions <span class="count" id="count-missions">0</span></button>
+          <button class="tab" id="tab-body" type="button" aria-controls="body-panel"><span class="tab-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.600A4.400 4.400 0 0112 6.700a4.400 4.400 0 018 2.700C20 15.300 12 20 12 20z"/><path d="M4.500 12.500H9l1.500-2.500 2.500 4.500 1.500-2h5"/></svg>Body &amp; Head</span> <span class="count" id="count-body" hidden></span></button>
           <button class="tab" id="tab-calendar" type="button" aria-controls="calendar-panel">Ezycal</button>
           <button class="tab" id="tab-hood" type="button" aria-controls="hood-panel">Hood</button>
           <button class="tab" id="tab-notes" type="button" aria-controls="notes-panel">Notes</button>
@@ -4256,6 +4387,16 @@ body.is-shake .wrap { animation: shake .4s; }
         <div class="hr-rcpts" id="hr-rcpts"></div>
         <p class="hr-none" id="hr-rcpts-empty" hidden>No receipts yet. Tap Snap receipt and take a photo; you can add the amount after.</p>
         <p class="hr-keep">Hours and receipt details sync with the rest of the board. Receipt photos are kept on this device only: use Share on a receipt to send the photo somewhere safe.</p>
+        </div>
+      </div>
+
+      <!-- Body & Head: tap how you feel (my body hurts, I feel flat) and it says what's probably
+           behind it, from three quick taps a day (stretched, slept, drank) and your own reasons.
+           Everything inside is drawn by renderBody(). Synced like notes. -->
+      <div class="body-panel frame-panel" id="body-panel" role="region" aria-label="Body &amp; Head" data-name="Body &amp; Head" hidden>
+        <div class="frame-bar"><span>Body &amp; Head</span><button class="frame-btn" type="button" data-full="body-panel" aria-label="Close Body &amp; Head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button></div>
+        <div class="frame-body tab-panel">
+        <div id="bh-root"></div>
         </div>
       </div>
 
@@ -4965,7 +5106,7 @@ body.is-shake .wrap { animation: shake .4s; }
   // A heist that finished while the page was closed has already been paid out.
   if (visibleCompletedMissions.length >= HEIST_SIZE) visibleCompletedMissions = [];
 
-  let currentTab = 'active'; // active (Now) | nownow (Now now) | tomorrow (Not now) | jail (Lock up) | calendar | hood | notes | sahara | wins | shelf | hours | shots
+  let currentTab = 'active'; // active (Now) | nownow (Now now) | tomorrow (Not now) | jail (Lock up) | calendar | hood | notes | sahara | wins | shelf | hours | shots | body
   let openTray = null;       // which job's action tray is open, e.g. "job-123"
   let ideaIndex = 0;
   const landedIds = new Set();
@@ -4990,18 +5131,18 @@ body.is-shake .wrap { animation: shake .4s; }
   const tomorrowEmptyEl = $('tomorrow-empty-state');
   const nowNowListEl = $('nownow-list');
   const nowNowEmptyEl = $('nownow-empty-state');
-  const TAB_ORDER = ['nownow', 'active', 'tomorrow', 'jail', 'sahara', 'calendar', 'hood', 'notes', 'wins', 'shelf', 'hours', 'shots'];
+  const TAB_ORDER = ['nownow', 'active', 'tomorrow', 'jail', 'sahara', 'body', 'calendar', 'hood', 'notes', 'wins', 'shelf', 'hours', 'shots'];
   const TAB_EL = {
     active: tabActive, nownow: $('tab-nownow'), tomorrow: tabTomorrow, jail: tabJail, calendar: $('tab-calendar'), hood: $('tab-hood'),
-    notes: $('tab-notes'), sahara: $('tab-sahara'), wins: $('tab-wins'), shelf: $('tab-shelf'), hours: $('tab-hours'), shots: $('tab-shots'),
+    notes: $('tab-notes'), sahara: $('tab-sahara'), wins: $('tab-wins'), shelf: $('tab-shelf'), hours: $('tab-hours'), shots: $('tab-shots'), body: $('tab-body'),
     quick: $('quick-open'), // not a home-screen tab: the quiet link at the top of Notes opens it
   };
   const TAB_NAME = {
     active: 'Now', nownow: 'Now now', tomorrow: 'Not now', jail: 'Lock up', calendar: 'Ezycal', hood: 'Hood',
-    notes: 'Notes', sahara: 'LC', wins: 'Wins', shelf: 'Shelf', hours: 'Hours', shots: 'Screenshots',
+    notes: 'Notes', sahara: 'LC', wins: 'Wins', shelf: 'Shelf', hours: 'Hours', shots: 'Screenshots', body: 'Body & Head',
   };
   // Tabs that show their own panel instead of a job list.
-  const PANEL_TABS = { calendar: $('calendar-panel'), hood: $('hood-panel'), notes: $('notes-panel'), wins: $('wins-panel'), shelf: $('shelf-panel'), hours: $('hours-panel'), shots: $('shots-panel'), quick: $('quick-panel') };
+  const PANEL_TABS = { calendar: $('calendar-panel'), hood: $('hood-panel'), notes: $('notes-panel'), wins: $('wins-panel'), shelf: $('shelf-panel'), hours: $('hours-panel'), shots: $('shots-panel'), body: $('body-panel'), quick: $('quick-panel') };
   // Now, Now now, Not now, Lock up and LC live inside the Missions tab; the rest have a button on the home screen.
   // LC used to be called Sahara and is still saved under that name, so nobody's list is lost.
   const MISSION_TABS = ['nownow', 'active', 'tomorrow', 'jail', 'sahara'];
@@ -5737,6 +5878,8 @@ body.is-shake .wrap { animation: shake .4s; }
     else hrCount();
     if (currentTab === 'shots') renderShots();
     else $('count-shots').textContent = String(swLeft() || swInboxN);
+    if (currentTab === 'body') renderBody();
+    bhHome();
     if (currentTab === 'sahara') renderSahara();
     $('count-wins').textContent = String(wins.length);
     $('count-sahara').textContent = String(sahara.filter((x) => !x.done).length);
@@ -7842,7 +7985,8 @@ body.is-shake .wrap { animation: shake .4s; }
     'gta_heists', 'gta_big_score', 'gta_big_trophies', 'gta_tomorrow', 'gta_nownow', 'gta_gone', 'gta_muted', 'gta_seeded',
     'mp_notes', 'mp_notes_gone', 'mp_wins', 'mp_wins_gone', 'mp_sahara', 'mp_sahara_gone', 'mp_fit', 'mp_fit_gone', 'mp_fit_cfg',
     'mp_hours', 'mp_hours_gone', 'mp_rcpts', 'mp_rcpts_gone', 'mp_hours_cfg',
-    'mp_shelf', 'mp_shelf_gone'];
+    'mp_shelf', 'mp_shelf_gone',
+    'mp_body', 'mp_body_why', 'mp_body_why_gone', 'mp_body_cfg'];
 
   // Notes: combined by id; a deleted note stays deleted; the newest edit of a note wins.
   function mergeNotes(d, sum) {
@@ -7911,6 +8055,27 @@ body.is-shake .wrap { animation: shake .4s; }
     rcptsGone = Array.from(goneR).slice(-500);
     // the hourly rate: the newest change wins
     if (d.mp_hours_cfg && Number.isFinite(d.mp_hours_cfg.updatedAt) && d.mp_hours_cfg.updatedAt > hrCfg.updatedAt) { hrCfg = cleanHrCfg(d.mp_hours_cfg); sum.hours = (sum.hours || 0) + 1; }
+  }
+
+  // Body & Head: days by date and reasons by id, the newest change to each wins (a deleted reason
+  // stays deleted), and so do the newest reminder times.
+  function mergeBody(d, sum) {
+    const list = (v) => (Array.isArray(v) ? v : []);
+    const fold = (mine, theirs, clean) => list(theirs).map(clean).forEach((x) => {
+      if (!x) return;
+      const have = mine.find((y) => y.id === x.id);
+      if (!have) mine.push(x);
+      else if (x.updatedAt > have.updatedAt) Object.assign(have, x);
+      else return;
+      sum.body = (sum.body || 0) + 1;
+    });
+    fold(bhDays, d.mp_body, cleanBhDay);
+    bhDays = bhDays.sort((a, b) => a.id.localeCompare(b.id)).slice(-BH_KEEP);
+    const goneIds = new Set([...bhWhysGone, ...list(d.mp_body_why_gone).filter(Number.isFinite)]);
+    fold(bhWhys, list(d.mp_body_why).filter((x) => x && !goneIds.has(x.id)), cleanBhWhy);
+    bhWhys = bhWhys.filter((x) => !goneIds.has(x.id));
+    bhWhysGone = Array.from(goneIds).slice(-500);
+    if (d.mp_body_cfg && Number.isFinite(d.mp_body_cfg.updatedAt) && d.mp_body_cfg.updatedAt > bhCfg.updatedAt) { bhCfg = cleanBhCfg(d.mp_body_cfg); sum.body = (sum.body || 0) + 1; }
   }
 
   // Sahara: combined by id; a deleted item stays deleted; the newest change to an item wins.
@@ -8028,6 +8193,7 @@ body.is-shake .wrap { animation: shake .4s; }
     mergeFit(d, sum);
     mergeHours(d, sum);
     mergeShelf(d, sum);
+    mergeBody(d, sum);
 
     gone = Array.from(goneSet).slice(-500);
     landNowNowJobs(); // anything that timed out while the other device was away goes back to Now
@@ -8039,6 +8205,7 @@ body.is-shake .wrap { animation: shake .4s; }
     saveFit();
     saveHours();
     saveShelf();
+    saveBody();
     renderUI();
     setTimeout(matchPlanner, 0); // a job that just arrived may already be done in Ezycal
     return sum;
@@ -8076,6 +8243,7 @@ body.is-shake .wrap { animation: shake .4s; }
         if (sum.fit) bits.push(`${sum.fit} fitness log${sum.fit === 1 ? '' : 's'}`);
         if (sum.hours) bits.push(`${sum.hours} hours or receipt change${sum.hours === 1 ? '' : 's'}`);
         if (sum.shelf) bits.push(`${sum.shelf} on the shelf`);
+        if (sum.body) bits.push(`${sum.body} in Body & Head`);
         toast(bits.length ? `Merged · ${bits.join(' · ')}` : 'Merged · already up to date', { duration: 4500 });
       } catch { toast("That isn't a Mission Board backup"); }
     };
@@ -8191,6 +8359,7 @@ body.is-shake .wrap { animation: shake .4s; }
       mp_fit: fitLog, mp_fit_gone: fitGone, mp_fit_cfg: fitCfg,
       mp_hours: hours, mp_hours_gone: hoursGone, mp_rcpts: rcpts, mp_rcpts_gone: rcptsGone, mp_hours_cfg: hrCfg,
       mp_shelf: shelf, mp_shelf_gone: shelfGone,
+      mp_body: bhDays, mp_body_why: bhWhys, mp_body_why_gone: bhWhysGone, mp_body_cfg: bhCfg,
     }));
     const load = (src) => new Promise((resolve, reject) => {
       const s = document.createElement('script');
@@ -8239,6 +8408,13 @@ body.is-shake .wrap { animation: shake .4s; }
       if (shelf.some((x) => !theirShelf.has(x.id) || x.updatedAt > (theirShelf.get(x.id).updatedAt || 0))) return true;
       const theirShelfGone = new Set(list(d.mp_shelf_gone));
       if (shelfGone.some((g) => !theirShelfGone.has(g))) return true;
+      const theirDays = new Map(list(d.mp_body).map((x) => [x && x.id, x]));
+      if (bhDays.some((x) => !theirDays.has(x.id) || x.updatedAt > (theirDays.get(x.id).updatedAt || 0))) return true;
+      const theirWhys = new Map(list(d.mp_body_why).map((x) => [x && x.id, x]));
+      if (bhWhys.some((x) => !theirWhys.has(x.id) || x.updatedAt > (theirWhys.get(x.id).updatedAt || 0))) return true;
+      const theirWhysGone = new Set(list(d.mp_body_why_gone));
+      if (bhWhysGone.some((g) => !theirWhysGone.has(g))) return true;
+      if (bhCfg.updatedAt > ((d.mp_body_cfg && d.mp_body_cfg.updatedAt) || 0)) return true;
       const tb = d.gta_big_score;
       if (bigScore && !tb) return true;
       if (bigScore && tb && tb.id === bigScore.id) {
@@ -8264,6 +8440,7 @@ body.is-shake .wrap { animation: shake .4s; }
         if (sum.fit) bits.push(`${sum.fit} fitness log${sum.fit === 1 ? '' : 's'}`);
         if (sum.hours) bits.push(`${sum.hours} hours or receipt change${sum.hours === 1 ? '' : 's'}`);
         if (sum.shelf) bits.push(`${sum.shelf} on the shelf`);
+        if (sum.body) bits.push(`${sum.body} in Body & Head`);
         if (bits.length) toast(`Synced · ${bits.join(' · ')}`);
       }
       if (cloudIsBehind(d || {})) schedule(1500);
@@ -10650,6 +10827,477 @@ body.is-shake .wrap { animation: shake .4s; }
     if (hrPhotoIds.size && currentTab === 'hours') renderHours();
   }).catch(() => {});
 
+  // ── Body & Head: why do I hurt, why do I feel flat? ──
+  // Three quick taps a day (stretched, slept, drank). Tap how you feel and it says what's probably
+  // behind it and what to do about it. The reasons are yours to write, in your own words. What the
+  // home screen shows is the reminder: the web can't buzz a phone while the app is closed.
+  // A day's entry holds that day's stretch and the night before it, so Monday's has Sunday night.
+  const BH_TURN = 4; // a day starts at 4 AM, so a late night still belongs to the day before
+  const BH_STRETCH_MINS = 5;
+  const BH_KEEP = 400; // days
+  const BH_SLEEP = [['bad', 'Badly'], ['ok', 'OK'], ['well', 'Well']];
+  const BH_DRINK = [['no', 'No'], ['few', 'A few'], ['lot', 'A lot']];
+  const BH_BODY = 1; // the two reasons that are always there; ones you add get their own id
+  const BH_HEAD = 2;
+  const bhSvg = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const BH_ICON = {
+    body: bhSvg('<circle cx="12" cy="4.5" r="2.3"/><path d="M4 9.500l5.500 1h5l5.500-1M9.500 10.500V15L8 21.500M14.500 10.500V15l1.500 6.500M9.500 15h5"/>'),
+    head: bhSvg('<circle cx="12" cy="12" r="9"/><path d="M8 15.500h8M8.800 9.500v.6M15.200 9.500v.6"/>'),
+    drink: bhSvg('<path d="M6 5h9l-1 15H7L6 5zM15 8.500h2.500a1.500 1.500 0 011.500 1.500v3a2 2 0 01-2 2h-2.500M6.300 9.500h8.400"/>'),
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>',
+  };
+  const bhPanel = $('body-panel');
+  const bhRoot = $('bh-root');
+  const bhNudgeEl = $('bh-nudge');
+
+  const bhKey = (t = Date.now()) => { const d = new Date(t); d.setHours(d.getHours() - BH_TURN); return hrYmd(d); };
+  const bhBack = (n, from = bhKey()) => { const d = hrDay(from); d.setDate(d.getDate() - n); return hrYmd(d); };
+  const bhWeekday = (id) => hrDay(id).toLocaleDateString('en-US', { weekday: 'short' });
+  const bhMins = (hm) => (hrToMin(hm) - BH_TURN * 60 + 1440) % 1440; // minutes into the day
+  const bhTime = (hm) => hrClock(hm).replace(':00', '').replace(' ', ''); // 23:00 -> 11pm
+  const bhIn = (opts, v) => (opts.some(([id]) => id === v) ? v : null);
+  const bhStamp = (v) => (Number.isFinite(v) ? v : 0);
+
+  function cleanBhDay(d) {
+    if (!d || !hrValidDate(d.id)) return null;
+    return {
+      id: d.id, stretch: d.stretch === true, sleep: bhIn(BH_SLEEP, d.sleep), drink: bhIn(BH_DRINK, d.drink),
+      night: d.night === true, // asked to be reminded that night
+      tn: ['drink', 'bed'].filter((x) => Array.isArray(d.tn) && d.tn.includes(x)), // ticked off that night
+      updatedAt: bhStamp(d.updatedAt),
+    };
+  }
+  function cleanBhWhy(r) {
+    if (!r || !Number.isFinite(r.id) || typeof r.why !== 'string') return null;
+    const feel = typeof r.feel === 'string' ? r.feel.trim().slice(0, 60) : '';
+    if (r.id !== BH_BODY && r.id !== BH_HEAD && (!feel || !r.why.trim())) return null;
+    return { id: r.id, feel, why: r.why.trim().slice(0, 200), updatedAt: bhStamp(r.updatedAt) };
+  }
+  const cleanBhCfg = (c) => ({
+    on: !(c && c.on === false),
+    at: c && HR_TIME.test(c.at) ? c.at : '08:00',
+    bed: c && HR_TIME.test(c.bed) ? c.bed : '23:00',
+    updatedAt: c ? bhStamp(c.updatedAt) : 0,
+  });
+  let bhDays = hrLoad('mp_body', cleanBhDay);
+  let bhWhys = hrLoad('mp_body_why', cleanBhWhy);
+  let bhWhysGone = (Array.isArray(store.get('mp_body_why_gone', [])) ? store.get('mp_body_why_gone', []) : []).filter(Number.isFinite);
+  let bhCfg = cleanBhCfg(store.get('mp_body_cfg', null));
+  let bhSnooze = Math.max(0, toInt(store.get('mp_body_snooze', 0))); // this device only
+  const saveBody = () => {
+    store.set('mp_body', bhDays);
+    store.set('mp_body_why', bhWhys);
+    store.set('mp_body_why_gone', bhWhysGone);
+    store.set('mp_body_cfg', bhCfg);
+    if (onSaved) onSaved();
+  };
+
+  const bhHas = (id) => bhDays.find((x) => x.id === id);
+  const bhOf = (id) => bhHas(id) || cleanBhDay({ id });
+  function bhSet(id, patch) {
+    const next = { ...bhOf(id), ...patch, updatedAt: Date.now() };
+    bhDays = bhDays.filter((x) => x.id !== id).concat(next).sort((a, b) => a.id.localeCompare(b.id)).slice(-BH_KEEP);
+    saveBody();
+  }
+  const bhSetCfg = (patch) => { bhCfg = cleanBhCfg({ ...bhCfg, ...patch, updatedAt: Date.now() }); saveBody(); };
+  const bhWhy = (id) => (bhWhys.find((r) => r.id === id) || {}).why || ''; // your own words, if you've written any
+  const bhDrank = (d) => d.drink === 'few' || d.drink === 'lot';
+
+  // ── The reminder on the home screen ──
+  // Stretch: from the time you picked until it's done. Tonight: from three hours before bed, if asked.
+  const bhStretching = () => !!coon && coon.what === 'stretch' && !coonDone;
+  function bhDue() {
+    if (!isTabOn('body')) return null;
+    const d = bhOf(bhKey());
+    const at = bhMins(hrHm(new Date()));
+    if (d.night && d.tn.length < 2 && at >= bhMins(bhCfg.bed) - 180) return 'night';
+    if (bhCfg.on && !d.stretch && at >= bhMins(bhCfg.at) && Date.now() >= bhSnooze && !bhStretching()) return 'stretch';
+    return null;
+  }
+  const bhNightLine = () => {
+    const { tn } = bhOf(bhKey());
+    const left = [tn.includes('drink') ? '' : 'No drinks.', tn.includes('bed') ? '' : `In bed by ${bhTime(bhCfg.bed)}.`];
+    return left.filter(Boolean).join(' ');
+  };
+  let bhLastDue = null;
+  function bhHome() {
+    const due = bhDue();
+    bhLastDue = due;
+    const badge = $('count-body');
+    badge.hidden = !due;
+    badge.textContent = due === 'night' ? 'Tonight' : 'Stretch';
+    const color = due === 'night' ? 'var(--bh-head)' : 'var(--bh)';
+    badge.style.setProperty('--c', color);
+    bhNudgeEl.hidden = !due;
+    bhNudgeEl.style.setProperty('--c', color);
+    if (!due) { bhNudgeEl.replaceChildren(); return; }
+    const night = due === 'night';
+    const text = night ? bhNightLine() : bhWhy(BH_BODY) || `${BH_STRETCH_MINS} minutes. Your body needs it.`;
+    if (bhNudgeEl.dataset.now === due + text && bhNudgeEl.childElementCount) return;
+    bhNudgeEl.dataset.now = due + text;
+    const open = h('button', { class: 'bh-nudge-open', type: 'button' },
+      iconEl(night ? ICON.moon : BH_ICON.body),
+      h('span', { class: 'bh-nudge-text' }, h('b', null, night ? 'Tonight' : 'Stretch first'), h('span', null, text)));
+    open.addEventListener('click', () => { openApp('body'); bhGo(night ? 'flat' : 'main'); });
+    const go = h('button', { class: 'bh-btn', type: 'button' }, night ? null : iconEl(BH_ICON.play), night ? 'Got it' : 'Start');
+    go.addEventListener('click', () => {
+      if (!night) { bhStretchNow(); return; }
+      bhSet(bhKey(), { night: false });
+      bhRefresh();
+    });
+    bhNudgeEl.replaceChildren(open, go);
+  }
+  // Something came due while the app was open: say so, whichever app is on screen.
+  let bhDayShown = bhKey();
+  function bhTick() {
+    if (document.hidden) return;
+    const was = bhLastDue;
+    if (bhDayShown !== bhKey()) { bhDayShown = bhKey(); bhPicked = null; bhRefresh(); } else bhHome();
+    if (!bhLastDue || bhLastDue === was) return;
+    sfx.lock();
+    haptic([60, 40, 60]);
+    if (bhLastDue === 'night') toast(`Tonight: ${bhNightLine()}`, { duration: 7000 });
+    else toast('Time to stretch', { action: 'Start', duration: 9000, onAction: bhStretchNow });
+  }
+  setInterval(bhTick, 30 * 1000);
+  document.addEventListener('visibilitychange', bhTick);
+
+  // The stretch is a raccoon timer. Letting it run out counts as done.
+  function bhStretchNow() {
+    const go = () => startCoon('custom', BH_STRETCH_MINS, [], 'stretch');
+    if (bhStretching()) { reopenCoon(); return; }
+    if (coon && !coonDone) { toast("A timer's already running", { action: 'Stretch instead', duration: 6000, onAction: go }); return; }
+    go();
+    bhHome();
+  }
+  function bhStretched(t = Date.now()) {
+    if (!bhOf(bhKey(t)).stretch) bhSet(bhKey(t), { stretch: true });
+    bhRefresh();
+  }
+
+  // ── The app itself ──
+  let bhView = 'main'; // main | body | flat
+  let bhPicked = null; // the night being changed under "I feel flat"
+  let bhEditing = null; // the reason being written: its id, or 0 for a new one
+  function bhGo(view) {
+    bhView = view;
+    bhPicked = null;
+    bhEditing = null;
+    renderBody(true);
+    bhRoot.closest('.frame-body').scrollTop = 0;
+  }
+  const bhRefresh = () => { bhHome(); if (currentTab === 'body') renderBody(true); };
+
+  const bhChips = (id, key, value, opts, label) => h('div', { class: 'bh-chips', role: 'group', 'aria-label': label },
+    opts.map(([v, name]) => {
+      const warn = v === 'bad' || v === 'few' || v === 'lot' || v === false;
+      return h('button', { class: 'bh-chip', type: 'button', style: `--c: var(${warn ? '--flare' : '--bh'})`, 'aria-pressed': String(value === v), 'data-act': 'log', 'data-day': id, 'data-key': key, 'data-v': String(v), 'data-f': `${key}-${v}` }, name);
+    }));
+  // The questions for a day: its stretch (today only) and the night before it.
+  function bhAsk(id, withStretch) {
+    const d = bhOf(id);
+    const row = (q, key, value, opts) => h('div', { class: 'bh-row' }, h('b', null, q), bhChips(id, key, value, opts, q));
+    const when = id === bhKey() ? 'last night' : `on ${bhWeekday(bhBack(1, id))} night`;
+    return [
+      withStretch ? row('Stretched today?', 'stretch', d.stretch, [[false, 'Not yet'], [true, 'Done']]) : null,
+      row(`Slept ${when}?`, 'sleep', d.sleep, BH_SLEEP),
+      row(`Drank ${when}?`, 'drink', d.drink, BH_DRINK),
+    ].filter(Boolean);
+  }
+  const bhSec = (title, side) => h('div', { class: 'bh-sec' }, h('h3', null, title), side || null);
+
+  function bhWhyForm(id) {
+    const r = bhWhys.find((x) => x.id === id) || { feel: '', why: '' };
+    const fixed = id === BH_BODY || id === BH_HEAD;
+    const eg = id === BH_BODY ? 'e.g. I have to stretch, because...' : id === BH_HEAD ? 'e.g. It lifts after two good nights' : 'e.g. Did I eat? Did I go outside?';
+    return h('form', { class: 'bh-form', autocomplete: 'off', style: `--c: var(${id === BH_HEAD ? '--bh-head' : '--bh'})`, 'data-id': String(id) },
+      fixed ? null : h('label', null, h('span', null, 'When I feel...'), h('input', { type: 'text', name: 'feel', maxlength: '60', value: r.feel, placeholder: 'e.g. Wound up', 'data-f': 'feel' })),
+      h('label', null, h('span', null, id === BH_BODY ? 'When my body hurts, remember' : id === BH_HEAD ? 'When I feel flat, remember' : 'Remember'),
+        h('input', { type: 'text', name: 'why', maxlength: '200', enterkeyhint: 'done', value: r.why, placeholder: eg, 'data-f': 'why' })),
+      h('div', { class: 'bh-form-foot' },
+        h('button', { class: 'bh-btn', type: 'submit' }, 'Save'),
+        h('button', { class: 'bh-back', type: 'button', 'data-act': 'why-cancel' }, 'Cancel'),
+        id && !fixed ? h('button', { class: 'bh-link', type: 'button', 'data-act': 'why-del', 'data-id': String(id) }, 'Delete') : null));
+  }
+  function bhWhyCard(id, feel, why, hint) {
+    return h('button', { class: 'bh-why', type: 'button', style: `--c: var(${id === BH_HEAD ? '--bh-head' : '--bh'})`, 'data-act': 'why', 'data-id': String(id), 'data-f': `why-${id}` },
+      h('b', null, feel), why, hint ? h('i', null, hint) : null);
+  }
+  function bhMain() {
+    const hint = 'Tap to say why, in your own words';
+    const cards = [
+      [BH_BODY, 'Body hurts?', bhWhy(BH_BODY) || 'Did I stretch today?', bhWhy(BH_BODY) ? '' : hint],
+      [BH_HEAD, 'Feeling flat?', bhWhy(BH_HEAD) || 'How did I sleep? Did I drink?', bhWhy(BH_HEAD) ? '' : hint],
+      ...bhWhys.filter((r) => r.id !== BH_BODY && r.id !== BH_HEAD).sort((a, b) => a.id - b.id).map((r) => [r.id, r.feel, r.why, '']),
+    ];
+    return [
+      h('h2', { class: 'bh-h' }, "What's up?"),
+      h('div', { class: 'bh-feels' },
+        h('button', { class: 'bh-feel', type: 'button', style: '--c: var(--bh)', 'data-act': 'go', 'data-v': 'body', 'data-f': 'go-body' }, iconEl(BH_ICON.body), 'My body hurts'),
+        h('button', { class: 'bh-feel', type: 'button', style: '--c: var(--bh-head)', 'data-act': 'go', 'data-v': 'flat', 'data-f': 'go-flat' }, iconEl(BH_ICON.head), 'I feel flat')),
+      bhSec('Today', h('small', null, 'One tap each')),
+      h('div', null, bhAsk(bhKey(), true)),
+      bhSec('My reasons', bhEditing === 0 ? null : h('button', { class: 'bh-link', type: 'button', 'data-act': 'why', 'data-id': '0', 'data-f': 'why-0' }, '+ Add one')),
+      h('ul', { class: 'bh-whys' },
+        cards.map(([id, ...rest]) => h('li', null, bhEditing === id ? bhWhyForm(id) : bhWhyCard(id, ...rest))),
+        bhEditing === 0 ? h('li', null, bhWhyForm(0)) : null),
+      h('p', { class: 'bh-keep' }, "Only you see this. If you're signed in it syncs with your board, like notes."),
+    ];
+  }
+  const bhTop = (feel, cause) => h('div', { class: 'bh-top' },
+    h('p', { class: 'bh-eye' }, cause ? `${feel} · probably this` : feel),
+    h('button', { class: 'bh-back', type: 'button', 'data-act': 'go', 'data-v': 'main', 'data-f': 'back' }, 'Back'));
+  const bhDoctor = (kind) => h('button', { class: 'bh-link', type: 'button', 'data-act': 'doctor', 'data-v': kind, 'data-f': 'doctor' }, 'Save a note for your doctor');
+
+  function bhBodyView() {
+    const ids = [6, 5, 4, 3, 2, 1, 0].map((n) => bhBack(n));
+    const today = bhOf(ids[6]);
+    // a day with nothing logged at all is a blank, not a miss
+    const missed = ids.slice(0, 6).filter((id) => bhHas(id) && !bhOf(id).stretch);
+    const recent = missed.some((id) => id >= bhBack(3));
+    const badNight = today.sleep === 'bad';
+    const own = bhWhy(BH_BODY);
+    let head;
+    const lines = [];
+    if (!today.stretch) {
+      head = ["You didn't ", h('em', null, 'stretch'), ' this morning'];
+      lines.push(own || 'Your body needs it.');
+      if (badNight) lines.push('You slept badly too. Aches feel worse after a bad night.');
+    } else if (recent) {
+      head = [h('em', null, `${missed.length} missed ${missed.length === 1 ? 'stretch' : 'stretches'}`), ' this week'];
+      lines.push("Today's is done, so you're back on it.");
+      if (own) lines.push(own);
+    } else if (badNight) {
+      head = [h('em', null, 'A bad night'), ' can do this'];
+      lines.push("You've stretched. Aches feel worse when you haven't slept.");
+    } else {
+      head = ["It's ", h('em', null, 'not'), ' the stretching'];
+      lines.push("You've done it today. Go easy, and keep an eye on it.");
+    }
+    return h('div', { style: '--c: var(--bh)' },
+      bhTop('My body hurts', !today.stretch || recent || badNight),
+      h('h2', { class: 'bh-big' }, head),
+      lines.map((t) => h('p', { class: 'bh-p' }, t)),
+      own ? null : h('button', { class: 'bh-link', type: 'button', 'data-act': 'why', 'data-id': String(BH_BODY), 'data-f': 'why-1' }, 'Say why, in your own words'),
+      h('div', { class: 'bh-days', role: 'group', 'aria-label': 'Stretched, the last 7 days. Tap a day to change it' }, ids.map((id) => {
+        const { stretch } = bhOf(id);
+        const known = stretch || id === ids[6] || bhHas(id);
+        const name = id === ids[6] ? 'Today' : bhWeekday(id);
+        return h('button', { class: `bh-day ${stretch ? 'is-ok' : known ? 'is-bad' : ''}`, type: 'button', 'data-act': 'stretch', 'data-day': id, 'data-f': `d-${id}`, 'aria-label': `${name}: ${stretch ? 'stretched' : known ? 'not stretched' : 'not logged'}` },
+          h('span', { class: 'bh-day-mark' }, stretch ? iconEl(ICON.check) : known ? iconEl(ICON.x) : '?'), name);
+      })),
+      h('button', { class: `bh-btn bh-btn--big${today.stretch ? ' is-set' : ''}`, type: 'button', 'data-act': 'start', 'data-f': 'start' }, iconEl(BH_ICON.play), `Stretch ${today.stretch ? 'again' : 'now'} · ${BH_STRETCH_MINS} min`),
+      today.stretch ? null : h('button', { class: 'bh-btn bh-btn--ghost', type: 'button', 'data-act': 'snooze', 'data-f': 'snooze' }, 'Remind me in an hour'),
+      bhSec('Every morning'),
+      h('div', { class: 'bh-row' }, h('b', null, 'Remind me to stretch'),
+        h('div', { class: 'bh-chips' },
+          bhCfg.on ? h('input', { class: 'bh-time', type: 'time', value: bhCfg.at, 'aria-label': 'Remind me from', 'data-cfg': 'at', 'data-f': 'at' }) : null,
+          h('button', { class: 'bh-chip', type: 'button', 'aria-pressed': String(bhCfg.on), 'data-act': 'remind', 'data-f': 'remind' }, bhCfg.on ? 'On' : 'Off'))),
+      h('p', { class: 'bh-foot' }, 'Stretched and it still hurts?'),
+      bhDoctor('body'));
+  }
+
+  function bhFlatView() {
+    const ids = [4, 3, 2, 1, 0].map((n) => bhBack(n));
+    const today = ids[4];
+    const nights = ids.map(bhOf);
+    const bad = nights.filter((d) => d.sleep === 'bad');
+    const drank = nights.filter(bhDrank);
+    // only the last three nights can take the blame
+    const lately = (list) => list.some((d) => d.id >= ids[2]);
+    const sleepy = lately(bad);
+    const boozy = lately(drank);
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    const known = nights[4].sleep && nights[4].drink;
+    let head;
+    let line;
+    if (sleepy && boozy) {
+      const both = drank.every((d) => d.sleep === 'bad');
+      head = [h('em', null, `${plural(bad.length, 'bad night')}.`), h('br'), both ? `${drank.length === bad.length ? 'All' : drank.length} with drinks` : `Drinks on ${drank.length}`];
+      if (both && drank.length === 1 && bad.length === 1) head[2] = 'With drinks';
+      line = "It's not you. It's the sleep and the alcohol.";
+    } else if (sleepy) {
+      head = [h('em', null, plural(bad.length, 'bad night')), ' lately'];
+      line = "It's not you. It's the sleep.";
+    } else if (boozy) {
+      head = ['Drinks on ', h('em', null, plural(drank.length, 'night'))];
+      line = "It's not you. It's the alcohol. It can leave you flat for a day or two.";
+    } else if (!known) {
+      head = ['How was ', h('em', null, 'last night?')];
+      line = 'Two taps and it can tell you more.';
+    } else {
+      head = ['Not the sleep. ', h('em', null, 'Not the drinks.')];
+      line = 'Some days are just flat. Go easy on yourself today.';
+    }
+    const cause = sleepy || boozy;
+    const own = bhWhy(BH_HEAD);
+    const pickedId = bhPicked || (known ? null : today);
+    const { night, tn } = nights[4];
+    const tick = (key, text, extra) => h('div', { class: 'bh-todo' },
+      h('button', { class: 'bh-tick', type: 'button', 'aria-pressed': String(tn.includes(key)), 'data-act': 'tonight', 'data-v': key, 'data-f': `tn-${key}` }, h('i', { icon: ICON.check }), h('span', null, text)), extra || null);
+    return h('div', { style: '--c: var(--bh-head)' },
+      bhTop('I feel flat', cause),
+      h('h2', { class: 'bh-big' }, head),
+      h('p', { class: 'bh-p' }, line),
+      own ? h('p', { class: 'bh-p' }, own) : null,
+      h('div', { class: 'bh-days', role: 'group', 'aria-label': 'The last 5 nights. Tap one to change it' }, nights.map((d) => {
+        const name = bhWeekday(bhBack(1, d.id));
+        const slept = (BH_SLEEP.find(([v]) => v === d.sleep) || [])[1];
+        return h('button', { class: `bh-day ${d.sleep === 'bad' || bhDrank(d) ? 'is-bad' : d.sleep ? 'is-ok' : ''}`, type: 'button', 'aria-pressed': String(d.id === pickedId), 'data-act': 'night', 'data-day': d.id, 'data-f': `n-${d.id}`,
+          'aria-label': `${name} night: ${slept ? `slept ${slept.toLowerCase()}` : 'sleep not logged'}${bhDrank(d) ? ', with drinks' : ''}` },
+          h('span', { class: 'bh-day-mark' }, slept || '?'), h('span', { class: 'bh-day-cup' }, bhDrank(d) ? iconEl(BH_ICON.drink) : null), name);
+      })),
+      pickedId ? h('div', { class: 'bh-fix' }, bhAsk(pickedId)) : null,
+      bhSec('Tonight'),
+      tick('drink', 'No drinks'),
+      tick('bed', 'In bed by', h('input', { class: 'bh-time', type: 'time', value: bhCfg.bed, 'aria-label': 'In bed by', 'data-cfg': 'bed', 'data-f': 'bed' })),
+      h('button', { class: `bh-btn bh-btn--big${night ? ' is-set' : ''}`, type: 'button', style: 'margin-top: 12px', 'aria-pressed': String(night), 'data-act': 'night-remind', 'data-f': 'night-remind' }, iconEl(night ? ICON.check : ICON.moon), night ? 'Reminder on' : 'Remind me tonight'),
+      h('p', { class: 'bh-foot' }, 'Slept well for a week and still flat? Talk to someone you trust, or your doctor.'),
+      bhDoctor('flat'));
+  }
+
+  // force: redraw even while something in it is being typed in (a sync landing mustn't wipe it).
+  function renderBody(force) {
+    const box = document.activeElement;
+    const inside = bhRoot.contains(box);
+    if (!force && inside && box.tagName === 'INPUT') return;
+    const at = inside && box.dataset.f;
+    const scroller = bhRoot.closest('.frame-body');
+    const y = scroller.scrollTop;
+    bhRoot.replaceChildren(...[bhView === 'body' ? bhBodyView() : bhView === 'flat' ? bhFlatView() : bhMain()].flat());
+    scroller.scrollTop = y;
+    // a redraw replaces the button that was just pressed: keep the keyboard where it was
+    const again = at && bhRoot.querySelector(`[data-f="${at}"]`);
+    if (again) again.focus({ preventScroll: true });
+  }
+  TAB_EL.body.addEventListener('click', () => bhGo('main')); // it always opens on "What's up?"
+
+  function bhDoctorNote(kind) {
+    const last = (n) => Array.from({ length: n }, (_, i) => bhOf(bhBack(i)));
+    const week = last(7);
+    const logged = week.filter((d) => bhHas(d.id));
+    const of = (list, test) => `${list.filter(test).length} of the last ${list.length} logged`;
+    const text = [
+      `${kind === 'body' ? 'Body hurts' : 'Feeling flat'} · ${shortDate(Date.now())}`, '',
+      `Stretched today: ${week[0].stretch ? 'yes' : 'no'}`,
+      logged.length ? `Days stretched: ${of(logged, (d) => d.stretch)}` : null,
+      logged.some((d) => d.sleep) ? `Bad nights: ${of(logged.filter((d) => d.sleep), (d) => d.sleep === 'bad')}` : null,
+      logged.some((d) => d.drink) ? `Nights with drinks: ${of(logged.filter((d) => d.drink), bhDrank)}` : null,
+      '', kind === 'body' ? 'Where it hurts: ' : 'How long: ', 'How bad, out of 10: ',
+    ].filter((x) => x != null).join('\n');
+    const id = hrNewId(notes);
+    notes.push({ id, text, updatedAt: Date.now() });
+    saveNotes();
+    sfx.add();
+    haptic(12);
+    toast('Saved in Notes', isTabOn('notes') ? { action: 'Open it', duration: 6000, onAction: () => openApp('notes') } : {});
+  }
+
+  bhRoot.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const { act, day, key, v } = btn.dataset;
+    const id = Number(btn.dataset.id);
+    if (act === 'go') { sfx.tick(); bhGo(v); const back = bhRoot.querySelector(v === 'main' ? '[data-f="go-body"]' : '[data-f="back"]'); if (back) back.focus({ preventScroll: true }); return; }
+    if (act === 'log') {
+      const was = bhOf(day)[key];
+      const next = key === 'stretch' ? v === 'true' : was === v ? null : v; // tap it again to clear it
+      if (next === was) return;
+      bhSet(day, { [key]: next });
+      if (key === 'stretch' && next) { sfx.lock(); haptic([20, 40, 20]); toast('Stretched. Nice one'); } else { sfx.tick(); haptic(8); }
+      bhRefresh();
+    } else if (act === 'stretch') {
+      bhSet(day, { stretch: !bhOf(day).stretch });
+      sfx.tick();
+      bhRefresh();
+    } else if (act === 'night') {
+      bhPicked = bhPicked === day ? null : day;
+      sfx.tick();
+      renderBody(true);
+    } else if (act === 'start') bhStretchNow();
+    else if (act === 'snooze') {
+      bhSnooze = Date.now() + 60 * 60 * 1000;
+      store.set('mp_body_snooze', bhSnooze);
+      bhHome();
+      sfx.tick();
+      toast("OK. It's back on your home screen in an hour", { duration: 3600 });
+    } else if (act === 'remind') {
+      bhSetCfg({ on: !bhCfg.on });
+      sfx.tick();
+      bhRefresh();
+    } else if (act === 'tonight') {
+      const { tn } = bhOf(bhKey());
+      const on = !tn.includes(v);
+      bhSet(bhKey(), { tn: on ? tn.concat(v) : tn.filter((x) => x !== v) });
+      if (on) { sfx.lock(); haptic(15); } else sfx.tick();
+      bhRefresh();
+    } else if (act === 'night-remind') {
+      const on = !bhOf(bhKey()).night;
+      bhSet(bhKey(), { night: on });
+      sfx.tick();
+      bhRefresh();
+      if (on) {
+        const mins = (hrToMin(bhCfg.bed) - 180 + 1440) % 1440;
+        toast(bhLastDue === 'night' ? "It's on your home screen now" : `It'll be on your home screen from ${bhTime(`${hrPad(Math.floor(mins / 60))}:${hrPad(mins % 60)}`)}`, { duration: 3600 });
+      }
+    } else if (act === 'doctor') bhDoctorNote(v);
+    else if (act === 'why') {
+      if (bhView !== 'main') bhView = 'main';
+      bhEditing = id;
+      renderBody(true);
+      const field = bhRoot.querySelector('.bh-form input');
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+      field.closest('form').scrollIntoView({ block: 'center' });
+    } else if (act === 'why-cancel') { bhEditing = null; renderBody(true); }
+    else if (act === 'why-del') {
+      const r = bhWhys.find((x) => x.id === id);
+      bhEditing = null;
+      if (!r) { renderBody(true); return; }
+      bhWhys = bhWhys.filter((x) => x !== r);
+      if (!bhWhysGone.includes(id)) bhWhysGone = bhWhysGone.concat(id).slice(-500);
+      holdSync();
+      saveBody();
+      sfx.drop();
+      bhRefresh();
+      toast('Reason deleted', { action: 'Undo', duration: 6000, onAction: () => {
+        bhWhysGone = bhWhysGone.filter((g) => g !== id);
+        if (!bhWhys.some((x) => x.id === id)) bhWhys.push(r);
+        saveBody();
+        bhRefresh();
+      } });
+    }
+  });
+  bhRoot.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const id = Number(f.dataset.id);
+    const fixed = id === BH_BODY || id === BH_HEAD;
+    const empty = [...f.querySelectorAll('input')].find((x) => !x.value.trim());
+    // clearing one of the two that are always there puts the standard words back
+    if (empty && !fixed) {
+      f.classList.remove('is-shake');
+      void f.offsetWidth;
+      f.classList.add('is-shake');
+      empty.focus();
+      return;
+    }
+    const why = f.elements.why.value.trim();
+    bhWhys = bhWhys.filter((x) => x.id !== id);
+    bhWhys.push(cleanBhWhy({ id: id || hrNewId(bhWhys), feel: fixed ? '' : f.elements.feel.value, why, updatedAt: Date.now() }));
+    bhEditing = null;
+    saveBody();
+    sfx.add();
+    haptic(12);
+    bhRefresh();
+  });
+  bhRoot.addEventListener('change', (e) => {
+    const { cfg } = e.target.dataset;
+    if (!cfg || !HR_TIME.test(e.target.value)) return;
+    bhSetCfg({ [cfg]: e.target.value });
+    bhHome();
+  });
+
   // ── Shelf: films, TV, books and games to get to, on the go, and finished ──
   // Typing a title looks it up so it's saved with its cover and year: Wikipedia for films and
   // games, TVmaze for TV, Open Library for books. All three are free and need no key. Nothing is
@@ -12899,7 +13547,7 @@ body.is-shake .wrap { animation: shake .4s; }
       fitFrames();
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       if (!fromHistory && history.state && history.state.mpApp) history.go(nnWasOpen && history.state.mpNowNow ? -2 : -1);
-      const tile = { 'missions-panel': tabMissions, 'calendar-panel': TAB_EL.calendar, 'hood-panel': TAB_EL.hood, 'notes-panel': TAB_EL.notes, 'quick-panel': TAB_EL.notes, 'wins-panel': TAB_EL.wins, 'shelf-panel': TAB_EL.shelf, 'hours-panel': TAB_EL.hours, 'shots-panel': TAB_EL.shots }[panel.id];
+      const tile = { 'missions-panel': tabMissions, 'calendar-panel': TAB_EL.calendar, 'hood-panel': TAB_EL.hood, 'notes-panel': TAB_EL.notes, 'quick-panel': TAB_EL.notes, 'wins-panel': TAB_EL.wins, 'shelf-panel': TAB_EL.shelf, 'hours-panel': TAB_EL.hours, 'shots-panel': TAB_EL.shots, 'body-panel': TAB_EL.body }[panel.id];
       if (tile && !tile.hidden) tile.focus({ preventScroll: true });
     }
     function enter(panel){
@@ -12991,6 +13639,9 @@ body.is-shake .wrap { animation: shake .4s; }
   ];
   // ...and the minutes in between get a little warning each.
   const COON_RESTLESS = ['{name} sniffs the air', "{name}'s eyeing your stuff", "{name}'s paws are twitching", "{name}'s at the door"];
+  // A stretch started from Body & Head runs on the same timer, minus the raiding.
+  const STRETCH_LINES = ['Slow and easy. No rush.', "Breathe out. Don't force it.", 'Gentle counts.'];
+  const STRETCH_DONE = "That's today's stretch done.";
   // The raccoon's face for each trouble level: 0 calm, 1-2 sneaky, 3+ feral.
   const COON_MOODS = { calm: 'icons/raccoon/calm.webp', sneaky: 'icons/raccoon/sneaky.webp', feral: 'icons/raccoon/feral.webp' };
   const moodFor = (level) => (level >= 3 ? 'feral' : level >= 1 ? 'sneaky' : 'calm');
@@ -13050,6 +13701,8 @@ body.is-shake .wrap { animation: shake .4s; }
       extra: mode === 'quick' && Number.isInteger(c.extra) && c.extra > 0 ? c.extra : 0, // minutes added in 5 min mode
       steps: mode === 'plan' ? steps : [],
       step: mode === 'plan' ? step : 0,
+      what: c.what === 'stretch' ? 'stretch' : '', // started from Body & Head
+      counted: c.counted === true, // ...and ticked off there
     };
   }
   let coon = cleanCoon(store.get('mp_raccoon', null));
@@ -13156,7 +13809,7 @@ body.is-shake .wrap { animation: shake .4s; }
     if (coonDone) kicker = plan ? `${name}'s run · done` : "Time's up";
     else if (plan) kicker = coon.steps[coon.step].kind === 'break' ? `${name}'s run · break` : `${name}'s run · raid ${raidCount(coon.steps, coon.step + 1)} of ${raidCount(coon.steps)}`;
     else if (quick) kicker = `${name} · ${COON_QUICK_MINS} min${coon.extra ? ` +${coon.extra}` : ''}`;
-    else kicker = `${name} · ${coon.mins} min`;
+    else kicker = `${coon.what === 'stretch' ? 'Stretch' : name} · ${coon.mins} min`;
     $('coon-kicker').textContent = kicker + (paused ? ' · paused' : '');
 
     let sub;
@@ -13261,14 +13914,15 @@ body.is-shake .wrap { animation: shake .4s; }
     }
     paintCoon();
   }
-  function startCoon(mode, mins, steps) {
+  function startCoon(mode, mins, steps, what = '') {
     stopAlarm();
     hidePop();
     if (coonDialog.open) coonDialog.close();
     const total = mins * 60 * 1000;
     coon = {
       mode, mins, total, endsAt: Date.now() + total, left: null, shrunk: false,
-      line: pick(COON_LINES), doneLine: pick(COON_DONE_LINES), extra: 0, steps: steps || [], step: 0,
+      line: pick(what === 'stretch' ? STRETCH_LINES : COON_LINES), doneLine: what === 'stretch' ? STRETCH_DONE : pick(COON_DONE_LINES),
+      extra: 0, steps: steps || [], step: 0, what, counted: false,
     };
     coonDone = false;
     saveCoon();
@@ -13278,9 +13932,16 @@ body.is-shake .wrap { animation: shake .4s; }
     if (mode === 'quick') enterRealFull();
   }
   function stopAlarm() { clearInterval(coonAlarmTimer); coonAlarmTimer = 0; }
+  // a stretch timer that ran out ticks off that day's stretch, once
+  function countStretch() {
+    if (coon.what !== 'stretch' || coon.counted) return;
+    coon.counted = true;
+    bhStretched(coon.endsAt || Date.now());
+  }
   function finishCoon(withAlarm) {
     coonDone = true;
     coon.shrunk = false;
+    countStretch();
     saveCoon();
     hidePop();
     showCoon(withAlarm);
@@ -13613,13 +14274,19 @@ body.is-shake .wrap { animation: shake .4s; }
     coonChip.focus();
   });
   coonChip.addEventListener('click', reopenCoon);
-  $('coon-stop').addEventListener('click', () => { clearCoon(); sfx.drop(); toast('Timer stopped'); });
+  $('coon-stop').addEventListener('click', () => {
+    const stretch = !!coon && coon.what === 'stretch';
+    clearCoon();
+    sfx.drop();
+    toast('Timer stopped', stretch ? { action: 'Count it anyway', duration: 6000, onAction: () => bhStretched() } : {});
+    if (stretch) bhHome();
+  });
   $('coon-dismiss').addEventListener('click', clearCoon);
   $('coon-again').addEventListener('click', () => {
     if (!coon) { startCoon('quick', COON_QUICK_MINS); return; }
     if (coon.mode === 'plan') startCoon('plan', COON_STEP_MINS, coon.steps);
     else if (coon.mode === 'quick') startCoon('quick', COON_QUICK_MINS);
-    else startCoon('custom', coon.mins);
+    else startCoon('custom', coon.mins, [], coon.what);
   });
   // out of full screen: a running timer shrinks into the corner, a finished one is put away
   const leaveCoon = () => { if (coonDone) clearCoon(); else $('coon-hide').click(); };
@@ -13639,7 +14306,7 @@ body.is-shake .wrap { animation: shake .4s; }
     catchUpPlan();
     if (coon.left == null && coonLeft() <= 0) {
       if (Date.now() - coon.endsAt < 10 * 60 * 1000) finishCoon(false);
-      else { clearCoon(); setTimeout(() => toast('Your raccoon timer finished while you were away'), 600); }
+      else { countStretch(); clearCoon(); setTimeout(() => toast('Your raccoon timer finished while you were away'), 600); }
     } else showCoon(false);
   }
 
